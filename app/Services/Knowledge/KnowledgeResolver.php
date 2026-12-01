@@ -20,7 +20,14 @@ class KnowledgeResolver
         return KnowledgeArticle::query()
             ->where('status', 'verified')
             ->where(function ($query) use ($siteKeys): void {
-                $query->whereNull('site_key');
+                $query->where(function ($global) use ($siteKeys): void {
+                    $global->whereNull('site_key')->where(function ($scope) use ($siteKeys): void {
+                        $scope->whereNull('site_keys');
+                        foreach ($siteKeys as $siteKey) {
+                            $scope->orWhereJsonContains('site_keys', $siteKey);
+                        }
+                    });
+                });
                 if ($siteKeys !== []) {
                     $query->orWhereIn('site_key', $siteKeys);
                 }
@@ -48,6 +55,7 @@ class KnowledgeResolver
                     ]);
                 }
             })
+            ->orderByRaw('case when site_keys is not null then 0 else 1 end')
             ->orderByDesc('binding_priority')
             ->orderBy('key')
             ->get()

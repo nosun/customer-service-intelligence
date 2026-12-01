@@ -30,6 +30,9 @@ class WeKnoraPublisher
                 || $version->snapshot != app(KnowledgeArticleVersionPublisher::class)->snapshot($article)) {
                 throw new RuntimeException('Only the exact current human-approved version can be exported.');
             }
+            if ($article->site_keys !== null) {
+                throw new RuntimeException('Shared-site knowledge requires scoped export support; global export is not allowed.');
+            }
             $base = $this->client->baseFor($article->site_key);
             $content = $this->content($article);
             $hash = hash('sha256', $content);

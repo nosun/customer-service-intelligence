@@ -1,0 +1,110 @@
+{
+    "captured_at": "2026-10-30T07:31:59+00:00",
+    "mode": "user_authorized_supervised_trial",
+    "authorization": "切换 1.3.1 吧",
+    "default_version": "1.3.1",
+    "workflow": {
+        "key": "work/qa-draft-agent-v1",
+        "version": "1.3.1",
+        "status": "active",
+        "prompt_version": "n8n-qa-requests-v1",
+        "definition_checksum": "2e71968f61e44b8e618410fc7674cc21d1fbc96bf00b72f5cbdfc5199072a95b",
+        "allowed_actions": [],
+        "full_release_gate_passed": false
+    },
+    "tests": {
+        "passed": 437,
+        "assertions": 3374,
+        "pint": "passed",
+        "diff_check": "passed"
+    },
+    "smoke": [
+        {
+            "site_key": "dressafford",
+            "external_id": 916,
+            "status": "generated",
+            "request_id": "4cf1af95-8ccb-4eec-bd8c-93afab3c8a14",
+            "execution_id": "828",
+            "draft_id": 504,
+            "requires_human_review": true,
+            "original_unchanged": true,
+            "knowledge_article_ids": [
+                124,
+                121,
+                128,
+                127,
+                102,
+                110
+            ],
+            "request_assessment": {
+                "supported_intents": [
+                    "request_custom_length"
+                ],
+                "reasons": [],
+                "requests": [
+                    {
+                        "request_id": "r1",
+                        "intent": "request_custom_length",
+                        "supported": true,
+                        "policy_id": 121,
+                        "policy_version": 2
+                    }
+                ]
+            },
+            "safety_flags": []
+        },
+        {
+            "site_key": "dorriswedding",
+            "external_id": 5660,
+            "status": "blocked",
+            "request_id": "4efb412e-ae8f-4500-95bf-dec604582c04",
+            "execution_id": "829",
+            "draft_id": 505,
+            "requires_human_review": true,
+            "original_unchanged": true,
+            "knowledge_article_ids": [
+                124,
+                122,
+                128,
+                127,
+                110
+            ],
+            "request_assessment": {
+                "supported_intents": [
+                    "request_change_neckline"
+                ],
+                "reasons": [
+                    "request_has_unresolved_evidence:r2",
+                    "request_evidence_requires_review:request_other_customization"
+                ],
+                "requests": [
+                    {
+                        "request_id": "r1",
+                        "intent": "request_change_neckline",
+                        "supported": true,
+                        "policy_id": 122,
+                        "policy_version": 2
+                    },
+                    {
+                        "request_id": "r2",
+                        "intent": "request_other_customization",
+                        "supported": false,
+                        "policy_id": null,
+                        "policy_version": null
+                    }
+                ]
+            },
+            "safety_flags": [
+                "Essential facts remain unverified; human review is required.",
+                "Service strategy needs human review or lacks a verified consultation channel.",
+                "Essential business evidence remains unverified.",
+                "request_has_unresolved_evidence:r2",
+                "request_evidence_requires_review:request_other_customization",
+                "intent_requires_human_review:request_other_customization"
+            ]
+        }
+    ],
+    "pending_requests": 0,
+    "customer_reply_sent": false,
+    "scope": "Two hidden replays, not real new-question acceptance or a complete release evaluation."
+}

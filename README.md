@@ -1,14 +1,18 @@
 # Customer Service Intelligence
 
+> 主开发和运行实例位于 `192.168.3.226:/opt/customer-service-intelligence`。Mac 仅保留项目文件，不保留业务数据；业务命令通过 SSH 在服务器执行。问答巡检由 Ubuntu 本机每 6 小时调度，结果和异常保存在本机，不主动通知，最终审核仍由人工完成。部署入口见 [Ubuntu 主实例运行约定](docs/runbooks/ubuntu-primary.md) 和 [问答调度手册](docs/runbooks/product-question-ubuntu-scheduling.md)。
+
 基于 Laravel 13 的客服工作台：采集 Gmail / HelpDesk 消息，为 Ticket 提供情况分析、处理意见、待人工审核的邮件草稿，并支持个案补充与反馈。另有商品问答、统一知识与研究分析功能。业务邮件发送和订单动作仍由人工执行。
 
 当前执行路径、候选状态和退役条件以 [当前工作流与路线图](docs/architecture/current-workflows-and-roadmap.md) 为准；[健康审查](docs/reviews/2026-10-26-project-health-and-roadmap.md) 保留审查时点的证据。
+
+Seawave 多件确认首轮的开发实现、隔离回放和待联调接口见 [运行手册](docs/runbooks/seawave-multi-dress-first-round.md) 与 [开发交付记录](docs/research/2026-11-13-multi-dress-implementation.md)。默认 shadow，未启用真实发信、Console 写回或超时推进。
 
 ## 环境
 
 - PHP 8.4+
 - Composer
-- SQLite
+- MySQL 8.4（Ubuntu 主实例）；SQLite（本地初始化及隔离测试）
 - Node.js 22+ 与 npm（SDK 智能体及统一检查需要）
 - Google Workspace CLI (`gws`，仅真实 Gmail 同步时需要)
 
@@ -24,7 +28,7 @@ chmod 600 database/database.sqlite
 php artisan migrate
 ```
 
-数据库默认保存在 `database/database.sqlite`，不会提交到 Git。
+本地初始化默认使用 `database/database.sqlite`，不会提交到 Git。Ubuntu 主实例已于 2026-11-27 切换到本机 MySQL 的 `csi_intelligence` 库，运行配置在服务器 `.env`；迁移与回退见 [SQLite → MySQL 运维手册](docs/runbooks/sqlite-to-mysql.md)。
 
 ## 管理后台
 
@@ -35,6 +39,8 @@ php artisan admin:create-user
 ```
 
 启动项目后访问 `/admin`。Ticket 后台位于 `/admin/conversations`，支持列表、关键词与字段筛选、详情查看，以及按时间顺序查看消息和状态事件。同步的 HelpDesk 消息作为来源证据；本地可编辑个案补充、反馈和待审核草稿，SDK 通过详情页手动启动。自动派工按 `TICKET_ASSISTANCE_ENABLED` 配置控制，启用前需验收 n8n v2 与队列。
+
+后台菜单“项目文档”（`/admin/docs`）提供 `docs/` 目录的分类浏览和标题、路径、正文搜索。Markdown 支持表格、代码块、本页目录、章节锚点和 Mermaid 流程图；目录内的相对链接可直接跳转，JSON、CSV、TXT、PATCH 附件以文本形式查看。文档直接从文件读取，更新文件后刷新页面即可，无需导入或重新构建。访问沿用后台登录与权限；目录以外的项目文件不通过此入口开放。
 
 ## 本地统一检查
 
@@ -133,6 +139,29 @@ php artisan knowledge:import-email-templates
 
 导入按 `source + eid` 幂等更新，可在 CSV 增加或修改模板后重复执行。`name`、`type`、`description`、`title`、`content`、`status` 会映射到模板字段，完整 CSV 原始行同时保存在 `raw_row` 中。
 
+## 17TRACK 物流查询
+
+少量 USPS 退件优先按 [USPS 官网手动查单约定](docs/runbooks/usps-manual-tracking.md) 使用浏览器按需核查。它不依赖付费 API；访问受限时明确交给人工。本机已验证到 403 拦截，尚未验证成功取得轨迹。下述 17TRACK 接口保留，普通查询与 Agent 均不自动登记运单。
+
+在本机 `.env` 设置 `TRACK17_TOKEN`，不要把真实密钥写入代码或提交到 Git。接口使用官方 v2.4：https://api.17track.net/en/doc。
+
+```bash
+# 查询已登记运单，输出 JSON（含查询时间、承运商状态、最新事件及轨迹）。
+php artisan logistics:track LH278367495US
+
+# 首次登记：仅在供应商明确返回“尚未登记”时登记一次，会消耗运单额度。
+php artisan logistics:track LH278367495US --register
+
+# 承运商不明确时，使用官方承运商字典确认的数字编码。
+php artisan logistics:track TRACKING_NUMBER --carrier=CARRIER_CODE
+```
+
+登记成功返回 `pending`，待供应商取得轨迹后再次查询。网络失败不自动重试登记；失败后先查询供应商状态再决定是否重试。`not_found` 表示供应商暂无轨迹，不能据此判断客户未寄出；`queried_at` 是本次请求时间，并不表示承运商刚刚更新过轨迹。普通查询不会自动登记、更换承运商或删除运单。
+
+`carrier_access_restricted`（供应商错误码 `-18019823`）表示承运商权限受限，需在 17TRACK 账号中购买适用套餐并完成后续开通流程。本次 USPS 实测遇到此限制，尚未取得真实轨迹，不能将其解释为运单无效或客户未寄出。
+
+Ticket SDK Agent 的 `read_return_status` 会查询本次已检查的退件附件中的参考号，每次调查最多查询三个不同号码，同一号码复用本次结果。未登记时需通过上述命令显式登记。物流送达、仓库收货、验货与退款执行分别核实。本接入按需查询，不配置后台轮询或 Webhook。
+
 ## HelpDesk 只读采样
 
 在 HelpDesk Developer Console 创建 Personal Access Token 后，在 `.env` 中配置：
@@ -194,13 +223,11 @@ php artisan schedule:list
 * * * * * cd /path/to/customer-service-intelligence && php artisan schedule:run >> /dev/null 2>&1
 ```
 
-当前 Mac 使用仓库内的 LaunchAgent 配置持续运行 Scheduler：
+Ubuntu 主实例已由 `csi-scheduler.timer` 每分钟运行 Laravel Scheduler。商品问答的完整监督巡检另由 `csi-qa-automation.timer` 每 6 小时执行，见[问答调度手册](docs/runbooks/product-question-ubuntu-scheduling.md)。可检查：
 
 ```bash
-cp ops/macos/com.dressafford.customer-service-intelligence.scheduler.plist \
-  ~/Library/LaunchAgents/
-launchctl bootstrap gui/$(id -u) \
-  ~/Library/LaunchAgents/com.dressafford.customer-service-intelligence.scheduler.plist
+systemctl status csi-scheduler.timer csi-qa-automation.timer
+systemctl list-timers csi-qa-automation.timer --no-pager
 ```
 
 手动运行 HelpDesk 分类和回复候选提取：
@@ -314,6 +341,8 @@ php artisan helpdesk:research:confirm \
 
 ## 取消案例业务结果核验
 
+Console 现支持按站点连接多套终端：DressAfford / EllenBridals 使用 `seawave`，DorrisWedding / DorrisBridal 使用 `mydorris`。独立凭据、路由隔离、只读研究命令和新增终端方式见[多套 Console 接入](docs/runbooks/console-multi-terminal.md)。
+
 console-new 使用只读 Admin API 提供订单、取消状态和退款事实。在 console-new 后台为本项目创建专用客户端，Token 只授予 `order.read`，然后在本地 `.env` 配置：
 
 ```dotenv
@@ -394,7 +423,7 @@ php artisan chatbot:sync \
 php artisan chatbot:sync --all
 ```
 
-完整抓取每页落库并保存检查点，中断后重复执行同一命令会从检查点继续。Laravel Scheduler 每 6 小时重读最近 80 条 Chat，通过外部 Chat ID 幂等更新近期新增或变化的会话。
+完整抓取每页落库并保存检查点，中断后重复执行同一命令会从检查点继续。Laravel Scheduler 每天北京时间 03:17 重读最近 320 条 Chat，通过外部 Chat ID 幂等更新近期新增或变化的会话。该窗口不保证覆盖超过 320 条的新增积压，也不能保证发现窗口之外旧会话的后续修改。
 
 每个 Story 的最新完整 JSON 同时下载到 `storage/app/private/chatbot/stories/{storyId}.json`，历史变更按内容哈希保存在 `chatbot_story_snapshots`。Chat 使用独立的 `chatbot_chats` 和 `chatbot_chat_events`，通过 `chatbot_ticket_links` 与 HelpDesk Conversation 建立可审核关联。
 

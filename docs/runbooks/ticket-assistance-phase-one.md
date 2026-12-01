@@ -36,7 +36,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.dressafford.customer
 
 ## 自动派工
 
-默认 `TICKET_ASSISTANCE_ENABLED=false`。配置 `TICKET_ASSISTANCE_ACTOR_ID` 为专用有效管理员，默认每轮最多创建 20 个任务。开启后 scheduler 每分钟扫描 unresolved tickets，原有增量同步每 10 分钟取回新消息；这两者延迟分别计入端到端时延。
+默认 `TICKET_ASSISTANCE_ENABLED=false`。配置 `TICKET_ASSISTANCE_ACTOR_ID` 为专用有效管理员，默认每轮最多创建 20 个任务。开启后 scheduler 每分钟扫描 unresolved tickets；HelpDesk 增量同步每天北京时间 02:00 取回所有目录的新消息，本地数据可能延迟约 24 小时，失败时更久。这两者延迟分别计入端到端时延。
 
 ```dotenv
 TICKET_ASSISTANCE_ENABLED=true

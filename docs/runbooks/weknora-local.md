@@ -1,5 +1,9 @@
 # WeKnora 本地运行手册
 
+> 2026-11-02：主实例已迁移至 `192.168.3.226`，网页为 `https://csi.test:18443`。
+> Mac 旧容器和数据卷已退役；本文后续内容保留为原本地 PoC 的历史说明。
+> 当前操作入口见 [Ubuntu 主实例运行约定](ubuntu-primary.md)，不要按下文在 Mac 重建旧业务实例。
+
 ## 1. 当前基线
 
 - 安装目录：`/Users/guohuawei/dev/WeKnora`

@@ -59,7 +59,7 @@ Evaluate in array order; the first matching rule wins. Within when, positions, c
 | order | partial | read_order | commerce_integration：Identity check exists; complete currency, discounts and original fee allocation are not guaranteed. Do not infer them. |
 | documents | partial | list_documents, inspect_document | customer_service：Reads existing supported documents/OCR only. No return-form generation, attachment preparation or general visual damage verification. |
 | destination | manual | read_policy, read_conversation | returns_operations：Obtain complete case-applicable address from verified guidance; no dedicated destination lookup or automatic address verification. |
-| return_tracking | unavailable | read_return_status | logistics_integration：The tool reports capability gaps and extracted references; no actual return-carrier lookup is configured. |
+| return_tracking | partial | read_return_status | logistics_integration：17TRACK lookup of inspected return-document references requires TRACK17_TOKEN and registered numbers. No automatic registration; carrier delivery does not prove warehouse receipt or inspection. |
 | warehouse | unavailable | read_return_status | warehouse_integration：No warehouse receipt/inspection adapter. Postal tracking or customer claims cannot establish warehouse inspection. |
 | refund_execution | unavailable | read_order | payments_operations：Order refund summaries do not prove gateway execution or settlement. No gateway query or refund execution tool. |
 

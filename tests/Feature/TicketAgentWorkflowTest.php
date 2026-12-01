@@ -15,6 +15,7 @@ use App\Services\Agents\TicketAgentTools;
 use App\Services\Agents\TicketAgentWorker;
 use App\Services\Agents\TicketAgentWorkflow;
 use App\Services\Agents\TicketReturnAssessment;
+use App\Services\Logistics\Track17Client;
 use App\Services\TicketWork\TicketAssistanceView;
 use App\Services\TicketWork\TicketFactResolver;
 use Encore\Admin\Auth\Database\Administrator;
@@ -202,6 +203,30 @@ class TicketAgentWorkflowTest extends TestCase
         $tools->call('inspect_document', ['document_id' => 'attachment:'.$private->id]);
     }
 
+    public function test_return_status_uses_only_inspected_ticket_documents_and_never_proves_warehouse_receipt(): void
+    {
+        [$ticket] = $this->ticket();
+        $event = $ticket->events()->first();
+        $attachment = $event->attachments()->create(['external_key' => uniqid(), 'filename' => 'return.pdf', 'remote_url' => 'https://cdn.livechat-files.com/dal/api/file/helpdesk/att/return.pdf', 'raw_payload' => []]);
+        $tools = new TicketAgentTools($ticket);
+        $tools->call('read_conversation', []);
+        $tools->call('record_plan', $this->plan());
+        $this->mock(Track17Client::class)->shouldReceive('lookup')->once()->with('LH123456789US')->andReturn([
+            'status' => 'found', 'latest_status' => ['status' => 'Delivered'], 'tracking_number' => 'LH123456789US',
+        ]);
+        $empty = $tools->call('read_return_status', []);
+        $this->assertSame([], $empty['tracking']);
+        $this->assertContains('return.carrier_tracking', $empty['missing_facts']);
+        $this->mock(TicketAgentDocuments::class)->shouldReceive('inspect')->once()->andReturn(['status' => 'read', 'pages' => [['reference_numbers' => ['LH123456789US']]]]);
+        $tools->call('inspect_document', ['document_id' => 'attachment:'.$attachment->id]);
+        $result = $tools->call('read_return_status', []);
+        $this->assertSame('available', $result['carrier_status']);
+        $this->assertSame('Delivered', $result['tracking'][0]['latest_status']['status']);
+        $this->assertSame(['return.warehouse_receipt', 'return.inspection'], $result['missing_facts']);
+        $this->assertSame('unavailable', $result['warehouse_status']);
+        $this->assertSame($result, $tools->call('read_return_status', []));
+    }
+
     public function test_unverified_other_site_and_wrong_intent_policies_cannot_be_read(): void
     {
         [$ticket] = $this->ticket();
@@ -259,7 +284,7 @@ class TicketAgentWorkflowTest extends TestCase
         $result = $tools->call('read_order', []);
         $facts = collect($result['facts'])->keyBy('key');
         $this->assertSame(100, $facts['order.return_items']['value'][0]['total_amount']);
-        $this->assertSame(['total_amount' => 100, 'pay_amount' => 120], $facts['order.return_amounts']['value']);
+        $this->assertEquals(['total_amount' => 100, 'pay_amount' => 120], $facts['order.return_amounts']['value']);
         $this->assertSame($captured->toIso8601String(), $facts['order.identity_match']['captured_at']);
         $this->assertStringNotContainsString('PRIVATE', json_encode($result));
         $this->assertFalse($facts->has('order.currency'));

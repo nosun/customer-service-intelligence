@@ -38,6 +38,16 @@ class ProductQuestionDraftPlanGuard
             $intents = [...$intents, ...$rule['add']];
         }
 
+        // Offering a standard size does not imply ready-to-ship inventory.
+        if (in_array('ask_in_stock', $intents, true)
+            && preg_match('/\bsize\s+(?:US\s*)?\d{1,2}\b/i', $question) === 1
+            && preg_match('/\b(?:available|order|choose|select|offer(?:ed)?|have|need)\b/i', $question) === 1
+            && preg_match('/\b(?:stock|inventory|left|sold[- ]out|on[- ]hand|ready[- ]to[- ]ship|ready[- ]made|immediate(?:ly)?|available\s+(?:now|today))\b/i', $question) !== 1
+        ) {
+            $intents = array_values(array_diff($intents, ['ask_in_stock']));
+            $intents[] = 'ask_product_details';
+        }
+
         return array_values(array_unique(array_filter(
             $intents,
             fn (mixed $intent): bool => is_string($intent) && in_array($intent, $this->supportedIntents(), true),
@@ -76,9 +86,10 @@ class ProductQuestionDraftPlanGuard
      * @param  list<string>  $missing
      * @param  list<string>  $verifiedPolicyIntents
      * @param  list<string>  $verifiedGuidanceIntents
+     * @param  list<string>  $verifiedRequestIntents
      * @return list<string>
      */
-    public function blockingReasons(array $intents, array $facts, array $missing, array $verifiedPolicyIntents = [], array $verifiedGuidanceIntents = []): array
+    public function blockingReasons(array $intents, array $facts, array $missing, array $verifiedPolicyIntents = [], array $verifiedGuidanceIntents = [], string $question = '', array $verifiedRequestIntents = []): array
     {
         $alwaysBlock = [
             'ask_product_photos', 'ask_color_photos', 'ask_fit', 'request_custom_color',
@@ -88,9 +99,16 @@ class ProductQuestionDraftPlanGuard
             'ask_restock', 'ask_tracking', 'ask_discount', 'ask_guarantee',
             'ask_refund', 'ask_order_status', 'spam_or_irrelevant',
         ];
+        if (in_array('request_change_neckline', $verifiedPolicyIntents, true)
+            && preg_match('/\b(?:neckline|neck)\b.{0,40}\b(?:higher|raised|raise)\b|\b(?:raise|raising|higher)\b.{0,40}\b(?:neckline|neck)\b|领口.{0,8}(?:改高|提高)/iu', $question) === 1
+            && preg_match('/\b(?:lower|lowering|plunging|strapless)\b|降低|低领|抹胸/iu', $question) !== 1
+        ) {
+            $alwaysBlock = array_values(array_diff($alwaysBlock, ['request_change_neckline']));
+        }
         $reasons = collect($intents)
             ->intersect($alwaysBlock)
             ->diff(array_intersect(self::GUIDANCE_INTENTS, $verifiedGuidanceIntents))
+            ->diff(array_intersect(ProductQuestionRequestAssessment::ALTERATION_INTENTS, $verifiedRequestIntents))
             ->map(fn (string $intent): string => 'intent_requires_human_review:'.$intent)
             ->values()
             ->all();
@@ -127,7 +145,7 @@ class ProductQuestionDraftPlanGuard
             ['pattern' => '/\b(?:US\s*)?\d{1,2}W\b/i', 'add' => ['ask_plus_size'], 'remove' => ['ask_in_stock', 'ask_size_recommendation']],
             ['pattern' => '/\b(?:shorten|remove)\b.{0,30}\btrain\b|\btrain\b.{0,30}\b(?:shorten|remove)\b/i', 'add' => ['request_remove_train'], 'remove' => ['request_custom_length']],
             ['pattern' => '/\b(?:add|added|adding)\b.{0,30}\bsleeves?\b|\bsleeves?\b.{0,30}\badded\b/i', 'add' => ['request_add_sleeves']],
-            ['pattern' => '/\b(?:change|changed|make)\b.{0,35}\bneckline\b|\bneckline\b.{0,35}\b(?:change|V[- ]?neck)\b/i', 'add' => ['request_change_neckline']],
+            ['pattern' => '/\b(?:change|changed|make|raise|raising)\b.{0,35}\bneckline\b|\bneckline\b.{0,35}\b(?:change|higher|raised|V[- ]?neck)\b/i', 'add' => ['request_change_neckline']],
             ['pattern' => '/\b(?:combine|mix)\b.{0,50}\b(?:top|bodice)\b.{0,50}\b(?:skirt|dress)\b/i', 'add' => ['request_mix_designs']],
             ['pattern' => '/\bin stock\b/i', 'add' => ['ask_in_stock']],
             ['pattern' => '/\brestock(?:ed|ing)?\b/i', 'add' => ['ask_restock']],

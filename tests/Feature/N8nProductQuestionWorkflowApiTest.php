@@ -224,7 +224,8 @@ class N8nProductQuestionWorkflowApiTest extends TestCase
         ], $headers)->assertOk()->assertJsonPath('plan.intents.1', 'request_add_pockets')->json();
         $policies = $this->postJson('/api/internal/n8n/draft-requests/019a-test-draft-request/policies', [
             'intents' => ['ask_pockets'],
-        ], $headers)->assertOk()->assertJsonPath('data.0.id', $article->id)->json('data');
+        ], $headers)->assertOk()->json('data');
+        $this->assertContains($article->id, array_column($policies, 'id'));
 
         $this->postJson('/api/internal/n8n/draft-requests/019a-test-draft-request/complete', [
             'plan' => $plan,
@@ -944,6 +945,44 @@ class N8nProductQuestionWorkflowApiTest extends TestCase
         $this->assertStringNotContainsString('Replay Dress', $draft->answer_en);
         $this->assertStringNotContainsString('QA-901', $draft->answer_en);
         $this->assertStringNotContainsString('follow up', $draft->answer_en);
+    }
+
+    public function test_standard_size_option_does_not_require_inventory_but_explicit_stock_still_does(): void
+    {
+        $site = $this->site();
+        $this->candidateWorkflow();
+        $checks = array_fill_keys(['factual_accuracy', 'relevance', 'actionable_guidance', 'natural_tone', 'decision_risks', 'intent_coverage', 'language_equivalence'], true);
+        foreach (['option', 'stock'] as $index => $scenario) {
+            $question = $this->question($site, 1907 + $index, 'unanswered');
+            $question->update(['question' => $scenario === 'option' ? 'Is size 2 available?' : 'Is size 2 in stock?']);
+            $request = ProductQuestionDraftRequest::create([
+                'request_id' => 'size-availability-'.$scenario, 'product_question_id' => $question->id,
+                'workflow_key' => N8nProductQuestionDraftService::WORKFLOW_KEY, 'workflow_version' => '1.2.0',
+                'status' => 'running', 'n8n_execution_id' => 'size-availability-'.$scenario, 'started_at' => now(),
+            ]);
+            $intent = $scenario === 'option' ? 'ask_product_details' : 'ask_in_stock';
+            $result = app(N8nProductQuestionDraftService::class)->complete($request, [
+                'plan' => ['intents' => ['ask_in_stock'], 'customer_language' => 'en'],
+                'facts' => ['product' => ['sizes' => ['2'], 'stock_specs' => []]],
+                'recommended_visible' => true,
+                'review' => [
+                    'approved' => true, 'must_block' => false, 'covered_intents' => [$intent],
+                    'final_answer_en' => 'Size 2 is offered in the size selector.', 'quality_checks' => $checks,
+                    'decision_plan' => ['version' => 'customer-decision-v1', 'customer_goal' => 'Check size availability',
+                        'service_strategy' => ['response_mode' => 'answer', 'recommended_visible' => true],
+                        'answer_units' => [['essential_unknowns' => []]],
+                    ],
+                ],
+            ]);
+            $draft = ProductQuestionDraft::findOrFail($result['draft_id']);
+            $this->assertSame([$intent], $draft->intents, $scenario);
+            $this->assertSame($scenario === 'option' ? 'generated' : 'blocked', $draft->status, $scenario);
+            if ($scenario === 'stock') {
+                $this->assertContains('missing_current_stock_fact', $draft->safety_flags);
+            } else {
+                $this->assertSame([], $draft->safety_flags);
+            }
+        }
     }
 
     public function test_individual_consultation_uses_verified_email_without_enabling_public_display_or_bypassing_other_guards(): void

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -16,7 +17,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->unsignedInteger('current_version')->nullable();
             $table->boolean('published')->default(false);
-            $table->json('integrations')->default('[]');
+            $table->json('integrations')->default(new Expression("('[]')"));
             $table->dateTimeTz('fetched_at');
             $table->timestamps();
             $table->unique(['channel_account_id', 'external_id']);
@@ -69,7 +70,7 @@ return new class extends Migration
             $table->string('author_type')->nullable()->index();
             $table->string('event_type')->nullable();
             $table->longText('body_text')->nullable();
-            $table->decimal('score', 8, 4)->nullable();
+            $table->double('score')->nullable();
             $table->char('content_hash', 64);
             $table->json('raw_payload');
             $table->timestamps();
@@ -82,7 +83,7 @@ return new class extends Migration
             $table->foreignId('conversation_id')->constrained()->cascadeOnDelete();
             $table->string('match_method');
             $table->decimal('confidence', 5, 4)->nullable();
-            $table->json('evidence')->default('[]');
+            $table->json('evidence')->default(new Expression("('[]')"));
             $table->string('review_status')->default('candidate')->index();
             $table->dateTimeTz('reviewed_at')->nullable();
             $table->timestamps();

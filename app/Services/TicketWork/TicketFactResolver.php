@@ -6,7 +6,7 @@ use App\Models\CommerceProduct;
 use App\Models\CommerceSite;
 use App\Models\Conversation;
 use App\Models\ConversationEvent;
-use App\Services\ConsoleNew\ConsoleNewClient;
+use App\Services\ConsoleNew\ConsoleNewConnections;
 use App\Services\TradeManager\ProductCatalogSyncService;
 use App\Services\Work\FactResult;
 use Illuminate\Support\Arr;
@@ -16,7 +16,7 @@ use Throwable;
 class TicketFactResolver
 {
     public function __construct(
-        private readonly ConsoleNewClient $console,
+        private readonly ConsoleNewConnections $consoles,
         private readonly TicketRuntimeContext $context,
         private readonly TicketOrderWorkbench $workbench,
     ) {}
@@ -83,22 +83,23 @@ class TicketFactResolver
         if ($replayFixture !== null) {
             return $this->resolveReplayFixture($plan, $replayFixture);
         }
-        if (! $this->console->isConfigured()) {
-            return $this->missing('order.lookup', 'The read-only order Fact provider is not configured.');
-        }
-
         try {
-            $orderResult = $this->console->findOrder($orderNumbers[0]);
+            $console = $this->consoles->forContext($conversation->site_key, $orderNumbers[0]);
+            $orderResult = $console->findOrder($orderNumbers[0]);
             if ($orderResult['status'] === 'not_found' || ! is_array($orderResult['data'])) {
                 return $this->missing('order.match', 'The order Fact provider did not find the referenced order.');
             }
             $order = $orderResult['data'];
+            if (strcasecmp((string) ($order['order_no'] ?? ''), $orderNumbers[0]) !== 0) {
+                return $this->missing('order.match', 'The order Fact provider returned a different order number.');
+            }
             $capturedAt = now();
             $freshUntil = $capturedAt->copy()->addMinutes(10);
             $status = Arr::wrap($order['status'] ?? []);
             $shipping = Arr::wrap($order['shipping'] ?? []);
             $identityMatch = $this->identityMatches($conversation, $order);
             $facts = [
+                $this->fact('order.console', $console->source(), $capturedAt, $freshUntil),
                 $this->fact('order.found', true, $capturedAt, $freshUntil),
                 $this->fact('order.identity_match', $identityMatch, $capturedAt, $freshUntil),
                 $this->fact('order.status', $status['order_status_text'] ?? $status['order_status'] ?? null, $capturedAt, $freshUntil),
@@ -116,7 +117,7 @@ class TicketFactResolver
                 $missing[] = 'order.shipping_status';
             }
             if (in_array('production_order_status', $plan['intents'], true)) {
-                $workOrders = $this->console->workOrders($orderNumbers[0]);
+                $workOrders = $console->workOrders($orderNumbers[0]);
                 $statuses = collect($workOrders['items'])->map(fn ($item): array => array_filter([
                     'work_process' => data_get($item, 'work_process_text'),
                     'product_status' => data_get($item, 'product_status_text'),
@@ -344,6 +345,7 @@ class TicketFactResolver
         }
         $order = $summary['order'];
         $values = [
+            'order.console' => $summary['console'] ?? null,
             'order.status' => data_get($order, 'status.order_status_text'),
             'order.shipping_status' => data_get($order, 'status.shipping_status_text'),
             'order.cancelled' => data_get($order, 'status.order_status') === -1,
@@ -385,7 +387,19 @@ class TicketFactResolver
         $ticketEmail = mb_strtolower(trim((string) $conversation->requester_email));
         $orderEmail = mb_strtolower(trim((string) data_get($order, 'customer.email')));
 
-        return $ticketEmail === '' || $orderEmail === '' ? null : hash_equals($ticketEmail, $orderEmail);
+        if ($ticketEmail === '' || $orderEmail === '') {
+            return null;
+        }
+        if (! hash_equals($ticketEmail, $orderEmail)) {
+            return false;
+        }
+        $site = ConsoleNewConnections::normalizeSite((string) $conversation->site_key);
+        if ($site === '') {
+            return true;
+        }
+        $host = ConsoleNewConnections::normalizeSite((string) data_get($order, 'site.url'));
+
+        return $host === '' ? null : ($site === $host || (! str_contains($site, '.') && $host === $site.'.com'));
     }
 
     /** @return array{facts:list<array<string,mixed>>,missing_facts:list<string>,safety_flags:list<string>} */

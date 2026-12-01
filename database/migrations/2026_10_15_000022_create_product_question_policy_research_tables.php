@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -35,24 +36,24 @@ return new class extends Migration
 
         Schema::create('product_question_policy_candidates', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('product_question_policy_run_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('product_question_policy_run_id')->constrained(indexName: 'product_question_policy_candidates_product_quest_01e6657395')->cascadeOnDelete();
             $table->foreignId('commerce_site_id')->constrained()->cascadeOnDelete();
             $table->string('scenario_key')->index();
             $table->string('category')->index();
             $table->string('title');
             $table->text('definition');
             $table->text('applicability');
-            $table->json('required_facts')->default('[]');
-            $table->json('policy_rules')->default('[]');
-            $table->json('decision_tree')->default('[]');
-            $table->json('reply_strategy')->default('[]');
-            $table->json('reply_templates')->default('[]');
-            $table->json('action_steps')->default('[]');
-            $table->json('prohibited_claims')->default('[]');
-            $table->json('escalation_rules')->default('[]');
+            $table->json('required_facts')->default(new Expression("('[]')"));
+            $table->json('policy_rules')->default(new Expression("('[]')"));
+            $table->json('decision_tree')->default(new Expression("('[]')"));
+            $table->json('reply_strategy')->default(new Expression("('[]')"));
+            $table->json('reply_templates')->default(new Expression("('[]')"));
+            $table->json('action_steps')->default(new Expression("('[]')"));
+            $table->json('prohibited_claims')->default(new Expression("('[]')"));
+            $table->json('escalation_rules')->default(new Expression("('[]')"));
             $table->json('evidence_question_ids');
-            $table->json('conflicts')->default('[]');
-            $table->json('open_questions')->default('[]');
+            $table->json('conflicts')->default(new Expression("('[]')"));
+            $table->json('open_questions')->default(new Expression("('[]')"));
             $table->decimal('confidence', 5, 4);
             $table->string('review_status')->default('candidate')->index();
             $table->text('review_notes')->nullable();

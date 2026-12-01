@@ -83,7 +83,7 @@ return new class extends Migration
             $table->string('download_status')->default('remote');
             $table->json('raw_payload');
             $table->timestamps();
-            $table->unique(['conversation_event_id', 'external_key']);
+            $table->unique(['conversation_event_id', 'external_key'], 'conversation_attachments_conversation_event_id_e_53cec65fe6');
         });
 
         Schema::create('channel_sync_runs', function (Blueprint $table): void {

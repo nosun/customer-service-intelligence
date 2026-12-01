@@ -5,8 +5,10 @@ namespace App\Services\TradeManager;
 use App\Models\CommerceSite;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 class ProductQuestionClient
 {
@@ -52,6 +54,23 @@ class ProductQuestionClient
     }
 
     /** @return array<string, mixed> */
+    public function uploadImage(CommerceSite $site, UploadedFile $image, string $reason): array
+    {
+        $data = $this->data($this->request($site)
+            ->attach('image', $image->getContent(), 'illustration.jpg', ['Content-Type' => 'image/jpeg'])
+            ->post('product-questions/images', ['reason' => $reason]));
+        $uploaded = $data['image'] ?? null;
+        if (! is_array($uploaded) || ! is_string($uploaded['path'] ?? null) || trim($uploaded['path']) === ''
+            || strlen($uploaded['path']) > 2048 || ! is_string($uploaded['url'] ?? null)
+            || ! filter_var($uploaded['url'], FILTER_VALIDATE_URL)
+            || ! in_array(parse_url($uploaded['url'], PHP_URL_SCHEME), ['https', 'http'], true)) {
+            throw new RuntimeException('The QA image upload API returned an invalid image.');
+        }
+
+        return $uploaded;
+    }
+
+    /** @return array<string, mixed> */
     public function previewReply(CommerceSite $site, int $questionId, array $payload): array
     {
         return $this->data($this->request($site)->patch(
@@ -76,11 +95,27 @@ class ProductQuestionClient
             ]));
     }
 
+    /** @return array<string, mixed> */
+    public function previewClose(CommerceSite $site, int $questionId, string $reason): array
+    {
+        return $this->data($this->request($site)->patch('product-questions/'.$questionId.'/close', [
+            'reason' => $reason, 'preview' => true,
+        ]));
+    }
+
+    /** @return array<string, mixed> */
+    public function confirmClose(CommerceSite $site, int $questionId, string $reason, string $confirmToken, string $idempotencyKey): array
+    {
+        return $this->data($this->request($site)->withHeader('Idempotency-Key', $idempotencyKey)
+            ->patch('product-questions/'.$questionId.'/close', [
+                'reason' => $reason, 'confirm_token' => $confirmToken,
+            ]));
+    }
+
     private function request(CommerceSite $site): PendingRequest
     {
         return Http::baseUrl(rtrim($site->admin_api_url, '/'))
             ->acceptJson()
-            ->asJson()
             ->withToken($site->api_token)
             ->withHeader('X-Request-Id', 'csi-'.Str::uuid())
             ->timeout(20)

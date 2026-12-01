@@ -2,6 +2,11 @@
 
 return [
 
+    'track17' => [
+        'token' => env('TRACK17_TOKEN'),
+        'timeout' => (int) env('TRACK17_TIMEOUT', 20),
+    ],
+
     'gmail' => [
         'gws_binary' => env('GWS_BINARY', 'gws'),
     ],
@@ -53,6 +58,7 @@ return [
         'analysis_internal_api_token' => env('N8N_ANALYSIS_INTERNAL_API_TOKEN'),
         'base_url' => env('N8N_BASE_URL', 'http://127.0.0.1:5678'),
         'draft_webhook_path' => env('N8N_DRAFT_WEBHOOK_PATH', '/webhook/product-question-draft-v1'),
+        'product_question_workflow_version' => env('N8N_PRODUCT_QUESTION_WORKFLOW_VERSION', '1.1.0'),
         'ticket_investigation_enabled' => env('N8N_TICKET_INVESTIGATION_ENABLED', false),
         'ticket_investigation_webhook_path' => env('N8N_TICKET_INVESTIGATION_WEBHOOK_PATH', '/webhook/ticket-draft-v2'),
         'ticket_draft_webhook_path' => env('N8N_TICKET_DRAFT_WEBHOOK_PATH', '/webhook/ticket-draft-v1'),

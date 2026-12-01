@@ -20,7 +20,7 @@ return new class extends Migration
             $table->unsignedInteger('verification_attempts')->default(0);
             $table->string('error_message')->nullable();
             $table->timestamps();
-            $table->unique(['knowledge_article_id', 'knowledge_base_id']);
+            $table->unique(['knowledge_article_id', 'knowledge_base_id'], 'knowledge_publications_knowledge_article_id_know_bb99f20adf');
         });
     }
 

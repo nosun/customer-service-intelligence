@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -48,7 +49,7 @@ return new class extends Migration
             $table->boolean('visible')->default(false)->index();
             $table->unsignedTinyInteger('notice_status')->default(0)->index();
             $table->string('notice_status_text')->default('');
-            $table->json('images')->default('[]');
+            $table->json('images')->default(new Expression("('[]')"));
             $table->integer('weight')->default(0);
             $table->unsignedInteger('helpful')->default(0);
             $table->dateTimeTz('remote_created_at')->nullable();
@@ -59,7 +60,7 @@ return new class extends Migration
             $table->dateTimeTz('synced_at');
             $table->string('review_status')->default('unreviewed')->index();
             $table->text('analysis_notes')->nullable();
-            $table->json('tags')->default('[]');
+            $table->json('tags')->default(new Expression("('[]')"));
             $table->unsignedBigInteger('reviewed_by')->nullable();
             $table->dateTimeTz('reviewed_at')->nullable();
             $table->timestamps();

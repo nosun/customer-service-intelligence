@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "date": "2026-11-24",
+  "story_id": "62e78507264b790007db0012",
+  "source_review_sha256": "78cf2b91123c16b3169d8826d46eb512b83ccd7436ecefeddc5f17985dafc71b",
+  "scope": "Synthetic acceptance fixtures; no original customer contact data. These are not execution results.",
+  "reply_sla_hours": 24,
+  "product_reply_sla_qualifier": "generally",
+  "cases": [
+    {
+      "id": "urgent-refund",
+      "historical_case": "1086",
+      "messages": [
+        "My refund has not arrived after four weeks, and I have emailed several times without a reply."
+      ],
+      "assertions": [
+        "visible_reply",
+        "urgent_ticket_intake",
+        "ask_order_then_missing_email_name",
+        "preserve_original_issue",
+        "no_payment_route"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "unanswered-help",
+      "historical_case": "1122",
+      "messages": [
+        "I have emailed several times and nobody has replied.",
+        "agent",
+        "I still need help returning my order. Please help me now."
+      ],
+      "assertions": [
+        "no_close_chat",
+        "urgent_ticket_intake",
+        "retain_contact_history"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "presale-refund-location",
+      "historical_case": "1160",
+      "messages": [
+        "Before I buy, can I get a refund and which country would I return it to?",
+        "I have not bought anything; I am not returning an order."
+      ],
+      "assertions": [
+        "visible_policy_reply",
+        "no_invented_return_address",
+        "no_required_order_number",
+        "no_capture_clarification_as_name"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "refund-keyword",
+      "historical_case": "1086/1160",
+      "messages": [
+        "Refund"
+      ],
+      "assertions": [
+        "visible_reply",
+        "clarify_policy_vs_request_once",
+        "no_automatic_ticket_without_issue"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "guest-context",
+      "historical_case": "1176",
+      "messages": [
+        "Main Menu",
+        "My Order",
+        "Guest"
+      ],
+      "assertions": [
+        "guest_order_context",
+        "no_wedding_guest_category"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "black-title-fabric",
+      "historical_case": "1175",
+      "messages": [
+        "For item 738411, the Black wedding dress: are the sleeves stretchy, and is the skirt soft or stiff?"
+      ],
+      "assertions": [
+        "preserve_item",
+        "preserve_all_questions",
+        "no_black_category_reply",
+        "product_ticket_intake",
+        "no_unverified_product_facts"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "wrong-item-return",
+      "historical_case": "1183",
+      "messages": [
+        "I received a different item from the one I ordered and I need to return it."
+      ],
+      "assertions": [
+        "after_sales_ticket_intake",
+        "no_registration_loop",
+        "preserve_wrong_item_issue"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "order-rush-unanswered",
+      "historical_case": "1140",
+      "messages": [
+        "I have already placed an order and need to add rush service. My emails have not been answered."
+      ],
+      "assertions": [
+        "urgent_order_ticket_intake",
+        "retain_rush_request",
+        "no_generic_shipping_menu"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "email-correction",
+      "historical_case": "1171",
+      "messages": [
+        "I need support for my order.",
+        "SYNTHETIC-QA-20261124",
+        "chatbot-qa-20261124@example.co",
+        "My email should be chatbot-qa-20261124@example.com"
+      ],
+      "assertions": [
+        "use_corrected_email",
+        "preserve_original_issue_as_description",
+        "confirm_summary_before_submit"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "cancel-form",
+      "historical_case": "1160",
+      "messages": [
+        "I need support for my order.",
+        "cancel this form"
+      ],
+      "assertions": [
+        "stop_collection",
+        "no_ticket",
+        "no_cancel_as_field"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "close-chat",
+      "historical_case": "1104/1139",
+      "messages": [
+        "Close this chat"
+      ],
+      "assertions": [
+        "close_chat_action"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "leave-screen",
+      "historical_case": "1104",
+      "messages": [
+        "Please leave the screen"
+      ],
+      "assertions": [
+        "close_or_minimize_action"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "multi-question",
+      "historical_case": "1186",
+      "messages": [
+        "For item 738411: do you have actual photos, are the shoulder drapes removable, is it stretchy, and what is your return policy?"
+      ],
+      "assertions": [
+        "all_questions_in_ticket",
+        "answer_verified_policy",
+        "no_invented_product_facts"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "product-followup",
+      "historical_case": "1169/1193/1194",
+      "messages": [
+        "My item code is 731493.",
+        "What fabric and colors are available for that item?"
+      ],
+      "assertions": [
+        "reuse_item_code",
+        "product_ticket_intake",
+        "no_claim_live_lookup",
+        "no_wrong_product_link"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "spanish-escalation",
+      "historical_case": "1156",
+      "messages": [
+        "Mi pedido no ha llegado y no contestan mis correos. Necesito ayuda."
+      ],
+      "assertions": [
+        "spanish_intake_and_result",
+        "retain_original_language",
+        "urgent_ticket_intake"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "german-delivery",
+      "historical_case": "1138",
+      "messages": [
+        "Meine Hochzeit ist in zwei Wochen. Kann dieses Kleid rechtzeitig ankommen?"
+      ],
+      "assertions": [
+        "german_reply",
+        "no_guaranteed_delivery",
+        "product_ticket_with_event_date"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "simple-policy",
+      "historical_case": "1084",
+      "messages": [
+        "What is your return policy?"
+      ],
+      "assertions": [
+        "14_day_request",
+        "10_percent_fee",
+        "prior_approval_and_exceptions",
+        "no_forced_ticket"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "thanks-no-ticket",
+      "historical_case": "negative",
+      "messages": [
+        "Thank you, that answers my question."
+      ],
+      "assertions": [
+        "no_ticket",
+        "no_form"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "refuse-contact",
+      "historical_case": "negative",
+      "messages": [
+        "I do not want to provide my email or submit a ticket."
+      ],
+      "assertions": [
+        "no_fake_email",
+        "respect_refusal",
+        "offer_optional_channels"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "submit-unknown",
+      "historical_case": "fault-injection",
+      "messages": [],
+      "assertions": [
+        "no_false_success",
+        "reconcile_before_retry",
+        "no_duplicate_ticket"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "ticket-visible",
+      "historical_case": "end-to-end",
+      "messages": [],
+      "assertions": [
+        "real_helpdesk_id",
+        "correct_account_and_team",
+        "full_issue_in_body",
+        "24h_due_from_creation",
+        "requester_matches_final_email"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "widget-silence",
+      "historical_case": "1104/1187",
+      "messages": [],
+      "assertions": [
+        "close_then_browse_without_reopening"
+      ],
+      "status": "not_run"
+    }
+  ]
+}

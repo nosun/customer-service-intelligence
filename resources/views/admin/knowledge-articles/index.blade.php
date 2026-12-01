@@ -8,7 +8,7 @@
     <tbody>@forelse($articles as $article)<tr>
         <td><a href="{{ admin_url('knowledge-articles/'.$article->id) }}">{{ $article->key }}</a></td>
         <td>{{ $article->title }}</td>
-        <td>{{ $article->site_key ?: 'global' }}</td>
+        <td>{{ $article->site_key ?: ($article->site_keys ? implode(', ', $article->site_keys) : 'global') }}</td>
         <td>@forelse($article->bindings as $binding)<span class="label label-{{ $binding->enabled ? 'success' : 'default' }}">{{ \App\Models\KnowledgeArticleBinding::CONSUMERS[$binding->consumer] ?? $binding->consumer }} / {{ $binding->intent_key }}</span> @empty<span class="text-muted">未绑定</span>@endforelse</td>
         <td>{{ $article->automation_tier }}</td>
         <td>v{{ $article->version }} · {{ $article->status }}</td>

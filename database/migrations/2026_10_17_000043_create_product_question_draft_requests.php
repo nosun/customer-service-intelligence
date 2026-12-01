@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->uuid('request_id')->unique();
             $table->foreignId('product_question_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('product_question_draft_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignId('product_question_draft_id')->nullable()->constrained(indexName: 'product_question_draft_requests_product_question_141080452e')->nullOnDelete();
             $table->string('workflow_key');
             $table->string('workflow_version');
             $table->string('status')->index();
@@ -22,7 +22,7 @@ return new class extends Migration
             $table->dateTimeTz('finished_at')->nullable();
             $table->timestamps();
 
-            $table->index(['product_question_id', 'created_at']);
+            $table->index(['product_question_id', 'created_at'], 'product_question_draft_requests_product_question_354bf67138');
         });
     }
 

@@ -6,14 +6,17 @@ use App\Http\Controllers\Controller;
 use App\Models\CommerceProduct;
 use App\Models\CommerceSite;
 use App\Models\ProductQuestion;
+use App\Models\ProductQuestionAgentRun;
 use App\Models\ProductQuestionAnalysis;
 use App\Models\ProductQuestionDraftFeedback;
 use App\Models\ProductQuestionDraftRequest;
 use App\Services\N8n\N8nDraftWorkflowClient;
 use App\Services\N8n\WorkflowRegistry;
+use App\Services\ProductQuestions\Codex\Workflow;
 use App\Services\ProductQuestions\N8nProductQuestionDraftService;
 use App\Services\ProductQuestions\ProductQuestionDraftFeedbackRecorder;
 use App\Services\ProductQuestions\ProductQuestionDraftInput;
+use App\Services\ProductQuestions\ProductQuestionFactContract;
 use App\Services\TradeManager\ProductCatalogSyncService;
 use App\Services\TradeManager\ProductQuestionClient;
 use App\Services\TradeManager\ProductQuestionSyncService;
@@ -102,6 +105,7 @@ class ProductQuestionController extends Controller
             ->where('external_id', $questionId)
             ->firstOrFail();
         $question->draftRequests()
+            ->when(config('qa_codex.engine') === 'codex', fn ($query) => $query->whereRaw('1 = 0'))
             ->whereIn('status', ['queued', 'running'])
             ->where('updated_at', '<', now()->subMinutes(10))
             ->each(fn (ProductQuestionDraftRequest $draftRequest) => $draftRequest->update([
@@ -111,7 +115,13 @@ class ProductQuestionController extends Controller
             ]));
         $draft = $question->drafts()->latest('id')->first();
         $draftRequest = $question->draftRequests()->latest('id')->first();
+        $agentRun = config('qa_codex.engine') === 'codex' ? $question->agentRuns()->latest('created_at')->first() : null;
+        if (config('qa_codex.engine') === 'codex') {
+            $draftRequest = null;
+        }
+        $uploadedImages = session($this->imageUploadKey($site, $questionId), []);
         $preview = session($this->previewKey($site, $questionId));
+        $closePreview = session($this->closePreviewKey($site, $questionId));
         $productSnapshot = CommerceProduct::query()
             ->where('commerce_site_id', $site->id)
             ->where('sn', $question->sn)
@@ -120,7 +130,7 @@ class ProductQuestionController extends Controller
         return $content
             ->title('问答 #'.$questionId)
             ->description($site->name)
-            ->body(view('admin.product-questions.show', compact('site', 'question', 'preview', 'productSnapshot', 'draft', 'draftRequest')));
+            ->body(view('admin.product-questions.show', compact('site', 'question', 'preview', 'closePreview', 'productSnapshot', 'draft', 'draftRequest', 'agentRun', 'uploadedImages')));
     }
 
     public function saveGuidance(Request $request, int $questionId): RedirectResponse
@@ -172,16 +182,26 @@ class ProductQuestionController extends Controller
             ->where('commerce_site_id', $site->id)
             ->where('external_id', $questionId)
             ->firstOrFail();
-        if (! $question->remote_present || $question->reply_status !== 'unanswered') {
-            admin_toastr('只有仍在线且尚未回复的问题可以生成 Draft。', 'warning');
+        if (! $question->remote_present || (int) $question->status !== 1 || $question->reply_status !== 'unanswered') {
+            admin_toastr('只有仍在线、开放且尚未回复的问题可以生成 Draft。', 'warning');
 
             return back();
         }
         if (array_key_exists('draft_guidance', $validated)) {
             $this->updateGuidance($question, $validated['draft_guidance']);
         }
+        if (config('qa_codex.engine') === 'codex') {
+            try {
+                $run = app(Workflow::class)->enqueue($question->fresh(), (bool) ($validated['force'] ?? false));
+                admin_toastr('Codex 调查任务：'.$run->status.'。试运行仅保存草稿，仍由人工最终发布。', 'success');
+            } catch (Throwable $exception) {
+                admin_toastr($this->message($exception), 'error');
+            }
+
+            return redirect(admin_url("product-questions/{$questionId}?site_id={$site->id}"));
+        }
         try {
-            $workflows->active(N8nProductQuestionDraftService::WORKFLOW_KEY, N8nProductQuestionDraftService::WORKFLOW_VERSION);
+            $workflows->active(N8nProductQuestionDraftService::WORKFLOW_KEY, N8nProductQuestionDraftService::defaultWorkflowVersion());
         } catch (Throwable $exception) {
             admin_toastr($this->message($exception), 'error');
 
@@ -192,7 +212,7 @@ class ProductQuestionController extends Controller
         $reusable = $question->draftRequests()
             ->where('status', 'completed')
             ->where('workflow_key', N8nProductQuestionDraftService::WORKFLOW_KEY)
-            ->where('workflow_version', N8nProductQuestionDraftService::WORKFLOW_VERSION)
+            ->where('workflow_version', N8nProductQuestionDraftService::defaultWorkflowVersion())
             ->where('input_hash', $input['hash'])
             ->whereNotNull('product_question_draft_id')
             ->latest('id')
@@ -203,7 +223,7 @@ class ProductQuestionController extends Controller
                 'product_question_id' => $question->id,
                 'product_question_draft_id' => $reusable->product_question_draft_id,
                 'workflow_key' => N8nProductQuestionDraftService::WORKFLOW_KEY,
-                'workflow_version' => N8nProductQuestionDraftService::WORKFLOW_VERSION,
+                'workflow_version' => N8nProductQuestionDraftService::defaultWorkflowVersion(),
                 'input_hash' => $input['hash'],
                 'input_snapshot' => $input['snapshot'],
                 'reused_from_request_id' => $reusable->id,
@@ -229,7 +249,7 @@ class ProductQuestionController extends Controller
             'request_id' => (string) Str::uuid(),
             'product_question_id' => $question->id,
             'workflow_key' => N8nProductQuestionDraftService::WORKFLOW_KEY,
-            'workflow_version' => N8nProductQuestionDraftService::WORKFLOW_VERSION,
+            'workflow_version' => N8nProductQuestionDraftService::defaultWorkflowVersion(),
             'input_hash' => $input['hash'],
             'input_snapshot' => $input['snapshot'],
             'force_regeneration' => $force,
@@ -251,6 +271,35 @@ class ProductQuestionController extends Controller
         return redirect(admin_url("product-questions/{$questionId}?site_id={$site->id}"));
     }
 
+    public function uploadImage(Request $request, int $questionId, ProductQuestionClient $client): JsonResponse
+    {
+        $data = $request->validate([
+            'site_id' => ['required', 'integer'],
+            'image' => ['bail', 'required', 'file', 'image', 'mimes:jpg,jpeg', 'max:2048', 'dimensions:min_width=1,min_height=1'],
+            'reason' => ['nullable', 'string', 'max:1000'],
+        ]);
+        $site = CommerceSite::query()->where('enabled', true)->findOrFail($data['site_id']);
+        ProductQuestion::query()->withoutReplay()->where('commerce_site_id', $site->id)
+            ->where('external_id', $questionId)->where('remote_present', true)->where('status', 1)->firstOrFail();
+        $key = $this->imageUploadKey($site, $questionId);
+        $images = session($key, []);
+        if (count($images) >= 10) {
+            return response()->json(['message' => '当前会话中本题最多上传 10 张图片。'], 422);
+        }
+
+        try {
+            $image = $client->uploadImage($site, $request->file('image'),
+                trim((string) ($data['reason'] ?? '')) ?: "CSI product question #{$questionId} reply illustration");
+        } catch (Throwable $exception) {
+            return response()->json(['message' => $this->message($exception)], 502);
+        }
+        $images = collect($images)->push($image)->unique('path')->values()->all();
+        session()->put($key, $images);
+        session()->forget($this->previewKey($site, $questionId));
+
+        return response()->json(['image' => $image, 'message' => '图片已上传，尚未绑定或发布；请重新生成 Preview。'], 201);
+    }
+
     public function previewReply(
         Request $request,
         int $questionId,
@@ -264,18 +313,35 @@ class ProductQuestionController extends Controller
             ->firstOrFail();
         $payload = $request->validate([
             'answer' => ['required', 'string', 'max:100000'],
+            'images_present' => ['sometimes', Rule::in(['1', 1])],
+            'images' => ['sometimes', 'array', 'max:10'],
+            'images.*' => ['required', 'string', 'max:2048', 'distinct'],
             'visible' => ['required', Rule::in(['0', '1', 0, 1])],
             'reason' => ['nullable', 'string', 'max:1000'],
         ]);
+        if (isset($payload['images_present']) || array_key_exists('images', $payload)) {
+            $paths = $payload['images'] ?? [];
+            $allowed = collect($question->images ?? [])->merge(session($this->imageUploadKey($site, $questionId), []))
+                ->pluck('path')->filter()->all();
+            if (array_diff($paths, $allowed) !== []) {
+                return back()->withErrors(['images' => '图片必须来自本题已有附件或当前会话中本题的上传记录，请重新上传。'])->withInput();
+            }
+            $payload['images'] = array_values($paths);
+        }
+        unset($payload['images_present']);
         $payload['visible'] = (int) $payload['visible'];
         $payload['reason'] = trim((string) ($payload['reason'] ?? ''))
             ?: "CSI reviewed product question reply #{$questionId}";
+        // Editors decide visibility; AI draft flags remain available for review.
         $latestDraft = $question->drafts()->latest('id')->first();
-        if ($payload['visible'] === 1
-            && ($question->analysis?->intent_key === 'ask_order_status'
-                || ($latestDraft !== null && ! $latestDraft->recommended_visible))
-        ) {
-            return back()->withErrors(['visible' => '该问题涉及私密订单事实或被安全规则标记，必须使用隐藏回复。'])->withInput();
+        $contract = app(ProductQuestionFactContract::class);
+        $intents = array_merge((array) ($latestDraft?->intents ?? []), array_filter([$question->analysis?->intent_key]));
+        if ($payload['visible'] === 1 && (
+            $contract->requiresPrivateReply($intents)
+            || in_array('private_order_lookup', $latestDraft?->missing_facts ?? [], true)
+            || $contract->containsPrivateIdentifier($payload['answer'], $question->email)
+        )) {
+            return back()->withErrors(['visible' => '该问题涉及私密订单事实，或回复包含客户邮箱、订单标识，必须使用隐藏回复。'])->withInput();
         }
 
         try {
@@ -346,10 +412,70 @@ class ProductQuestionController extends Controller
             ProductQuestionDraftFeedback::query()
                 ->whereKey((int) $preview['draft_feedback_id'])
                 ->update(['status' => 'confirmed', 'confirmed_at' => now()]);
+            $confirmed = ProductQuestionDraftFeedback::find((int) $preview['draft_feedback_id']);
+            if ($confirmed?->product_question_draft_id !== null) {
+                ProductQuestionAgentRun::where('product_question_id', $confirmed->product_question_id)
+                    ->where('product_question_draft_id', $confirmed->product_question_draft_id)
+                    ->update(['status' => 'published_by_human']);
+            }
         }
-        session()->forget($key);
+        session()->forget([$key, $this->imageUploadKey($site, $questionId)]);
         $notification = data_get($result, 'notification.status');
         admin_toastr('回复已提交'.($notification ? "，通知状态：{$notification}" : '').'。', 'success');
+
+        return redirect(admin_url("product-questions/{$questionId}?site_id={$site->id}"));
+    }
+
+    public function previewClose(Request $request, int $questionId, ProductQuestionClient $client): RedirectResponse
+    {
+        $data = $request->validate(['site_id' => ['required', 'integer'], 'reason' => ['required', 'string', 'max:1000']]);
+        $site = CommerceSite::query()->where('enabled', true)->findOrFail($data['site_id']);
+        ProductQuestion::query()->withoutReplay()->where('commerce_site_id', $site->id)
+            ->where('external_id', $questionId)->where('remote_present', true)->where('status', 1)->firstOrFail();
+        $reason = trim($data['reason']);
+        try {
+            $result = $client->previewClose($site, $questionId, $reason);
+        } catch (Throwable $exception) {
+            admin_toastr($this->message($exception), 'error');
+
+            return back()->withInput();
+        }
+        session()->put($this->closePreviewKey($site, $questionId), [
+            'payload' => ['reason' => $reason],
+            'confirm_token' => data_get($result, 'operation.confirm_token'),
+            'confirm_expires_at' => data_get($result, 'operation.confirm_expires_at'),
+            'changes' => data_get($result, 'operation.changes', []),
+            'idempotency_key' => (string) Str::uuid(),
+        ]);
+        admin_toastr('关闭 Preview 已生成；请核对原因和状态后确认。', 'success');
+
+        return redirect(admin_url("product-questions/{$questionId}?site_id={$site->id}"));
+    }
+
+    public function confirmClose(Request $request, int $questionId, ProductQuestionClient $client, ProductQuestionSyncService $sync): RedirectResponse
+    {
+        $data = $request->validate(['site_id' => ['required', 'integer']]);
+        $site = CommerceSite::query()->where('enabled', true)->findOrFail($data['site_id']);
+        ProductQuestion::query()->withoutReplay()->where('commerce_site_id', $site->id)
+            ->where('external_id', $questionId)->where('remote_present', true)->where('status', 1)->firstOrFail();
+        $key = $this->closePreviewKey($site, $questionId);
+        $preview = session($key);
+        abort_unless(is_array($preview)
+            && is_string(data_get($preview, 'payload.reason')) && trim($preview['payload']['reason']) !== ''
+            && is_string($preview['confirm_token'] ?? null) && is_string($preview['idempotency_key'] ?? null),
+            422, '请先生成关闭 Preview。');
+        try {
+            $result = $client->confirmClose($site, $questionId, $preview['payload']['reason'], $preview['confirm_token'], $preview['idempotency_key']);
+        } catch (Throwable $exception) {
+            admin_toastr($this->message($exception).'；重试将复用原幂等键，如状态已变化请重新生成关闭 Preview。', 'error');
+
+            return back();
+        }
+        if (is_array($result['question'] ?? null)) {
+            $sync->storeQuestion($site, $result['question']);
+        }
+        session()->forget([$key, $this->previewKey($site, $questionId)]);
+        admin_toastr('问题已关闭。', 'success');
 
         return redirect(admin_url("product-questions/{$questionId}?site_id={$site->id}"));
     }
@@ -472,8 +598,13 @@ class ProductQuestionController extends Controller
 
     private function applyFilters(Builder $query, Request $request): void
     {
+        if ($request->query('reply_status') === 'closed') {
+            $query->where('status', 0);
+        } elseif ($request->query('reply_status') === 'unanswered') {
+            $query->where('status', 1);
+        }
         foreach (['reply_status', 'review_status', 'reply_source'] as $field) {
-            if ($request->filled($field)) {
+            if ($request->filled($field) && ! ($field === 'reply_status' && $request->query($field) === 'closed')) {
                 $query->where($field, $request->query($field));
             }
         }
@@ -527,7 +658,7 @@ class ProductQuestionController extends Controller
 
         return [
             'all' => (clone $query)->count(),
-            'unanswered' => (clone $query)->where('reply_status', 'unanswered')->count(),
+            'unanswered' => (clone $query)->where('status', 1)->where('reply_status', 'unanswered')->count(),
             'unreviewed' => (clone $query)->where('review_status', 'unreviewed')->count(),
             'reviewed' => (clone $query)->where('review_status', 'reviewed')->count(),
             'ai_analyzed' => (clone $query)->whereHas('analysis')->count(),
@@ -546,9 +677,19 @@ class ProductQuestionController extends Controller
             : $sites->first();
     }
 
+    private function imageUploadKey(CommerceSite $site, int $questionId): string
+    {
+        return "product_question_uploaded_images.{$site->id}.{$questionId}";
+    }
+
     private function previewKey(CommerceSite $site, int $questionId): string
     {
         return "product_question_preview.{$site->id}.{$questionId}";
+    }
+
+    private function closePreviewKey(CommerceSite $site, int $questionId): string
+    {
+        return "product_question_close_preview.{$site->id}.{$questionId}";
     }
 
     private function message(Throwable $exception): string

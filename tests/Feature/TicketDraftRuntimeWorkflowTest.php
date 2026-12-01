@@ -382,6 +382,7 @@ class TicketDraftRuntimeWorkflowTest extends TestCase
             'request_id' => 'order-request-1',
             'data' => [
                 'order_no' => 'dad20261018-10001',
+                'site' => ['url' => 'https://www.dressafford.com'],
                 'customer' => ['email' => 'customer@example.test'],
                 'status' => ['order_status_text' => 'Processing', 'shipping_status_text' => 'Not shipped'],
                 'shipping' => ['carrier' => null, 'tracking_no' => null, 'logistics_status' => 'NOT_SHIPPED'],

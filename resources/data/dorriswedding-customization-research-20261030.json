@@ -1,0 +1,1333 @@
+{
+  "schema_version": 1,
+  "batch_key": "dorriswedding-customization-20261030",
+  "site_key": "dorriswedding",
+  "site_id_at_capture": 2,
+  "captured_date": "2026-10-30",
+  "scope": "Local synced answered non-replay Q&A; no fresh remote sync. Historical author/provenance not independently verified; snapshots are observations, not current policy.",
+  "scan": {
+    "total_answered": 5619,
+    "broad_keyword_candidates": 2443,
+    "selected": 48,
+    "method": "Purposeful coverage sample; 8 initial groups x 6; not a random sample or prevalence estimate. Selection groups are routing aids, not asserted classifications.",
+    "filter": "English customization keywords across question and answer; may include template false positives and miss non-English requests."
+  },
+  "analysis": {
+    "provider": "minimax",
+    "model": "MiniMax-M3",
+    "calls": [
+      {
+        "batch": 0,
+        "model": "MiniMax-M3",
+        "request_id": "07333f3e589017525d088cba3830ee6e",
+        "usage": {
+          "total_tokens": 5126,
+          "total_characters": 0,
+          "prompt_tokens": 2360,
+          "completion_tokens": 2766,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          }
+        }
+      },
+      {
+        "batch": 1,
+        "model": "MiniMax-M3",
+        "request_id": "07333f4de8c7a6a1d1c845771708f242",
+        "usage": {
+          "total_tokens": 4855,
+          "total_characters": 0,
+          "prompt_tokens": 2258,
+          "completion_tokens": 2597,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          }
+        }
+      },
+      {
+        "batch": 2,
+        "model": "MiniMax-M3",
+        "request_id": "07333f4f74d94e4c9a60c0a6fe121a4c",
+        "usage": {
+          "total_tokens": 5824,
+          "total_characters": 0,
+          "prompt_tokens": 2821,
+          "completion_tokens": 3003,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          }
+        }
+      },
+      {
+        "batch": 3,
+        "model": "MiniMax-M3",
+        "request_id": "07333f501d007f017ded4bc7c132aab6",
+        "usage": {
+          "total_tokens": 5455,
+          "total_characters": 0,
+          "prompt_tokens": 2745,
+          "completion_tokens": 2710,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          }
+        }
+      }
+    ],
+    "usage": {
+      "total_tokens": 21260,
+      "total_characters": 0,
+      "prompt_tokens": 10184,
+      "completion_tokens": 11076
+    },
+    "review": "Codex read original question/answer pairs, validated answer quotes and corrected categories/handling. Model safe_current_handling was not directly published as policy.",
+    "corrections": [
+      {
+        "id": 2855,
+        "field": "notes_evidence",
+        "reason": "模型引文非逐字，按原回答修正；原始模型响应保存在私有批次文件。",
+        "before": "Simply describe your desired alterations in the \"Order Notes\" at checkout, and our expert tailors will bring your vision to life.",
+        "after": "Simply describe your desired alterations in the \"Order Notes\" at checkout, and our expert tailors will bring your vision to life."
+      },
+      {
+        "id": 6924,
+        "field": "evidence_quotes",
+        "reason": "模型引文非逐字，按原回答修正；原始模型响应保存在私有批次文件。",
+        "before": "Please include the exact front length and back back length you would like in the order notes.",
+        "after": "Please include the exact front length and back length you would like in the order notes."
+      },
+      {
+        "id": 6924,
+        "field": "notes_evidence",
+        "reason": "模型引文非逐字，按原回答修正；原始模型响应保存在私有批次文件。",
+        "before": "Please include the exact front length and back back length you would like in the order notes.",
+        "after": "Please include the exact front length and back length you would like in the order notes."
+      },
+      {
+        "id": 631,
+        "field": "primary_category",
+        "before": "neckline_straps_back",
+        "after": "modesty_lining",
+        "reason": "按客户主要诉求重归类；上衣长度不等于裙摆长度，上下身不同尺码不等于两款融合。"
+      },
+      {
+        "id": 717,
+        "field": "primary_category",
+        "before": "neckline_straps_back",
+        "after": "modesty_lining",
+        "reason": "按客户主要诉求重归类；上衣长度不等于裙摆长度，上下身不同尺码不等于两款融合。"
+      },
+      {
+        "id": 862,
+        "field": "primary_category",
+        "before": "dress_length",
+        "after": "pockets_details",
+        "reason": "按客户主要诉求重归类；上衣长度不等于裙摆长度，上下身不同尺码不等于两款融合。"
+      },
+      {
+        "id": 1889,
+        "field": "primary_category",
+        "before": "mix_designs",
+        "after": "fit_proportions",
+        "reason": "按客户主要诉求重归类；上衣长度不等于裙摆长度，上下身不同尺码不等于两款融合。"
+      },
+      {
+        "id": 6924,
+        "field": "primary_category",
+        "before": "dress_length",
+        "after": "fit_proportions",
+        "reason": "按客户主要诉求重归类；上衣长度不等于裙摆长度，上下身不同尺码不等于两款融合。"
+      },
+      {
+        "id": 2736,
+        "field": "primary_category",
+        "before": "pockets_details",
+        "after": "fabric_change",
+        "reason": "按客户主要诉求重归类；上衣长度不等于裙摆长度，上下身不同尺码不等于两款融合。"
+      },
+      {
+        "id": 6924,
+        "field": "answer_quality",
+        "before": "usable",
+        "after": "partial",
+        "reason": "客户问上衣衣身加长，旧答复未明确部位且机械索取前后长度，降低指导质量评价。"
+      }
+    ]
+  },
+  "category_counts": {
+    "dress_length": 6,
+    "sleeve_length": 5,
+    "sleeve_design": 3,
+    "modesty_lining": 8,
+    "neckline_straps_back": 6,
+    "train": 1,
+    "slit": 2,
+    "pockets_details": 4,
+    "mix_designs": 3,
+    "fit_proportions": 4,
+    "color_change": 4,
+    "fabric_change": 1,
+    "new_design": 1
+  },
+  "records": [
+    {
+      "id": 766,
+      "external_id": 5798,
+      "sn": "724145",
+      "date": "2026-10-04T03:21:05+00:00",
+      "question": "Can I get a dress partially customized like just the length??\r\nMy daughter is an extremely hard fit and she’s very short and the dress she’s interested in can’t be shortened. It has to be made shortened.\r\nThank you\r\nMarilyn",
+      "answer": "Yes, we can make this dress shorter without changing the other measurements, at no extra charge. Please select the size that fits her bust, waist and hips, then write the exact front and back lengths you would like in the Order Notes. Please note that a dress made to a custom length cannot be returned or exchanged.",
+      "selection_group": "dress_length",
+      "primary_category": "dress_length",
+      "secondary_categories": [
+        "fit_proportions"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, we can make this dress shorter without changing the other measurements, at no extra charge.",
+        "Please select the size that fits her bust, waist and hips, then write the exact front and back lengths you would like in the Order Notes.",
+        "at no extra charge"
+      ],
+      "fee_evidence": "at no extra charge",
+      "notes_evidence": "Please select the size that fits her bust, waist and hips, then write the exact front and back lengths you would like in the Order Notes.",
+      "reviewed_current_handling": "支持只调整裙长而保留其他标准尺码；备注目标长度及单位，不强制改选整套 Custom Size。",
+      "source_hash": "8d637bbe9c1ac39161b616bdf551f52e89b2b1733a9d6189dd9af5412482fcf7"
+    },
+    {
+      "id": 866,
+      "external_id": 5698,
+      "sn": "724995",
+      "date": "2026-09-28T01:36:15+00:00",
+      "question": "Can this dress be made to be ankle length?  I will be wearing 3.3 inch heels.",
+      "answer": "Yes, we can make this floor-length dress ankle length. Please write in the Order Notes that you want the hem at your ankles while wearing 3.3-inch heels, and include your desired finished length. There is no extra charge for shortening the dress. Because the length would be customized, the dress would not be returnable or exchangeable.",
+      "selection_group": "dress_length",
+      "primary_category": "dress_length",
+      "secondary_categories": [
+        "fit_proportions"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, we can make this floor-length dress ankle length.",
+        "Please write in the Order Notes that you want the hem at your ankles while wearing 3.3-inch heels, and include your desired finished length.",
+        "There is no extra charge for shortening the dress."
+      ],
+      "fee_evidence": "There is no extra charge for shortening the dress.",
+      "notes_evidence": "Please write in the Order Notes that you want the hem at your ankles while wearing 3.3-inch heels, and include your desired finished length.",
+      "reviewed_current_handling": "支持脚踝长调整；备注目标长度、穿鞋状态及鞋跟信息，不能从身高自动计算成衣长度。",
+      "source_hash": "40139eff9412febb830e31472b9eb00c6feac13faca9ab122c78c0e0b1446b3c"
+    },
+    {
+      "id": 1050,
+      "external_id": 5507,
+      "sn": "723710",
+      "date": "2026-09-16T03:43:14+00:00",
+      "question": "Can this dress be shortened?",
+      "answer": "Yes, this dress can be shortened at no extra charge. Please write your desired length in the Order Notes when ordering. Customized dresses cannot be returned or exchanged.",
+      "selection_group": "dress_length",
+      "primary_category": "dress_length",
+      "secondary_categories": [],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, this dress can be shortened at no extra charge.",
+        "Please write your desired length in the Order Notes when ordering.",
+        "at no extra charge"
+      ],
+      "fee_evidence": "at no extra charge",
+      "notes_evidence": "Please write your desired length in the Order Notes when ordering.",
+      "reviewed_current_handling": "常规改短直接说明支持，备注期望成品长度；一般不另收费。",
+      "source_hash": "292a041f2c2078f58e82fbcf267a4453b0208981403e20c13a75c5cad9c4a541"
+    },
+    {
+      "id": 1076,
+      "external_id": 5481,
+      "sn": "721615",
+      "date": "2026-09-15T01:18:24+00:00",
+      "question": "I am 5’1” and I’d like to know if this dress is available in a shorter length.",
+      "answer": "Yes, this dress can be made shorter at no extra charge. Please write your desired length in the Order Notes when ordering. Customized dresses cannot be returned or exchanged.",
+      "selection_group": "dress_length",
+      "primary_category": "dress_length",
+      "secondary_categories": [
+        "fit_proportions"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, this dress can be made shorter at no extra charge.",
+        "Please write your desired length in the Order Notes when ordering.",
+        "at no extra charge"
+      ],
+      "fee_evidence": "at no extra charge",
+      "notes_evidence": "Please write your desired length in the Order Notes when ordering.",
+      "reviewed_current_handling": "身高较矮不构成能力缺口；说明支持改短，下单记录准确长度。",
+      "source_hash": "b4f151f100774228783cf9fe2ec0db91d64292572857e1f7fdc4c87284eb150e"
+    },
+    {
+      "id": 1527,
+      "external_id": 5024,
+      "sn": "DR_700290",
+      "date": "2026-08-11T17:12:46+00:00",
+      "question": "Hello, I looking at the Contemporary High-Low Satin Dress and I was wondering about the fabrics and lining. The top part of the free appears to a jersey or has a stretch, which I would prefer over solid satin. It a different fabric possible. Also could the bottom A-line silhouette in the front come up higher, 4 or so inches,  while the back is full length? Last questions! Is it’s possible to have a lighter weight layered fabric on the bottom piece and a have a slim profile. If that is possible for the bottom I was hoping to have the inner layer be a color like dusky rose, mauve/beige, amber, or faded burnt sienna  (late fall wedding) that  would show a little because of the A line cut. Let me know your thoughts. Thank you for your time!",
+      "answer": "Yes, we can make these requested customizations. The bodice fabric already has stretch, and we can raise the front hem by approximately 4 inches while keeping the back floor-length. We can also create a lighter, slimmer layered skirt. For the inner layer, please choose a color available in our Color Chart and enter the exact color name, along with all other requested details, in the Order Notes at checkout. Please note that customized items cannot be returned or exchanged.",
+      "selection_group": "dress_length",
+      "primary_category": "dress_length",
+      "secondary_categories": [
+        "fabric_change",
+        "color_change",
+        "pockets_details",
+        "modesty_lining"
+      ],
+      "historical_disposition": "mixed",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "Yes, we can make these requested customizations.",
+        "The bodice fabric already has stretch, and we can raise the front hem by approximately 4 inches while keeping the back floor-length.",
+        "We can also create a lighter, slimmer layered skirt.",
+        "For the inner layer, please choose a color available in our Color Chart and enter the exact color name, along with all other requested details, in the Order Notes at checkout."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "For the inner layer, please choose a color available in our Color Chart and enter the exact color name, along with all other requested details, in the Order Notes at checkout.",
+      "reviewed_current_handling": "前短后长的长度调整按支持范围回答；换上身面料、减轻裙层和指定内层颜色分别核实材料，不把整组需求一并拒绝。",
+      "source_hash": "f8b751de3b6b175dbac4657ddcc02970b0d50b00868cb98b61080a32e632f192"
+    },
+    {
+      "id": 4500,
+      "external_id": 1879,
+      "sn": "708674",
+      "date": "2025-06-22T08:21:12+00:00",
+      "question": "Can this dress be made floor length? I like rhe strapless, fabric and color. Just not sure above the hem line",
+      "answer": "Yes. our Custom Length service is $9.99. Measure from your collarbone (hollow) to desired dress length and note it in \"Order Notes\".",
+      "selection_group": "dress_length",
+      "primary_category": "dress_length",
+      "secondary_categories": [
+        "neckline_straps_back"
+      ],
+      "historical_disposition": "conditional",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "Yes. our Custom Length service is $9.99.",
+        "Measure from your collarbone (hollow) to desired dress length and note it in \"Order Notes\".",
+        "our Custom Length service is $9.99"
+      ],
+      "fee_evidence": "our Custom Length service is $9.99",
+      "notes_evidence": "Measure from your collarbone (hollow) to desired dress length and note it in \"Order Notes\".",
+      "reviewed_current_handling": "支持改为及地长；9.99 美元是历史服务报价，不作为当前固定费用。客户没有要求把已有无肩设计再次改无肩。",
+      "source_hash": "75b2b4f090c490d48f1170f77e1b318456d71061f7dd87b75f9f41fd1d495d1a"
+    },
+    {
+      "id": 609,
+      "external_id": 5956,
+      "sn": "345354",
+      "date": "2026-10-15T08:39:49+00:00",
+      "question": "Can the jacket have long sleeves",
+      "answer": "Yes, the jacket sleeves can be made longer. Please select the Sleeve Length service when ordering and provide your measurement from shoulder to desired sleeve length in the Order Notes section. Customized dresses cannot be returned or exchanged.",
+      "selection_group": "sleeve_length_design",
+      "primary_category": "sleeve_length",
+      "secondary_categories": [
+        "sleeve_design"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, the jacket sleeves can be made longer.",
+        "Please select the Sleeve Length service when ordering and provide your measurement from shoulder to desired sleeve length in the Order Notes section."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please select the Sleeve Length service when ordering and provide your measurement from shoulder to desired sleeve length in the Order Notes section.",
+      "reviewed_current_handling": "支持外套现有袖子加长；记录袖长目标，使用当前页面的测量指引，不把历史测量法升级为通用标准。",
+      "source_hash": "19eda7c4669ddce2d7403c98cd8b351583e88f66863b3a8e79a4ad58c82dfb56"
+    },
+    {
+      "id": 655,
+      "external_id": 5910,
+      "sn": "SF_200019",
+      "date": "2026-10-12T20:18:46+00:00",
+      "question": "Hello, \nI love this dress, but want long sleeves. Is it possible to get this with full length sleeves?\nThank you",
+      "answer": "Yes, the existing three-quarter sleeves can be made full length. Please select the Sleeve Length service when ordering and provide your measurement from the shoulder to your desired sleeve length in the Order Notes, including the units. Please note that customized dresses cannot be returned or exchanged.",
+      "selection_group": "sleeve_length_design",
+      "primary_category": "sleeve_length",
+      "secondary_categories": [
+        "sleeve_design"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, the existing three-quarter sleeves can be made full length.",
+        "Please select the Sleeve Length service when ordering and provide your measurement from the shoulder to your desired sleeve length in the Order Notes, including the units."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please select the Sleeve Length service when ordering and provide your measurement from the shoulder to your desired sleeve length in the Order Notes, including the units.",
+      "reviewed_current_handling": "支持现有七分袖改长袖；订单备注写明目标袖长和必要测量。",
+      "source_hash": "03dfd5a7b03e00868ae258e43db1451151471af6f633c470b3fd5cc539273ba3"
+    },
+    {
+      "id": 731,
+      "external_id": 5834,
+      "sn": "DR_700396",
+      "date": "2026-10-06T05:47:54+00:00",
+      "question": "Can the sleeves on this dress be shortened to 3/4 or half sleeves ?",
+      "answer": "Yes, the existing long sleeves can be shortened to three-quarter or half length. Please select the Sleeve Length service when ordering and provide your measurement from the shoulder to your desired sleeve length in the Order Notes, stating which sleeve length you want and the units. Please note that customized dresses cannot be returned or exchanged.",
+      "selection_group": "sleeve_length_design",
+      "primary_category": "sleeve_length",
+      "secondary_categories": [
+        "sleeve_design"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, the existing long sleeves can be shortened to three-quarter or half length.",
+        "Please select the Sleeve Length service when ordering and provide your measurement from the shoulder to your desired sleeve length in the Order Notes, stating which sleeve length you want and the units."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please select the Sleeve Length service when ordering and provide your measurement from the shoulder to your desired sleeve length in the Order Notes, stating which sleeve length you want and the units.",
+      "reviewed_current_handling": "支持长袖改七分或半袖；选择客户实际希望的目标长度，记录单位。",
+      "source_hash": "02a12f8a4b848214b437750df10cdb8c55effd9c947f0e4b6d5023c47bf2f1ac"
+    },
+    {
+      "id": 931,
+      "external_id": 5633,
+      "sn": "716873",
+      "date": "2026-09-23T09:57:10+00:00",
+      "question": "I like the dress but I wouldn't want cap sleeves.Would you be able to add more sleeves like short?Sleeves",
+      "answer": "Yes. Please choose the Sleeve Length service and write in the Order Notes that you would like short sleeves, including the exact sleeve length you prefer. Because this is a custom request, the dress would not be eligible for return or exchange.",
+      "selection_group": "sleeve_length_design",
+      "primary_category": "sleeve_length",
+      "secondary_categories": [
+        "sleeve_design"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes.",
+        "Please choose the Sleeve Length service and write in the Order Notes that you would like short sleeves, including the exact sleeve length you prefer."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please choose the Sleeve Length service and write in the Order Notes that you would like short sleeves, including the exact sleeve length you prefer.",
+      "reviewed_current_handling": "支持盖袖改短袖，说明袖型与长度；下单时补充具体要求。",
+      "source_hash": "efe056ad258672ee064be73030059b18752c9769d5aefcd1e67cb0bce08002ab"
+    },
+    {
+      "id": 1258,
+      "external_id": 5299,
+      "sn": "356026",
+      "date": "2026-09-02T05:53:17+00:00",
+      "question": "Hi can you please tell me if this gown is available to have custom made sleeves , instead of tulle cap sleeves as shown , is it possible to have straight half /elbow sleeves with the fabric of the bodice instead ?\nThank you",
+      "answer": "Yes, we can replace the tulle cap sleeves with straight half-length or elbow-length sleeves made from the same fabric as the bodice. Please select Sleeve Length and specify your preferred sleeve length in the Order Notes, including the measurement in centimeters. As this is a customized request, the dress would not be eligible for return or exchange.",
+      "selection_group": "sleeve_length_design",
+      "primary_category": "sleeve_design",
+      "secondary_categories": [
+        "sleeve_length",
+        "fabric_change",
+        "mix_designs"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, we can replace the tulle cap sleeves with straight half-length or elbow-length sleeves made from the same fabric as the bodice.",
+        "Please select Sleeve Length and specify your preferred sleeve length in the Order Notes, including the measurement in centimeters."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please select Sleeve Length and specify your preferred sleeve length in the Order Notes, including the measurement in centimeters.",
+      "reviewed_current_handling": "袖型、袖长可以调整；由薄纱改用上身同面料涉及材料选择，应单独核实，不能笼统拒绝整项。",
+      "source_hash": "2352c9e5520eae2519a106898487bdb934848a3c770da15683c55a4c537f8478"
+    },
+    {
+      "id": 1541,
+      "external_id": 5008,
+      "sn": "200291",
+      "date": "2026-08-11T03:11:12+00:00",
+      "question": "Can the sleeves on this dress be lengthened? If not, can you recommend another dress?",
+      "answer": "Yes. Please select the Sleeve Length service at checkout and provide the measurement from your shoulder to your desired sleeve length in the Order Notes. Since this is a custom alteration, the dress cannot be returned or exchanged.",
+      "selection_group": "sleeve_length_design",
+      "primary_category": "sleeve_length",
+      "secondary_categories": [
+        "fit_proportions"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes.",
+        "Please select the Sleeve Length service at checkout and provide the measurement from your shoulder to your desired sleeve length in the Order Notes."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please select the Sleeve Length service at checkout and provide the measurement from your shoulder to your desired sleeve length in the Order Notes.",
+      "reviewed_current_handling": "支持加长现有袖子，无需因客户提到备选款就改为推荐其他款。",
+      "source_hash": "741ae3bf8fa9616f7bc0c35b56cb11b09cb1419d6c94c91f299c393c477ede0d"
+    },
+    {
+      "id": 631,
+      "external_id": 5934,
+      "sn": "727691",
+      "date": "2026-10-14T02:17:07+00:00",
+      "question": "Are their any options to make the front V-line more modest/less revealing?",
+      "answer": "Yes, we can raise the front V-neckline for more coverage. Choose Modest Look when placing your order and describe how much coverage you would like in the Order Notes. Please note that a dress made with custom changes cannot be returned or exchanged.",
+      "selection_group": "modesty_coverage",
+      "primary_category": "modesty_lining",
+      "secondary_categories": [
+        "modesty_lining"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, we can raise the front V-neckline for more coverage.",
+        "Choose Modest Look when placing your order and describe how much coverage you would like in the Order Notes."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Choose Modest Look when placing your order and describe how much coverage you would like in the Order Notes.",
+      "reviewed_current_handling": "提高前 V 领以更保守属于常规支持范围；备注覆盖程度。",
+      "source_hash": "9c212016ac46603556f1ddad9dab9ed5b897d31cce79060508fbcbca2c059dd9"
+    },
+    {
+      "id": 695,
+      "external_id": 5870,
+      "sn": "728776",
+      "date": "2026-10-10T02:08:18+00:00",
+      "question": "Can a modesty piece be added to the front?",
+      "answer": "Yes, we can add a modesty panel at the front for more coverage. Please select Modest Look when ordering and describe the coverage you would like in the Order Notes. Please note that customized dresses cannot be returned or exchanged.",
+      "selection_group": "modesty_coverage",
+      "primary_category": "modesty_lining",
+      "secondary_categories": [
+        "neckline_straps_back"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, we can add a modesty panel at the front for more coverage.",
+        "Please select Modest Look when ordering and describe the coverage you would like in the Order Notes."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please select Modest Look when ordering and describe the coverage you would like in the Order Notes.",
+      "reviewed_current_handling": "增加前部遮盖属于保守化调整；备注位置和范围，指定新增面料另核实。",
+      "source_hash": "6b26531cf7e770f9b34ced52a887b68b227d7372ae425b7e7bf64be11d066b12"
+    },
+    {
+      "id": 717,
+      "external_id": 5848,
+      "sn": "SF_700169",
+      "date": "2026-10-08T03:49:56+00:00",
+      "question": "Is it possible to make minor alterations to the dress when \"modest look\" or \"sleeve length\" are not an option?  I'm willing to pay extra, but I would love to buy this dress or one similar with a higher neckline.",
+      "answer": "Yes, we can raise the neckline of this dress for more coverage. We have added the Modest Look service for this design. Please select Modest Look when ordering and specify the neckline height and coverage you would like in the Order Notes. Please note that customized dresses cannot be returned or exchanged.",
+      "selection_group": "modesty_coverage",
+      "primary_category": "modesty_lining",
+      "secondary_categories": [
+        "modesty_lining"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, we can raise the neckline of this dress for more coverage.",
+        "We have added the Modest Look service for this design.",
+        "Please select Modest Look when ordering and specify the neckline height and coverage you would like in the Order Notes."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please select Modest Look when ordering and specify the neckline height and coverage you would like in the Order Notes.",
+      "reviewed_current_handling": "未显示 Modest Look 不等于修改能力不存在；常规领口改高可说明支持，不能承诺已添加页面服务。",
+      "source_hash": "85768db9e03c79e4ba1d2f88c88baee7b5a6133c5f59996c770e2b55e7073328"
+    },
+    {
+      "id": 815,
+      "external_id": 5749,
+      "sn": "402780",
+      "date": "2026-10-01T01:12:25+00:00",
+      "question": "Can the sleeve be lined with the material like the dress? So it won’t be sheer.",
+      "answer": "Yes, our production team has confirmed that we can add a lining of the same fabric to the sleeves at no extra cost. When placing your order, please write in the Order Notes: \"Please add a lining of the same fabric to the sleeves for extra coverage.\" The added layer will provide more coverage, but we have not confirmed that the finished sleeves will be completely opaque. Please note that this is a custom request, so the dress would not be eligible for return or exchange.",
+      "selection_group": "modesty_coverage",
+      "primary_category": "modesty_lining",
+      "secondary_categories": [
+        "sleeve_design"
+      ],
+      "historical_disposition": "mixed",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, our production team has confirmed that we can add a lining of the same fabric to the sleeves at no extra cost.",
+        "Please add a lining of the same fabric to the sleeves for extra coverage.",
+        "The added layer will provide more coverage, but we have not confirmed that the finished sleeves will be completely opaque."
+      ],
+      "fee_evidence": "Yes, our production team has confirmed that we can add a lining of the same fabric to the sleeves at no extra cost.",
+      "notes_evidence": "Please add a lining of the same fabric to the sleeves for extra coverage.",
+      "reviewed_current_handling": "常规增加遮盖可承接；明确要求某种衬料时核实该材料，不保证绝对不透。旧个案工厂确认不代表本次已确认。",
+      "source_hash": "89085592af1749c52661888a26efa935234a96068148d82d6d58eea6482f1140"
+    },
+    {
+      "id": 1137,
+      "external_id": 5420,
+      "sn": "340102",
+      "date": "2026-09-10T12:03:09+00:00",
+      "question": "Can the lining on this dress go longer, down to the outlining length?",
+      "answer": "Yes, we can extend the lining to the length of the outer layer. Please select Modest Look and write in the Order Notes: \"Please extend the lining to the same length as the outer layer.\" As this is a customized request, the dress would not be eligible for return or exchange.",
+      "selection_group": "modesty_coverage",
+      "primary_category": "modesty_lining",
+      "secondary_categories": [],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, we can extend the lining to the length of the outer layer.",
+        "Please select Modest Look and write in the Order Notes: \"Please extend the lining to the same length as the outer layer.\""
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please select Modest Look and write in the Order Notes: \"Please extend the lining to the same length as the outer layer.\"",
+      "reviewed_current_handling": "延长内衬以增加覆盖可按保守化需求处理；明确目标层次与长度，材料问题单独判断。",
+      "source_hash": "773ab62c684fc6a02474f1306f537bd1cfe97e2f96a2069e6044f65f9e49a28a"
+    },
+    {
+      "id": 3185,
+      "external_id": 3300,
+      "sn": "333694",
+      "date": "2026-01-24T23:48:07+00:00",
+      "question": "Is the bodice of this dress lined with a nude fabric? Or is it sheer to the skin?  Thank you.",
+      "answer": "This elegant dress is designed with a sheer tulle bodice liner. If you would prefer a fully lined or opaque bodice, we can easily customize it for you.To request this or any other alteration, please provide details in the \"Order Notes\" section during checkout. Our expert tailors will bring your personalized vision to life.As custom work cannot be resold, these dresses are final sale. We take great care to ensure you'll be delighted with your one-of-a-kind creation.",
+      "selection_group": "modesty_coverage",
+      "primary_category": "modesty_lining",
+      "secondary_categories": [
+        "neckline_straps_back"
+      ],
+      "historical_disposition": "mixed",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "This elegant dress is designed with a sheer tulle bodice liner.",
+        "If you would prefer a fully lined or opaque bodice, we can easily customize it for you.To request this or any other alteration, please provide details in the \"Order Notes\" section during checkout.",
+        "please provide details in the \"Order Notes\" section during checkout."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "please provide details in the \"Order Notes\" section during checkout.",
+      "reviewed_current_handling": "可说明支持增加上身遮盖；该商品原始透明程度须读取当前商品事实，不能沿用旧回答作为所有款事实。",
+      "source_hash": "7ae72cc88ea13b8dd5d9328ca83a3547d5e83562a5725c66c72e5b8b18705727"
+    },
+    {
+      "id": 728,
+      "external_id": 5837,
+      "sn": "715795",
+      "date": "2026-10-06T12:11:51+00:00",
+      "question": "Hello, can this dress be customized into a sweetheart neckline without sleeves and a lace-up back? \nThank you very much!",
+      "answer": "Yes, we can make this dress with a sweetheart neckline, no sleeves and a lace-up back at no additional charge. These changes do not extend the standard production time. Please specify all three changes in Order Notes when ordering. Customized dresses are not eligible for return or exchange.",
+      "selection_group": "neckline_straps_back",
+      "primary_category": "neckline_straps_back",
+      "secondary_categories": [
+        "sleeve_length",
+        "mix_designs"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, we can make this dress with a sweetheart neckline, no sleeves and a lace-up back at no additional charge.",
+        "Please specify all three changes in Order Notes when ordering."
+      ],
+      "fee_evidence": "Yes, we can make this dress with a sweetheart neckline, no sleeves and a lace-up back at no additional charge.",
+      "notes_evidence": "Please specify all three changes in Order Notes when ordering.",
+      "reviewed_current_handling": "心形领、无袖和系带背分别记录，不能只因同时三项修改而拒绝；不沿用旧答复的不增加工期承诺。",
+      "source_hash": "b7b7b3065bd51b2f81aed52c765434e365f46e4e3d940c3f693b619945000864"
+    },
+    {
+      "id": 914,
+      "external_id": 5650,
+      "sn": "718354",
+      "date": "2026-09-25T00:27:45+00:00",
+      "question": "Is it possible to order this dress with a modest, more closed back part? Maybe with buttons?",
+      "answer": "Yes. Please choose the Modest Look service and write in the Order Notes that you would like a more closed back with buttons. Because this is a custom request, the dress would not be eligible for return or exchange.",
+      "selection_group": "neckline_straps_back",
+      "primary_category": "neckline_straps_back",
+      "secondary_categories": [
+        "modesty_lining"
+      ],
+      "historical_disposition": "conditional",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes. Please choose the Modest Look service and write in the Order Notes that you would like a more closed back with buttons.",
+        "write in the Order Notes that you would like a more closed back with buttons"
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "write in the Order Notes that you would like a more closed back with buttons",
+      "reviewed_current_handling": "可说明支持后背更保守的调整，注明覆盖和纽扣偏好；指定纽扣材料另核实。",
+      "source_hash": "cd7addc158dbd32b4c46e2b845d90c780d82e227be3d5bff6c5bea383f9cabdd"
+    },
+    {
+      "id": 1771,
+      "external_id": 4754,
+      "sn": "714203",
+      "date": "2026-07-21T02:19:31+00:00",
+      "question": "HelloAre you able to add a bustle to the dress and/or make this strapless with a lace back?",
+      "answer": "Yes, a bustle can be added by selecting the Bustle service. For a strapless look with a lace back, please add the exact request in Order Notes when placing your order. Kindly note customized items cannot be returned or exchanged.",
+      "selection_group": "neckline_straps_back",
+      "primary_category": "neckline_straps_back",
+      "secondary_categories": [
+        "pockets_details"
+      ],
+      "historical_disposition": "mixed",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, a bustle can be added by selecting the Bustle service.",
+        "For a strapless look with a lace back, please add the exact request in Order Notes when placing your order.",
+        "please add the exact request in Order Notes when placing your order"
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "please add the exact request in Order Notes when placing your order",
+      "reviewed_current_handling": "支持无肩调整；Bustle 指提裙/收拖尾安排，不是蓬裙衬裙，独立读取服务信息。蕾丝材料需求单独判断。",
+      "source_hash": "01ec034bf0a27e97b35b3ad3488b94f57d778cfe7bcaec3cdddb6e809cbfdd21"
+    },
+    {
+      "id": 3432,
+      "external_id": 3039,
+      "sn": "334459",
+      "date": "2025-12-29T00:29:38+00:00",
+      "question": "I love this dress but wanted to know if it could be made without the spaghetti strap on one side but have the same fabric straps on both sides??  Thank you.",
+      "answer": "We can customize your dress as per your request! Describe your desired alterations in the \"Order Notes\" at checkout. Our tailors will bring your vision to life. Please note: Custom alterations are non-returnable and non-exchangeable, but we're confident you'll love the final result!",
+      "selection_group": "neckline_straps_back",
+      "primary_category": "neckline_straps_back",
+      "secondary_categories": [],
+      "historical_disposition": "conditional",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "We can customize your dress as per your request! Describe your desired alterations in the \"Order Notes\" at checkout.",
+        "Describe your desired alterations in the \"Order Notes\" at checkout."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Describe your desired alterations in the \"Order Notes\" at checkout.",
+      "reviewed_current_handling": "支持肩带形式调整；备注两侧希望一致的结构。指定同面料时核实所指材料，不承诺绝对效果。",
+      "source_hash": "7d87cabf85c410b565a994afe658840df5f8de1c0600dad38bcd3ac0cc34c47b"
+    },
+    {
+      "id": 4000,
+      "external_id": 2425,
+      "sn": "716530",
+      "date": "2025-09-04T12:14:48+00:00",
+      "question": "Can this dress be made strapless or with the straps but adjustable?",
+      "answer": "We can customize your dress to have no straps! Describe your desired alterations in the \"Order Notes\" at checkout. Our tailors will bring your vision to life. Please note: Custom alterations are non-returnable and non-exchangeable, but we're confident you'll love the final result!",
+      "selection_group": "neckline_straps_back",
+      "primary_category": "neckline_straps_back",
+      "secondary_categories": [],
+      "historical_disposition": "conditional",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "We can customize your dress to have no straps! Describe your desired alterations in the \"Order Notes\" at checkout.",
+        "Describe your desired alterations in the \"Order Notes\" at checkout."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Describe your desired alterations in the \"Order Notes\" at checkout.",
+      "reviewed_current_handling": "无肩方案可直接支持；客户在无肩与可调肩带之间尚未选定，这是偏好输入而非整体能力缺口。",
+      "source_hash": "50c80f2a19d26606a66a657f5711c5381b931ea4fe7919bfd89f8e8cbd9b4423"
+    },
+    {
+      "id": 4309,
+      "external_id": 2088,
+      "sn": "102896",
+      "date": "2025-07-20T01:43:51+00:00",
+      "question": "Is it possible to have more coverage in the back? Some of your other dresses do not have the scoop in the back in the zipper comes up higher. Is it possible to make that modification on this stress?",
+      "answer": "Our tailoring service can help! Choose \"Modest Look\" at checkout and describe your desired changes in your order notes. We'll handle the rest.",
+      "selection_group": "neckline_straps_back",
+      "primary_category": "neckline_straps_back",
+      "secondary_categories": [
+        "modesty_lining"
+      ],
+      "historical_disposition": "conditional",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "Our tailoring service can help! Choose \"Modest Look\" at checkout and describe your desired changes in your order notes.",
+        "We'll handle the rest.",
+        "Choose \"Modest Look\" at checkout and describe your desired changes in your order notes."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Choose \"Modest Look\" at checkout and describe your desired changes in your order notes.",
+      "reviewed_current_handling": "支持提高后背覆盖，说明想保留的其他部分；参考其他款的背部特征可用于说明。",
+      "source_hash": "94ec624d0b786a3a4561b96e867fb859a41aa9b1217d9551d590f6b83a860a76"
+    },
+    {
+      "id": 618,
+      "external_id": 5947,
+      "sn": "715716",
+      "date": "2026-10-14T21:32:19+00:00",
+      "question": "Can you get a dress without the train?",
+      "answer": "Yes, this dress can be made without the train at no extra charge. Please write \"Please make the dress floor length with no train\" in the Order Notes when ordering. Please note that this is a custom alteration, so the dress cannot be returned or exchanged.",
+      "selection_group": "details_train",
+      "primary_category": "train",
+      "secondary_categories": [
+        "dress_length"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, this dress can be made without the train at no extra charge.",
+        "Please write \"Please make the dress floor length with no train\" in the Order Notes when ordering."
+      ],
+      "fee_evidence": "Yes, this dress can be made without the train at no extra charge.",
+      "notes_evidence": "Please write \"Please make the dress floor length with no train\" in the Order Notes when ordering.",
+      "reviewed_current_handling": "去拖尾、保留及地裙长属于常规长度调整；记录要求，不推断现款拖尾原本可拆。",
+      "source_hash": "7fe64418c2ae0c10279eff51d8f8d16f60131589a3c7d95655484bbc5c182cd4"
+    },
+    {
+      "id": 742,
+      "external_id": 5823,
+      "sn": "721405",
+      "date": "2026-10-05T15:57:08+00:00",
+      "question": "Love this dress! Wedding is next month- Nov. 21st. Hoping would arrive in time?  I am in California.\r\nI wanted to ask if it’s possible to add a side slit. I’d like it to be just slightly above the knee. I mainly want the slit so my cowboy boots can show when I walk and in photos. Would that be possible without changing the overall look of the dress?",
+      "answer": "Yes, we can add a side slit ending slightly above your knee. Please specify the left or right side and the exact slit height in the Order Notes, and state that you want the rest of the dress unchanged. The slit can help show your boots as you walk, although how much is visible will depend on movement and the skirt. Please note that customized dresses cannot be returned or exchanged. The current standard delivery estimate for one dress to California is October 29, 2026, before your November 21 wedding. This is an estimate rather than a guaranteed arrival date. Rush service is currently unavailable. Please order promptly and check the delivery estimate at checkout.",
+      "selection_group": "details_train",
+      "primary_category": "slit",
+      "secondary_categories": [
+        "dress_length",
+        "delivery"
+      ],
+      "historical_disposition": "mixed",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "Yes, we can add a side slit ending slightly above your knee.",
+        "Please specify the left or right side and the exact slit height in the Order Notes, and state that you want the rest of the dress unchanged.",
+        "The slit can help show your boots as you walk, although how much is visible will depend on movement and the skirt.",
+        "The current standard delivery estimate for one dress to California is October 29, 2026, before your November 21 wedding.",
+        "This is an estimate rather than a guaranteed arrival date.",
+        "Rush service is currently unavailable."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please specify the left or right side and the exact slit height in the Order Notes, and state that you want the rest of the dress unchanged.",
+      "reviewed_current_handling": "开衩位置和高度属具体设计要求，历史仅支持该款个案；交期另查实时目的地 ETA，不能沿用旧到货日期。",
+      "source_hash": "d17cf5465f9402099147fcce02c6aa4b13fb12fc806a5713fff59ada470b203c"
+    },
+    {
+      "id": 862,
+      "external_id": 5702,
+      "sn": "710572",
+      "date": "2026-09-28T07:42:17+00:00",
+      "question": "Hi! I really love this dress and I’m interested in ordering it for my quinceañera. I have a few questions: Can the dress be made longer than the standard length, and if so, can I give you my exact measurements? Can the skirt be made fuller or accommodate a 6-hoop petticoat/crinoline underneath, and would the petticoat fit comfortably without showing through the tulle? would i be  add a large, dramatic bow to the back of the dress. Can you add the bow during production, or would I need to have it added by a seamstress after receiving the dress? If you can make these custom changes, is there an additional cost? How much extra length would i have to  add to the skirt?",
+      "answer": "Yes — we can make the skirt up to 5 inches longer than the standard length at no additional charge.\n\nA 6-hoop petticoat can work if you're ordering a standard height. Whether the hoops show through the outer tulle depends on the finished length — the hollow-to-hem measurement should not be under 58 inches.\n\nWe can also add a larger, dramatic bow on the back during production at no extra charge.",
+      "selection_group": "details_train",
+      "primary_category": "pockets_details",
+      "secondary_categories": [
+        "fit_proportions",
+        "pockets_details"
+      ],
+      "historical_disposition": "conditional",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "Yes — we can make the skirt up to 5 inches longer than the standard length at no additional charge.",
+        "A 6-hoop petticoat can work if you're ordering a standard height.",
+        "Whether the hoops show through the outer tulle depends on the finished length — the hollow-to-hem measurement should not be under 58 inches.",
+        "We can also add a larger, dramatic bow on the back during production at no extra charge."
+      ],
+      "fee_evidence": "Yes — we can make the skirt up to 5 inches longer than the standard length at no additional charge.",
+      "notes_evidence": null,
+      "reviewed_current_handling": "历史加长上限、58 英寸和六圈衬裙适配条件仅为个案；蝴蝶结和蓬度要求记录清楚，不能推广固定阈值。",
+      "source_hash": "c69a808d6bc174e71b49bbc6240e3f064c65618bfb5e1e57471a38a06674b944"
+    },
+    {
+      "id": 935,
+      "external_id": 5629,
+      "sn": "352170",
+      "date": "2026-09-23T05:09:59+00:00",
+      "question": "Can a slit be added to this dress?",
+      "answer": "Yes, a slit can be added to this dress as a custom request. Please write the desired slit position and height clearly in the Order Notes when placing your order. Because this is a custom modification, the dress will not be eligible for return or exchange.",
+      "selection_group": "details_train",
+      "primary_category": "slit",
+      "secondary_categories": [],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, a slit can be added to this dress as a custom request.",
+        "Please write the desired slit position and height clearly in the Order Notes when placing your order."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please write the desired slit position and height clearly in the Order Notes when placing your order.",
+      "reviewed_current_handling": "该款历史支持加开衩，记录位置高度；是否作为通用能力仍需其他已验证政策，不能仅凭此例推广全部款。",
+      "source_hash": "ef2eff4a10e4d22344355e9adab73dd8dfff22da21050f102c5c589c62d5a9a6"
+    },
+    {
+      "id": 959,
+      "external_id": 5605,
+      "sn": "357136",
+      "date": "2026-09-21T19:43:54+00:00",
+      "question": "Can pockets be added to the dress? Are clear straps available? When looking to pick a color we can't see what the color on the dress. That is making it hard to choose which shade of purple we want.",
+      "answer": "Yes, we can add pockets and clear straps to this dress. Please request both in the Order Notes at checkout. Because these are custom changes, the dress would not be eligible for return or exchange. The dress photo does not update for each selected color. You can compare the purple shades on our Color Chart: https://www.dorriswedding.com/color-charts.html. We do not have actual fabric swatch photos for this dress. Which purple shade are you considering? Once you tell us, we can check for a suitable reference photo.",
+      "selection_group": "details_train",
+      "primary_category": "pockets_details",
+      "secondary_categories": [
+        "neckline_straps_back",
+        "color_change"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, we can add pockets and clear straps to this dress.",
+        "Please request both in the Order Notes at checkout.",
+        "The dress photo does not update for each selected color.",
+        "You can compare the purple shades on our Color Chart: https://www.dorriswedding.com/color-charts.html.",
+        "We do not have actual fabric swatch photos for this dress.",
+        "Once you tell us, we can check for a suitable reference photo."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please request both in the Order Notes at checkout.",
+      "reviewed_current_handling": "口袋按现行独立口袋政策，肩带按支持范围回答；透明肩带材料、照片可用性分别查证，不承诺之后主动发图。",
+      "source_hash": "8a912c6776e4a1fed2727b00185f0ace23426a1341d3000a4d1047c17a6e2f2d"
+    },
+    {
+      "id": 2833,
+      "external_id": 3662,
+      "sn": "DR_700405",
+      "date": "2026-03-11T23:37:52+00:00",
+      "question": "Can the belt be removed easily myself or by a seamstress? I love everything else about the dress, just not totally sure about the belt and jewels.",
+      "answer": "We can remove the belt for you! Describe your desired alterations in the \"Order Notes\" at checkout. Our tailors will bring your vision to life. Please note: Custom alterations are non-returnable and non-exchangeable, but we're confident you'll love the final result!",
+      "selection_group": "details_train",
+      "primary_category": "pockets_details",
+      "secondary_categories": [],
+      "historical_disposition": "supported",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "We can remove the belt for you!",
+        "Describe your desired alterations in the \"Order Notes\" at checkout."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Describe your desired alterations in the \"Order Notes\" at checkout.",
+      "reviewed_current_handling": "区分生产时去腰带、原款可拆、客户收到后自行改动三个问题；旧答案只支持商家制作时去腰带。",
+      "source_hash": "410f91f4119ad3a35996b0d4d5f9e172547311f8be0d4f3ca3f5cd76069abf6a"
+    },
+    {
+      "id": 2855,
+      "external_id": 3640,
+      "sn": "DR_700363",
+      "date": "2026-03-09T09:32:59+00:00",
+      "question": "Is it possible to get this dress with a v neck and buttons at the back? Like the V-neck Two Piece Floor-length Sweep Brush Train 3-4 Length Sleeve Lace Wedding Dress with Illusion Back dress? Or can I get the skirt from this dress and the top from the dress mentioned above? Are you able to provide an image of what that might look like? Also, with both dresses: is the lace fixed to the top/bra underneath or do you put them on separately? I would like them separate if possible. So that I can put the lace sleeved top on once it cools down a bit. But just wear the under top when it is hot.",
+      "answer": "Yes, we'd be happy to customize your dress!How to Request Customizations:Simply describe your desired alterations in the \"Order Notes\" at checkout, and our expert tailors will bring your vision to life.Custom Options Available:• While the bodice is designed with the lace overlay and lining sewn together, we can separate the liner and lace overlay upon request.• You may also purchase individual parts of a two-piece dress—just specify which pieces you'd like.Important Notes:• Because these are custom requests, your order will not be eligible for returns.• As this type of customization is rare, we don't have photos of mixed-match styles to share. However, our tailors are skilled at interpreting your vision based on your notes.",
+      "selection_group": "mix_proportions",
+      "primary_category": "mix_designs",
+      "secondary_categories": [
+        "neckline_straps_back",
+        "modesty_lining",
+        "fabric_change",
+        "pockets_details"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "While the bodice is designed with the lace overlay and lining sewn together, we can separate the liner and lace overlay upon request.",
+        "You may also purchase individual parts of a two-piece dress—just specify which pieces you'd like.",
+        "As this type of customization is rare, we don't have photos of mixed-match styles to share.",
+        "However, our tailors are skilled at interpreting your vision based on your notes.",
+        "Simply describe your desired alterations in the \"Order Notes\" at checkout, and our expert tailors will bring your vision to life."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Simply describe your desired alterations in the \"Order Notes\" at checkout, and our expert tailors will bring your vision to life.",
+      "reviewed_current_handling": "两款混搭可支持，备注 A/B 款和各自采用部位；照片请求独立处理，不承诺混搭效果图或完美还原。",
+      "source_hash": "742144d1c84556e66f4887bb6754c630e589819655e1c14b962d1ef11df14c58"
+    },
+    {
+      "id": 2844,
+      "external_id": 3651,
+      "sn": "DR_700400",
+      "date": "2026-03-10T06:45:47+00:00",
+      "question": "Can you make this top using the lace from this dress instead ITEM CODE:#IV_411316",
+      "answer": "We're happy to help with minor alterations to ensure your dress fits perfectly! However, to preserve the designer's original vision and construction, we're unable to make changes that would significantly alter the dress's overall silhouette or style.For the best experience, we recommend selecting a design that already includes the key elements you're looking for. ",
+      "selection_group": "mix_proportions",
+      "primary_category": "mix_designs",
+      "secondary_categories": [
+        "fabric_change"
+      ],
+      "historical_disposition": "refused",
+      "answer_quality": "mismatched",
+      "evidence_quotes": [
+        "However, to preserve the designer's original vision and construction, we're unable to make changes that would significantly alter the dress's overall silhouette or style."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": null,
+      "reviewed_current_handling": "两款借鉴不应按保护设计师原样拒绝；从另一款取蕾丝同时涉及材料，须确认该蕾丝供应。",
+      "source_hash": "a411d0ce7502cab1d753389188ab7bc81b2d7b864a65da11e38964080847405f"
+    },
+    {
+      "id": 4679,
+      "external_id": 1695,
+      "sn": "GC_313629",
+      "date": "2025-05-23T17:14:03+00:00",
+      "question": "Hi, I really love the top of the dress...is there any way the bottom could be changed?",
+      "answer": "We understand you'd like a different skirt for the dress. While customization is possible, keep in mind that altering the skirt may change the dress's silhouette. For the best fit and style, consider dresses already designed with your preferred skirt.",
+      "selection_group": "mix_proportions",
+      "primary_category": "mix_designs",
+      "secondary_categories": [
+        "dress_length"
+      ],
+      "historical_disposition": "conditional",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "While customization is possible, keep in mind that altering the skirt may change the dress's silhouette.",
+        "For the best fit and style, consider dresses already designed with your preferred skirt."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": null,
+      "reviewed_current_handling": "可承接换裙摆/两款融合方向；客户需说明想采用的裙摆，不能将尚缺参考设计写成不支持。",
+      "source_hash": "d7adc922919de40b847e5e59d7426419457420ed123ca246bdd732756e12f9a0"
+    },
+    {
+      "id": 1654,
+      "external_id": 4892,
+      "sn": "DR_700363",
+      "date": "2026-07-31T10:08:52+00:00",
+      "question": "I wanting a size 14 top and 8 skirt. Is that possible? As I have big breasts so my sizes are different",
+      "answer": "Yes, we can make the top and skirt based on different measurements through Custom Size. Please choose Custom Size and enter your exact measurements, especially bust, waist, hips, hollow-to-floor, height, armhole, arm length, and arm circumference. In Order Notes, please write your request clearly, such as: \"Please make the top to fit like size 14 and the skirt to fit like size 8.\"\n\nPlease note that custom-size/customized dresses are not eligible for return or exchange.",
+      "selection_group": "mix_proportions",
+      "primary_category": "fit_proportions",
+      "secondary_categories": [],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, we can make the top and skirt based on different measurements through Custom Size.",
+        "Please choose Custom Size and enter your exact measurements, especially bust, waist, hips, hollow-to-floor, height, armhole, arm length, and arm circumference.",
+        "In Order Notes, please write your request clearly, such as: \"Please make the top to fit like size 14 and the skirt to fit like size 8.\""
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "In Order Notes, please write your request clearly, such as: \"Please make the top to fit like size 14 and the skirt to fit like size 8.\"",
+      "reviewed_current_handling": "上下身比例不匹配可用准确测量值定制；保留现行 Custom Size 独立费用规则，不把标准码组合当唯一尺寸依据。",
+      "source_hash": "efe32eb3648326a013da169ca0fa42342d3ed2eacb29ae757c3dc175b7a6f7f9"
+    },
+    {
+      "id": 1889,
+      "external_id": 4636,
+      "sn": "716371",
+      "date": "2026-07-10T20:42:38+00:00",
+      "question": "Hello. Vintage Two Piece Short-sleeve Tea-length Chiffon Wedding Dress with Lace TopITEM CODE:#460346Can it come in a custom size? I would need a different size too than the bottom. A custom color? Like peacock green. And would you be able to change the length of the top size so it is more cropped?",
+      "answer": "Yes, these requests can be customized. Please select Custom Size and enter your measurements. Peacock is available on our color chart, and you can request it in the Order Notes. For the cropped top, please also provide your desired top length measurement in the Order Notes.",
+      "selection_group": "mix_proportions",
+      "primary_category": "fit_proportions",
+      "secondary_categories": [
+        "fit_proportions",
+        "color_change",
+        "dress_length"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, these requests can be customized.",
+        "Please select Custom Size and enter your measurements.",
+        "Peacock is available on our color chart, and you can request it in the Order Notes.",
+        "For the cropped top, please also provide your desired top length measurement in the Order Notes."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "For the cropped top, please also provide your desired top length measurement in the Order Notes.",
+      "reviewed_current_handling": "上衣长短和上下身不同尺寸分别记录；Peacock 当时在色卡不证明现在可用，颜色独立核实。没有两款融合请求。",
+      "source_hash": "622d144a2a817eaffd504f8be3217f3e80627372200a0bd0db16797770682467"
+    },
+    {
+      "id": 6924,
+      "external_id": 6083,
+      "sn": "715968",
+      "date": "2026-10-22T17:47:19+00:00",
+      "question": "Hi ya, can the top be made a little longer like and extra inch and half?",
+      "answer": "Yes, we can customize the length. Please include the exact front length and back length you would like in the order notes. Please note that customized items cannot be returned or exchanged.",
+      "selection_group": "mix_proportions",
+      "primary_category": "fit_proportions",
+      "secondary_categories": [],
+      "historical_disposition": "supported",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "Yes, we can customize the length.",
+        "Please include the exact front length and back length you would like in the order notes."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please include the exact front length and back length you would like in the order notes.",
+      "reviewed_current_handling": "客户问上衣/衣身加长 1.5 英寸；备注本次上衣部位和要求，不机械索取裙摆前后长度。",
+      "source_hash": "c146bbb4e16cc65eb8786778d8900d08968012f567221f8d09b16b27267cae96"
+    },
+    {
+      "id": 650,
+      "external_id": 5915,
+      "sn": "737140",
+      "date": "2026-10-13T03:23:05+00:00",
+      "question": "Or could you do this one in green?",
+      "answer": "This dress is available only in the pictured color combination and cannot be made in green.",
+      "selection_group": "fabric_color_boundary",
+      "primary_category": "color_change",
+      "secondary_categories": [
+        "fabric_change"
+      ],
+      "historical_disposition": "refused",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "This dress is available only in the pictured color combination and cannot be made in green."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": null,
+      "reviewed_current_handling": "历史该款不支持绿色为当时个案限制；按当前商品和材料判断，不能推广成全站不能改色。",
+      "source_hash": "04fbde17fe67ba1887470ead1f19e24e8df503700a998a408819c26ba2045b0c"
+    },
+    {
+      "id": 692,
+      "external_id": 5873,
+      "sn": "715794",
+      "date": "2026-10-10T04:37:06+00:00",
+      "question": "Can this be lined in ivory and the lace and embellishments be in black?",
+      "answer": "Yes, we can make this dress with Ivory lining and Black lace and embellishments. Please select Black when ordering and specify Ivory lining with Black lace and embellishments in Order Notes. This customized color combination is not eligible for return or exchange.",
+      "selection_group": "fabric_color_boundary",
+      "primary_category": "color_change",
+      "secondary_categories": [
+        "modesty_lining",
+        "fabric_change"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, we can make this dress with Ivory lining and Black lace and embellishments.",
+        "Please select Black when ordering and specify Ivory lining with Black lace and embellishments in Order Notes."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please select Black when ordering and specify Ivory lining with Black lace and embellishments in Order Notes.",
+      "reviewed_current_handling": "历史黑蕾丝配象牙内衬为个案可行；本次要核实不同层材料与颜色，不承诺所有组合可做。",
+      "source_hash": "b891d1d134c98038bde443922e8707a6cbb812553e77c44fb8b7ca90c8360c91"
+    },
+    {
+      "id": 751,
+      "external_id": 5814,
+      "sn": "715587",
+      "date": "2026-10-05T04:43:20+00:00",
+      "question": "Would it be possible to keep the black lace and change the white part underneath to a different color? Im considering either red or dark purple.",
+      "answer": "Yes, we can keep the Black lace and make the lining Red. For a purple lining, please choose the exact shade name from our Color Chart; \"Dark Purple\" is not a listed shade name. When ordering, write \"Black outer lace; Red lining\" in the Order Notes, or replace Red with your chosen listed purple shade. Please note that a dress made in custom colors cannot be returned or exchanged.",
+      "selection_group": "fabric_color_boundary",
+      "primary_category": "color_change",
+      "secondary_categories": [
+        "modesty_lining"
+      ],
+      "historical_disposition": "conditional",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes, we can keep the Black lace and make the lining Red.",
+        "For a purple lining, please choose the exact shade name from our Color Chart; \"Dark Purple\" is not a listed shade name.",
+        "When ordering, write \"Black outer lace; Red lining\" in the Order Notes, or replace Red with your chosen listed purple shade."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "When ordering, write \"Black outer lace; Red lining\" in the Order Notes, or replace Red with your chosen listed purple shade.",
+      "reviewed_current_handling": "按外层和内衬分别说明颜色，使用当前准确色名；历史 Red/Dark Purple 可用性不代表现在。",
+      "source_hash": "44d726d678e4a8a46e9e5c919210b0773ba5dd2eefdfa5618a4f847d362af1b2"
+    },
+    {
+      "id": 873,
+      "external_id": 5691,
+      "sn": "200676",
+      "date": "2026-09-27T13:52:54+00:00",
+      "question": "\"Please make custom: NO illusion tulle on front and back. I want the lace appliqué sewn directly onto SATIN lining, fully lined front and back. No transparent tulle, because tulle itches my skin. Skirt also in satin, ankle length.\"",
+      "answer": "Our production team has confirmed that we can make these custom changes: fully line the front and back with satin, sew the lace appliqué onto the satin lining without transparent illusion tulle, make the skirt in satin, and shorten it to ankle length. Please include these exact requests in the Order Notes when placing your order, including your preferred finished length. Because this would be a custom dress, it would not be eligible for return or exchange.",
+      "selection_group": "fabric_color_boundary",
+      "primary_category": "modesty_lining",
+      "secondary_categories": [
+        "sleeve_design",
+        "dress_length",
+        "fabric_change",
+        "pockets_details"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Our production team has confirmed that we can make these custom changes: fully line the front and back with satin, sew the lace appliqué onto the satin lining without transparent illusion tulle, make the skirt in satin, and shorten it to ankle length.",
+        "Please include these exact requests in the Order Notes when placing your order, including your preferred finished length."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "Please include these exact requests in the Order Notes when placing your order, including your preferred finished length.",
+      "reviewed_current_handling": "保守化、长度调整可说明支持；移除薄纱并改缎面是材料变更，需独立确认，不能保证无过敏风险。",
+      "source_hash": "8868d26bd808240ebaf6cfb24d6e940eb66232e0e6ecfa77c5a4a34f74c3a461"
+    },
+    {
+      "id": 1545,
+      "external_id": 5004,
+      "sn": "348813",
+      "date": "2026-08-10T06:50:12+00:00",
+      "question": "Can this dress be ordered in a different color polka dot fabric?",
+      "answer": "Yes. This polka-dot fabric is available in 13 color combinations. Please see the attached chart and choose your preferred option from 01 to 13. At checkout, enter the selected number in the Order Notes so our tailors can use that combination. Please note that customized items cannot be returned or exchanged.",
+      "selection_group": "fabric_color_boundary",
+      "primary_category": "color_change",
+      "secondary_categories": [
+        "fabric_change"
+      ],
+      "historical_disposition": "supported",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "Yes. This polka-dot fabric is available in 13 color combinations.",
+        "Please see the attached chart and choose your preferred option from 01 to 13.",
+        "At checkout, enter the selected number in the Order Notes so our tailors can use that combination."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": "At checkout, enter the selected number in the Order Notes so our tailors can use that combination.",
+      "reviewed_current_handling": "13 种波点配色及编号是旧商品资料；用当前材料色卡核实，不将旧附图当作仍可访问。",
+      "source_hash": "e858d2e14b2841a8894183ed354c6878c2e30ba0121763e719016aa28d9448af"
+    },
+    {
+      "id": 2736,
+      "external_id": 3766,
+      "sn": "335424",
+      "date": "2026-03-29T13:18:02+00:00",
+      "question": "The placement of the yellow flowers on the front bodice of the dress is unfortunate can they be repositioned. How can I see the dress  different colour options?Regards Julie",
+      "answer": "We completely understand that the yellow flowers on the chest may not be to your preference. As they are part of the fabric design, we’re unfortunately unable to change their placement.While we don’t have photos of the dress in other colors, we’ve included an image of the available fabric options to help you explore alternative choices. We hope this gives you a better idea of how the dress may look in different shades.",
+      "selection_group": "fabric_color_boundary",
+      "primary_category": "fabric_change",
+      "secondary_categories": [
+        "color_change"
+      ],
+      "historical_disposition": "mixed",
+      "answer_quality": "usable",
+      "evidence_quotes": [
+        "As they are part of the fabric design, we’re unfortunately unable to change their placement.",
+        "While we don’t have photos of the dress in other colors, we’ve included an image of the available fabric options to help you explore alternative choices."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": null,
+      "reviewed_current_handling": "花朵属于面料印花时不能等同可移动贴花；保留该材料限制，核实当前布料方案。",
+      "source_hash": "89868446f2f620241e05de772f6ff3593845e5e5df16720119d9a18a48165e85"
+    },
+    {
+      "id": 669,
+      "external_id": 5896,
+      "sn": "740260",
+      "date": "2026-10-11T22:38:55+00:00",
+      "question": "Can silk covered buttons be added to the back of this all the way down? Thank you. If so, can you please quote me a price?",
+      "answer": "We're happy to help with minor alterations to ensure your dress fits perfectly! However, to preserve the designer's original vision and construction, we're unable to make changes that would significantly alter the dress's overall silhouette or style.\n\nFor the best experience, we recommend selecting a design that already includes the key elements you're looking for.",
+      "selection_group": "conflict_quality_boundary",
+      "primary_category": "pockets_details",
+      "secondary_categories": [
+        "sleeve_design",
+        "other"
+      ],
+      "historical_disposition": "refused",
+      "answer_quality": "mismatched",
+      "evidence_quotes": [
+        "we're unable to make changes that would significantly alter the dress's overall silhouette or style.",
+        "For the best experience, we recommend selecting a design that already includes the key elements you're looking for."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": null,
+      "reviewed_current_handling": "加整排丝包纽扣不能用保护设计师原样笼统拒绝；指定纽扣材料、数量及报价没有通用确认，需具体核实。",
+      "source_hash": "62471e3ac4072edbb8030ba95fd76d3fa5e4d8de3d95b11c5b85167db5172e91"
+    },
+    {
+      "id": 753,
+      "external_id": 5812,
+      "sn": "724775",
+      "date": "2026-10-04T21:32:07+00:00",
+      "question": "Hello! I have my own wedding dress design that I would like to have made in Champagne.\n\nI really like the quality and delicate embroidery of some of the gowns on your website, and I would like to know if your tailoring team can create a completely custom wedding dress based on my own design, rather than modifying one of your existing styles.\n\nI have photos/sketches of the exact design I would like and can provide all of my measurements. I would also like to specify the fabrics, color, embroidery style, neckline, sleeves, and exact dress length.\n\nWould it be possible for me to send you my design for your tailoring team to review? If so, please let me know how I can send the images and receive a price quote.\n\nThank you!",
+      "answer": "We're happy to help with minor alterations to ensure your dress fits perfectly! However, to preserve the designer's original vision and construction, we're unable to make changes that would significantly alter the dress's overall silhouette or style.\n\nFor the best experience, we recommend selecting a design that already includes the key elements you're looking for.",
+      "selection_group": "conflict_quality_boundary",
+      "primary_category": "new_design",
+      "secondary_categories": [
+        "fabric_change",
+        "color_change",
+        "neckline_straps_back",
+        "sleeve_length",
+        "dress_length",
+        "fit_proportions"
+      ],
+      "historical_disposition": "refused",
+      "answer_quality": "mismatched",
+      "evidence_quotes": [
+        "we're unable to make changes that would significantly alter the dress's overall silhouette or style.",
+        "For the best experience, we recommend selecting a design that already includes the key elements you're looking for."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": null,
+      "reviewed_current_handling": "完全按客户自绘图从零设计，不等于融合两款现有产品；当前确认未覆盖，需设计与材料评估，不能承诺可做。",
+      "source_hash": "de0099bff150e0ddbee4e6cd9ea29df274c110b2f12dda8876594229dca301c3"
+    },
+    {
+      "id": 772,
+      "external_id": 5792,
+      "sn": "200676",
+      "date": "2026-10-03T14:19:27+00:00",
+      "question": "Hello 😊 Sorry to bother you. I would really love to buy this dress, but I have a question before placing my order. I am allergic to tulle, and I noticed that the top part of the dress has tulle. Would it be possible to line or cover that part with satin or another type of fabric that is not tulle, so that I can wear the dress without having an allergic reaction?\n\nIf this alteration is possible, could you please let me know? I really would love to buy the dress. Thank you so much for your help and understanding! ❤️",
+      "answer": "We'd be happy to check for additional photos. Could you please send us the item code of the dress and the color you're interested in? If we have quality-check photos or samples in that color, we'll be glad to share them with you.",
+      "selection_group": "conflict_quality_boundary",
+      "primary_category": "modesty_lining",
+      "secondary_categories": [
+        "fabric_change"
+      ],
+      "historical_disposition": "pending",
+      "answer_quality": "mismatched",
+      "evidence_quotes": [
+        "We'd be happy to check for additional photos.",
+        "Could you please send us the item code of the dress and the color you're interested in?",
+        "If we have quality-check photos or samples in that color, we'll be glad to share them with you."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": null,
+      "reviewed_current_handling": "旧回答查照片明显答非所问；按更保守需求承接，但替换薄纱涉及材料及过敏顾虑，需材料确认且不保证不过敏。",
+      "source_hash": "6a399297d2319ab25ec64d917986da3a68408227e402bd0f1e20d153a3e2285d"
+    },
+    {
+      "id": 793,
+      "external_id": 5771,
+      "sn": "347905",
+      "date": "2026-10-02T03:37:44+00:00",
+      "question": "Can you have it altered to have cap sleeves instead of off the shoulder?",
+      "answer": "Could you please send a reference picture showing the cap sleeves and neckline you would like? Our tailoring team needs an approximate style picture to confirm the exact change from the current off-the-shoulder design before you order.",
+      "selection_group": "conflict_quality_boundary",
+      "primary_category": "sleeve_design",
+      "secondary_categories": [
+        "neckline_straps_back"
+      ],
+      "historical_disposition": "pending",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "Could you please send a reference picture showing the cap sleeves and neckline you would like?",
+        "Our tailoring team needs an approximate style picture to confirm the exact change from the current off-the-shoulder design before you order."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": null,
+      "reviewed_current_handling": "盖袖形状不明确时可以用参考图说明偏好；不把正常收集要求变成常规肩袖能力未经确认。",
+      "source_hash": "adcd40297f993613aa24640d23944a69bd8412d59566d31eddfc01e37659d8ad"
+    },
+    {
+      "id": 1001,
+      "external_id": 5557,
+      "sn": "715622",
+      "date": "2026-09-19T10:38:18+00:00",
+      "question": "Hello!\n\nI'm interested in ordering the White Lace Cap Sleeve A-Line Wedding Dress with Front Split using the Custom Size option.\n\nI am 154 cm tall (approximately 5'1\"), and I would like to make sure the dress is properly proportioned to my height.\n\nCould you please confirm the following?\n\nDoes Custom Size include adjustments to the bodice length, waist placement, and overall dress proportions, or does it only cover the six measurements listed on your website?\nCan the front slit be made lower and more discreet without closing it completely?\nCan the back opening be made slightly less deep while maintaining the original lace design?\nCan you ensure that the bodice provides adequate bust support, considering the open-back design?\nCan I combine Custom Size, Modest Look, and Bustle in the same order?\nWill I need to provide my heel height, or is the dress length calculated using barefoot measurements?\n\nCould you also confirm any additional customization fees and whether you can provide photos",
+      "answer": "We're reviewing your Custom Size and customization questions for this dress carefully. Modest Look and Bustle are available as optional services at checkout and can be selected together with your size choice. For bodice proportions beyond the listed custom measurements, slit and back-opening adjustments, and bust support with the open-back design, we want to confirm the details with our team before giving a final answer. We will get back to you as soon as possible. Please note that customized items cannot be returned or exchanged.",
+      "selection_group": "conflict_quality_boundary",
+      "primary_category": "fit_proportions",
+      "secondary_categories": [
+        "slit",
+        "neckline_straps_back",
+        "modesty_lining",
+        "train",
+        "dress_length",
+        "pockets_details",
+        "color_change"
+      ],
+      "historical_disposition": "mixed",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "Modest Look and Bustle are available as optional services at checkout and can be selected together with your size choice.",
+        "For bodice proportions beyond the listed custom measurements, slit and back-opening adjustments, and bust support with the open-back design, we want to confirm the details with our team before giving a final answer.",
+        "We will get back to you as soon as possible."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": null,
+      "reviewed_current_handling": "比例、遮盖、支撑、鞋跟和服务组合分项回答；常规调整直接说明，支撑效果和测量方法另据事实，不能整体转人工。",
+      "source_hash": "fa6e1a628e6bde2ce2a4e1bd7a4f862345a375ed8bc2da1c684aba34b3104ce5"
+    },
+    {
+      "id": 1639,
+      "external_id": 4907,
+      "sn": "725177",
+      "date": "2026-08-01T12:10:09+00:00",
+      "question": "I ask the question about the zipper I forgot to ask with this yellow wedding dress can you do plain long sleeve and add a bow on back of dress ?",
+      "answer": "We're happy to help with minor alterations to ensure your dress fits perfectly! However, making the sleeves plain and adding a bow to the back would significantly alter this dress's overall silhouette and style. To preserve the designer's original vision and construction, we're unable to make those changes.\n\nFor the best experience, we recommend selecting a design that already includes the key elements you're looking for.",
+      "selection_group": "conflict_quality_boundary",
+      "primary_category": "sleeve_design",
+      "secondary_categories": [
+        "pockets_details"
+      ],
+      "historical_disposition": "refused",
+      "answer_quality": "partial",
+      "evidence_quotes": [
+        "we're unable to make those changes.",
+        "For the best experience, we recommend selecting a design that already includes the key elements you're looking for."
+      ],
+      "fee_evidence": null,
+      "notes_evidence": null,
+      "reviewed_current_handling": "普通袖子和背蝴蝶结不能只以改变轮廓拒绝；具体材料和附件按实际要求处理，不承诺历史未核实的拉链事实。",
+      "source_hash": "29ff3668d82a677eafcdcf62ae8d2402d760c14847a18d4dd4fe2da2ce164f74"
+    }
+  ]
+}

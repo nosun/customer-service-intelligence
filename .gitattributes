@@ -6,6 +6,10 @@
 *.md diff=markdown
 *.php diff=php
 
+# Preserve upstream bundles and unified-diff context lines verbatim.
+/public/vendor/** -whitespace
+/docs/patches/*.patch -whitespace
+
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore

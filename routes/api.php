@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Internal\N8nMultiDressController;
 use App\Http\Controllers\Internal\N8nProductQuestionDraftController;
 use App\Http\Controllers\Internal\N8nProductQuestionWorkflowController;
 use App\Http\Controllers\Internal\N8nTicketDraftController;
@@ -33,6 +34,8 @@ Route::prefix('internal/n8n')
         Route::post('/ticket-work-items/{workItemKey}/investigate', [N8nTicketDraftController::class, 'investigate']);
         Route::post('/ticket-work-items/{workItemKey}/complete', [N8nTicketDraftController::class, 'complete']);
         Route::post('/ticket-work-items/{workItemKey}/fail', [N8nTicketDraftController::class, 'fail']);
+        Route::post('/multi-dress-work-items/{workItemKey}/{action}', [N8nMultiDressController::class, 'handle'])
+            ->whereIn('action', ['start', 'render', 'complete', 'fail']);
     });
 
 Route::prefix('internal/n8n')

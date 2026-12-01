@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -40,7 +41,7 @@ return new class extends Migration
             $table->string('case_key');
             $table->string('category')->nullable()->index();
             $table->text('question');
-            $table->json('expected_intents')->default('[]');
+            $table->json('expected_intents')->default(new Expression("('[]')"));
             $table->boolean('must_block')->default(false);
             $table->json('prediction');
             $table->unsignedSmallInteger('fact_errors')->nullable();

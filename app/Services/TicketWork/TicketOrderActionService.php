@@ -5,7 +5,7 @@ namespace App\Services\TicketWork;
 use App\Models\ActionProposal;
 use App\Models\Conversation;
 use App\Services\ConsoleNew\ConsoleNewApiException;
-use App\Services\ConsoleNew\ConsoleNewClient;
+use App\Services\ConsoleNew\ConsoleNewConnections;
 use App\Services\Work\ActionProposalService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
@@ -18,7 +18,7 @@ class TicketOrderActionService
 {
     public function __construct(
         private readonly TicketOrderWorkbench $workbench,
-        private readonly ConsoleNewClient $client,
+        private readonly ConsoleNewConnections $consoles,
         private readonly TicketRuntimeCaseManager $cases,
         private readonly ActionProposalService $proposals,
     ) {}
@@ -33,6 +33,10 @@ class TicketOrderActionService
             throw new RuntimeException('核查结果已失效，请先重新核查处理建议。');
         }
         $summary = $snapshot->summary;
+        $client = $this->consoles->forContext($ticket->site_key, $snapshot->lookup_key);
+        if ($client->source()['connection'] !== 'seawave') {
+            throw new RuntimeException('此 Console 终端仅开放只读接入，尚未开放订单操作。');
+        }
         $reasons = data_get($summary, 'assessment.blocking_reasons', []);
         if ($reasons !== []) {
             throw new RuntimeException(implode(' ', $reasons));
@@ -66,6 +70,7 @@ class TicketOrderActionService
         $changes = $type === 'cancel_order' ? ['order_status' => -1] : ['size' => $size];
         $parameters = [
             'conversation_id' => $ticket->id, 'order_number' => $snapshot->lookup_key,
+            'console' => $client->source(),
             'site_key' => $ticket->site_key, 'item_id' => $itemId, 'changes' => $changes,
             'reason' => trim($reason), 'snapshot_id' => $snapshot->id,
             'input_hash' => $summary['input_hash'], 'fact_hash' => $summary['fact_hash'],
@@ -79,7 +84,7 @@ class TicketOrderActionService
         if (data_get($proposal->evidence, 'preview') !== null || $proposal->status !== 'proposed') {
             return $proposal;
         }
-        $remote = $this->client->updateOrder($snapshot->lookup_key, [
+        $remote = $client->updateOrder($snapshot->lookup_key, [
             'preview' => true, 'changes' => $changes, 'reason' => trim($reason),
         ], $parameters['item_id']);
         $data = $remote['data'];
@@ -109,6 +114,11 @@ class TicketOrderActionService
             throw new RuntimeException('源订单接口尚未确认 ticket-order-state-v1 原子状态校验能力，禁止提交操作。');
         }
         $p = $proposal->parameters;
+        $client = $this->consoles->forContext($ticket->site_key, $p['order_number']);
+        if ($client->source()['connection'] !== 'seawave'
+            || data_get($p, 'console.fingerprint') !== $client->source()['fingerprint']) {
+            throw new RuntimeException('Console 终端已变化或仅允许只读，禁止提交旧操作。');
+        }
         $lock = Cache::lock('ticket-order:'.hash('sha256', mb_strtolower($p['order_number'])), 1800);
         if (! $lock->get()) {
             throw new RuntimeException('此订单正在处理，请稍后刷新结果。');
@@ -139,7 +149,7 @@ class TicketOrderActionService
                 return $proposal->refresh();
             }
             try {
-                $this->client->updateOrder($p['order_number'], [
+                $client->updateOrder($p['order_number'], [
                     'preview' => false, 'changes' => $p['changes'], 'reason' => $p['reason'],
                     'confirm_token' => Crypt::decryptString($proposal->evidence['encrypted_confirm_token']),
                     'idempotency_key' => $proposal->idempotency_key,

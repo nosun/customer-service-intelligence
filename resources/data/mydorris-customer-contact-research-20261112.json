@@ -1,0 +1,1601 @@
+{
+  "schema_version": "1.0",
+  "research_date": "2026-11-12",
+  "terminal": "https://console-new.mydorris.com/api/admin",
+  "scope": "Current token-visible customer contacts, archive=true; not all historical orders or a random sample.",
+  "raw_private_directory": "storage/app/private/console-research",
+  "capture_start": "2026-11-12T01:00:22+00:00",
+  "capture_end": "2026-11-12T01:10:28+00:00",
+  "summary": {
+    "records": 470,
+    "orders": 278,
+    "history_cases": 75,
+    "history_entries": 345,
+    "order_details": 18,
+    "record_created_from": "2026-10-28T15:56:13.000000Z",
+    "record_created_to": "2026-11-12T00:56:10.000000Z",
+    "site_counts": {
+      "34": {
+        "domain": "dorriswedding.com",
+        "records": 439,
+        "orders": 251
+      },
+      "36": {
+        "domain": "dorrisbridal.com",
+        "records": 31,
+        "orders": 27
+      }
+    },
+    "statuses": {
+      "done": 340,
+      "customer": 75,
+      "service": 34,
+      "factory": 20,
+      "production": 1
+    },
+    "multi_source_orders": 13,
+    "blocked_nonterminal_orders": 96,
+    "production_blocking_records": 0,
+    "dirty_cases": [
+      274,
+      368
+    ],
+    "work_order_orders": 3,
+    "work_order_records": 5
+  },
+  "sources": {
+    "customer_date_before_eta": {
+      "records": 33,
+      "orders": 33,
+      "statuses": {
+        "factory": 1,
+        "done": 11,
+        "service": 7,
+        "customer": 14
+      },
+      "site_order_counts": {
+        "34": 26,
+        "36": 7
+      },
+      "released_records": 10,
+      "published_records": 2,
+      "sample_history_cases": 14
+    },
+    "initial_comment": {
+      "records": 307,
+      "orders": 128,
+      "statuses": {
+        "service": 15,
+        "factory": 9,
+        "customer": 10,
+        "done": 272,
+        "production": 1
+      },
+      "site_order_counts": {
+        "34": 116,
+        "36": 12
+      },
+      "released_records": 273,
+      "published_records": 44,
+      "sample_history_cases": 17
+    },
+    "manual": {
+      "records": 35,
+      "orders": 35,
+      "statuses": {
+        "factory": 3,
+        "service": 10,
+        "done": 14,
+        "customer": 8
+      },
+      "site_order_counts": {
+        "34": 34,
+        "36": 1
+      },
+      "released_records": 0,
+      "published_records": 3,
+      "sample_history_cases": 22
+    },
+    "multi_dress": {
+      "records": 89,
+      "orders": 89,
+      "statuses": {
+        "done": 41,
+        "customer": 43,
+        "factory": 5
+      },
+      "site_order_counts": {
+        "34": 81,
+        "36": 8
+      },
+      "released_records": 28,
+      "published_records": 0,
+      "sample_history_cases": 16
+    },
+    "risk_level": {
+      "records": 6,
+      "orders": 6,
+      "statuses": {
+        "service": 2,
+        "done": 2,
+        "factory": 2
+      },
+      "site_order_counts": {
+        "34": 5,
+        "36": 1
+      },
+      "released_records": 2,
+      "published_records": 2,
+      "sample_history_cases": 6
+    }
+  },
+  "manual_primary_issue_groups": {
+    "measurement_validation": [
+      13,
+      31,
+      46,
+      62,
+      103,
+      285,
+      320
+    ],
+    "modest_design_and_lining": [
+      17,
+      301,
+      328,
+      454
+    ],
+    "multiple_items_or_duplicate_orders": [
+      34,
+      107,
+      352,
+      353,
+      354,
+      364,
+      434,
+      453
+    ],
+    "unavailable_material_or_unreproducible_design": [
+      108,
+      263,
+      349,
+      363,
+      410,
+      455,
+      456,
+      457,
+      460,
+      461
+    ],
+    "color_confirmation_or_limit": [
+      260,
+      309
+    ],
+    "accessory_incompatibility_or_unavailability": [
+      267,
+      433
+    ],
+    "event_date_feasibility": [
+      109
+    ],
+    "pre_shipment_photos": [
+      288
+    ]
+  },
+  "list_pages": [
+    {
+      "request_id": "req_e70048cd-5cde-4109-85fa-49f818d9a0d0",
+      "response_hash": "5eb186fa97bdf36ca147d8b07bd7ea08714770f0c620bea3515474abf6ad8b8c",
+      "captured_at": "2026-11-12T01:00:22+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 470,
+        "last_page": 5
+      },
+      "count": 100
+    },
+    {
+      "request_id": "req_1afc5281-d45e-49b8-bfad-9c74c49c99a2",
+      "response_hash": "55cef0b47156d91b7bf96ad6ebf5a7a3a100526ba49de9056317058fc4a46aa6",
+      "captured_at": "2026-11-12T01:00:47+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "pagination": {
+        "current_page": 2,
+        "page_size": 100,
+        "total": 470,
+        "last_page": 5
+      },
+      "count": 100
+    },
+    {
+      "request_id": "req_802464b3-bd35-4ed8-860a-05295fda6a0a",
+      "response_hash": "2cac6adef990632f6c08c7672e6b0b3beb12a34c6d12b968288a831ab15d4b59",
+      "captured_at": "2026-11-12T01:00:47+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "pagination": {
+        "current_page": 3,
+        "page_size": 100,
+        "total": 470,
+        "last_page": 5
+      },
+      "count": 100
+    },
+    {
+      "request_id": "req_b0b95bd8-a530-4038-b999-e9662ced78ab",
+      "response_hash": "cc430704fd3146c52e98bc551f89f4fa71dad6da9b679123cb6dd240bbf4da9f",
+      "captured_at": "2026-11-12T01:00:47+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "pagination": {
+        "current_page": 4,
+        "page_size": 100,
+        "total": 470,
+        "last_page": 5
+      },
+      "count": 100
+    },
+    {
+      "request_id": "req_04c57664-6cd2-4af3-99f8-3b0fe8ae5d07",
+      "response_hash": "74e4e8c9ff6174d0df67013419da96204563961d4ba901003d376541aeeaf4b2",
+      "captured_at": "2026-11-12T01:00:47+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "pagination": {
+        "current_page": 5,
+        "page_size": 100,
+        "total": 470,
+        "last_page": 5
+      },
+      "count": 70
+    }
+  ],
+  "history_sample": {
+    "multi_dress": [
+      345,
+      11,
+      401,
+      19,
+      326,
+      271,
+      114,
+      4,
+      12,
+      340,
+      338,
+      358,
+      39,
+      470,
+      15,
+      99
+    ],
+    "customer_date_before_eta": [
+      374,
+      366,
+      262,
+      356,
+      327,
+      307,
+      322,
+      277,
+      105,
+      311,
+      265,
+      117,
+      430,
+      282
+    ],
+    "initial_comment": [
+      274,
+      368,
+      409,
+      27,
+      443,
+      442,
+      449,
+      452,
+      121,
+      81,
+      298,
+      446,
+      423,
+      280,
+      287,
+      469,
+      360
+    ],
+    "manual": [
+      31,
+      13,
+      320,
+      103,
+      62,
+      285,
+      17,
+      328,
+      454,
+      108,
+      263,
+      349,
+      309,
+      260,
+      288,
+      107,
+      434,
+      461,
+      354,
+      109,
+      267,
+      301
+    ],
+    "risk_level": [
+      373,
+      315,
+      321,
+      45,
+      432,
+      413
+    ]
+  },
+  "history_pages": [
+    {
+      "request_id": "req_41825d16-f080-4aec-a472-81c32889af01",
+      "response_hash": "9d269d002a6c9dfda8a7672a7a5e1ca136161ec9e99d9c876ab85af3fae669ba",
+      "captured_at": "2026-11-12T01:03:13+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 103,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_036502d0-8d8a-4595-b210-a7d39bc4ca20",
+      "response_hash": "868aca92ef29ad757f9f9dbc1dcadd2f07b22d4a14f9ecfb3b0205dcff6e788c",
+      "captured_at": "2026-11-12T01:03:02+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 105,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_122b1b8d-f12e-400b-ad56-12144d97ab27",
+      "response_hash": "c0e13755af9ec1be05309ccb3d83670a27f751cbae256cb635b44f3070cb3562",
+      "captured_at": "2026-11-12T01:03:17+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 107,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 6,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_1acbd5a4-d947-429f-a9a2-972cd64f74c4",
+      "response_hash": "c27b33d028229aedae69fe9687ef4663820c88ba23bf2fc3169e21427352200a",
+      "captured_at": "2026-11-12T01:03:15+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 108,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_cea07f7f-ad7b-4467-9f7a-0226c1a71acd",
+      "response_hash": "dc0bf029981043633906e27738fe0a66166a6876b83239c4a1a8fdde5b05cea4",
+      "captured_at": "2026-11-12T01:03:19+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 109,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 6,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_cfd84daa-e6c4-40ec-a884-55da04b6e4d6",
+      "response_hash": "8572354d390cff915f0b39944d5cf863328ab24bfc3d41be12718a644f4fbedd",
+      "captured_at": "2026-11-12T01:01:36+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 11,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 8,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_27e5ad18-7b11-4bc1-9d5e-19ce39808115",
+      "response_hash": "11e29c832cc0478c6bf796cfb03f10053c1ea5a5be34a60a00b36822cde2c51d",
+      "captured_at": "2026-11-12T01:02:56+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 114,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_893b4d92-8b63-4bf0-905e-aee7479200b1",
+      "response_hash": "260fdb611088b8549b41491bdc5586711677faf853c99a661572214fe9d6015e",
+      "captured_at": "2026-11-12T01:03:03+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 117,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 7,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_6a6da117-e79f-4c90-b545-3b789bfe8dd0",
+      "response_hash": "538df4b28be178cc59fe17e94a714bf73bbed3a081ea5a8e4f91cee5b2fac475",
+      "captured_at": "2026-11-12T01:02:56+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 12,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 8,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_603f65ae-da3d-47e7-bcc0-92a17b0e1254",
+      "response_hash": "a29b613adfd81bc76f92eef7b11ef696f3ee1cac8f8fa92f5ce763486c51fd0c",
+      "captured_at": "2026-11-12T01:03:08+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 121,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_12ff8b8f-fc43-496c-92ff-97dcccbb3efd",
+      "response_hash": "e3459423f9ddf90694a465140bc18d81560f20e6bb37fb1091aa158b143d7a4c",
+      "captured_at": "2026-11-12T01:03:12+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 13,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 7,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_7964767e-44e1-4301-9861-56b24bbb32fa",
+      "response_hash": "e4121bf925a653eca74a751cbe8aab66b1b79af26515fdc2df148d084bc5ed98",
+      "captured_at": "2026-11-12T01:05:48+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 15,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 3,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_8dc16ad0-fe9f-433b-a0ed-b57f6624a40b",
+      "response_hash": "fe499f8d89d8a9c71f836a368be76eea50213836d663043fc59aa09d9fb5cc03",
+      "captured_at": "2026-11-12T01:03:14+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 17,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 3,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_cebbac15-fbf2-4da5-a730-c474e53a4b7c",
+      "response_hash": "8c4572125b13035c3a34cd8cea265e5caf7c2567fd9320df1da176ad14154c8a",
+      "captured_at": "2026-11-12T01:02:55+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 19,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 10,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_94ddaf05-62a0-4011-b420-63fc58c13fcf",
+      "response_hash": "13edb0f6ec3acedc89efaae60764ddcab0ed4285b56240f3150ed0cab8c6d3ef",
+      "captured_at": "2026-11-12T01:03:17+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 260,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_31be20db-6fc2-47e7-b53e-09325dadacc4",
+      "response_hash": "bf97f449f959ea8788f850b91ae72856d2433dda86ea3c64f69d8fd58e89278c",
+      "captured_at": "2026-11-12T01:03:00+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 262,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 10,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_543528e4-0736-4967-813e-22d3ddc73742",
+      "response_hash": "6c4aebe4be45bab9d745f5b2b5f2700cbdda39a11164312ae023bd8da8fecd3a",
+      "captured_at": "2026-11-12T01:03:15+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 263,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 3,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_0fa43f1b-1649-48e5-ba55-ca27a68449dd",
+      "response_hash": "5018ae30928a86c3390d6357439c656153ff4ca3bf175465d036bd2331c6d2ba",
+      "captured_at": "2026-11-12T01:03:03+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 265,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 7,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_9b9654cf-6c6d-4d54-b74d-f44bdc4092a3",
+      "response_hash": "6954aa5805e24b48c25ee6df584edf198c595ec77d44fe821ee410cf3b8dea23",
+      "captured_at": "2026-11-12T01:03:19+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 267,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_8c0bdc03-5d70-4744-be99-e326cf782213",
+      "response_hash": "f60f12e780bbc8626864ec1a06f90538d1276d2c7b3a763e572dc1ad98a88459",
+      "captured_at": "2026-11-12T01:03:06+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 27,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 7,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_59afe737-a190-4d31-9372-87d95f527acf",
+      "response_hash": "b81cd3d8b0043175ff8ba722d6d9a2f1c61dde14ab8d154ebd8dd68c10c1c6cb",
+      "captured_at": "2026-11-12T01:02:55+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 271,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 6,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_535cfc96-1525-4c52-86b2-d6459a9276f6",
+      "response_hash": "4f2c54954936c733fdbe388cfc086d41e4b6a52aa15d48a1b605ae1c425f77a9",
+      "captured_at": "2026-11-12T01:03:05+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 274,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 16,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_5738c7fb-2084-4ebc-89e8-c8272adad69a",
+      "response_hash": "75aac3b1f80e34ba055a75bd53fa26d239391875c9f42c21ab5c2683b4fdceac",
+      "captured_at": "2026-11-12T01:03:02+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 277,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 6,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_f294536a-14ea-4686-ba6f-2380f740bf66",
+      "response_hash": "fc8953c5f949570d7a48d11f8f1124ec28171f8e7e61275caca0f43462186ec1",
+      "captured_at": "2026-11-12T01:03:10+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 280,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 10,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_296e6af5-3c59-4c4d-8ed6-a5d6abd85ea0",
+      "response_hash": "bafc26aff799465c67be17deca583b1170217be95b77817ecd2cbc53f2dff9a4",
+      "captured_at": "2026-11-12T01:03:04+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 282,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_e7ed74b6-a456-42be-8c46-757e0dee5120",
+      "response_hash": "d6580cccb5a657cae242f0e5816fc7b0d304b2566f9adfd2e8481a562e649ff1",
+      "captured_at": "2026-11-12T01:03:13+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 285,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_7f09c9c9-e64b-491b-98a2-42cf69abbad7",
+      "response_hash": "c57f8ae57178b5b1f8f6164831b82b16d3f107e06e684b1bdbb6a7adace5c8a5",
+      "captured_at": "2026-11-12T01:03:10+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 287,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 7,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_b7b6dee9-dd1f-41af-bd7a-97fc1450e3a2",
+      "response_hash": "941b2bd50808b93b2bed347479cc51685105a69a38c3c6bac6757e56341f51ef",
+      "captured_at": "2026-11-12T01:03:17+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 288,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 6,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_ad413b8f-2913-4e4e-9b03-ae51bef33683",
+      "response_hash": "285c1afa8a7d96a351b6233de98d9c70f0daeb66bef51d06a3974e70d992411d",
+      "captured_at": "2026-11-12T01:03:09+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 298,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_b5e5efeb-6a7c-470e-8f05-438802a0300c",
+      "response_hash": "f99194224772af1195ae77b5574f8ea1221964b23878e564d0362f04de620157",
+      "captured_at": "2026-11-12T01:03:20+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 301,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_16ed6026-199f-4325-a8b7-883f286dab6b",
+      "response_hash": "24a540592874f1a1111bd48f502f15092e303318ab2383e175c48d60c673e48b",
+      "captured_at": "2026-11-12T01:03:02+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 307,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_634c7880-3bca-4c98-852e-2fe85e31442e",
+      "response_hash": "e58253936dfdbceb30781fdc986c35857a40385550bf9a313ce657c4c554a494",
+      "captured_at": "2026-11-12T01:03:16+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 309,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_d4768274-3bde-44f3-bfcd-806cd1e94293",
+      "response_hash": "d747047a7bc8b223b01351a0eb0eb8a4be2d1319e1ee1b2377e4e90f5de42f1a",
+      "captured_at": "2026-11-12T01:03:12+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 31,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 6,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_e857aaad-8c8c-44f9-b55f-a3ee13a16a9c",
+      "response_hash": "1d76b600d805a99105bab2c348441ce1a913da68f3ac8ad0c832ff0281d18cc4",
+      "captured_at": "2026-11-12T01:03:03+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 311,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 2,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_9abefeb6-33be-4b0e-b112-57abb4a27388",
+      "response_hash": "0e660de35c94e6f0ee555cea92df9862c3ebb8cf824291b33af78f6c73158c32",
+      "captured_at": "2026-11-12T01:03:21+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 315,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_fdd168a2-760c-432f-b07d-d14188a42e7e",
+      "response_hash": "19420328beef33547ee2b70dc5b118c62d20e0a481d0e85543f0d3665bab618b",
+      "captured_at": "2026-11-12T01:03:12+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 320,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_4bfbdb8d-8dec-46ea-b9b9-6d758071c7f4",
+      "response_hash": "b5017c80fa9886d32c440ba1e0a49bf5d7d61599ae176f8bb824ee8b251d0776",
+      "captured_at": "2026-11-12T01:03:21+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 321,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 3,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_53f6420c-56b2-4e58-a53f-aefac8dd3a5c",
+      "response_hash": "3915b2819d1a91095f56f286461b056b081873f26217eab08e9a350e8194e448",
+      "captured_at": "2026-11-12T01:03:01+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 322,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_38e2276b-4b32-4389-aaa4-8d94ea3bdbbd",
+      "response_hash": "0bebba391fe0479d06315a2ee092226f1d5f418f68e671e5a43f909e902e411d",
+      "captured_at": "2026-11-12T01:02:55+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 326,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_8932ff46-12a6-423a-bc8f-cfbf2f2a44a8",
+      "response_hash": "c90101e950fffa0fa52141b1edaa83ad5775cc0b775d555920932e353d2c0e67",
+      "captured_at": "2026-11-12T01:03:01+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 327,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_7e5e2c21-6e33-4f53-a032-5a9d0feaa7fa",
+      "response_hash": "33e248c5ae6e91b192e405cddcbb46b9de667884060e51facf65ad71d50f4cbf",
+      "captured_at": "2026-11-12T01:03:14+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 328,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 3,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_57c88e94-9d4e-4ead-bced-15a04f21f887",
+      "response_hash": "b1a114ee28a3b836c8a308523f132296cff1b221574c50e8facd0d0d40db3270",
+      "captured_at": "2026-11-12T01:02:57+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 338,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_f7fdd23b-8525-485f-82dd-020f93157715",
+      "response_hash": "31a0da1cf1e024fa0b8e58b14873abdc65f0d58a8eb0d852fbaca3cad5de4a74",
+      "captured_at": "2026-11-12T01:02:57+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 340,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_30c0a3cc-3314-4514-9538-b9faa0f49a28",
+      "response_hash": "d46f49c1b9f0d006adcbf7c2384c675d356e8b2484c0a65245a313f78a9bfd86",
+      "captured_at": "2026-11-12T01:01:36+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 345,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_888aff76-af45-4fdb-88a2-8f5b2e42f76e",
+      "response_hash": "87328314b56234598dd85c3aaa66185aba8aa40f1af13c5fc43583d4ea4af4e4",
+      "captured_at": "2026-11-12T01:03:16+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 349,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 3,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_a22ba861-4403-49a4-8315-28a9e1eebce8",
+      "response_hash": "8a5a35ad575a3a71a9c85f8ca52f32fc4cc750aae111d502673198d6029e8362",
+      "captured_at": "2026-11-12T01:03:18+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 354,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_8c9a7154-af95-408b-893f-137c8a649a8e",
+      "response_hash": "86c9104073670ea169cf6231458baa14c5dc9eab613e43a2f418eb696ea884c8",
+      "captured_at": "2026-11-12T01:02:59+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 356,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_4b7f0a0d-8ba8-4cc5-8bb3-f5a10dae042a",
+      "response_hash": "86ab70ffe2d470d9653f05a4ebd741a01f75de85efc75221207635e760ff9707",
+      "captured_at": "2026-11-12T01:02:57+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 358,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 2,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_d85b31da-50b5-4cd7-9ff7-a54868b1c821",
+      "response_hash": "f2eb203841158cb40844ce557d109df95eb4127e7c09d8da488843e76cbe5893",
+      "captured_at": "2026-11-12T01:03:11+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 360,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_def09d76-4b1b-4443-abb8-529f9af82e3b",
+      "response_hash": "64bce800dc2fa2145b0f4601cf2f22244c7a92dbe6574af9397fbc051faf649f",
+      "captured_at": "2026-11-12T01:02:59+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 366,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_97cf1392-623a-48e7-b084-afaba23cb2f4",
+      "response_hash": "6578eecf1711477c0f70ac5bbadaa4971d77bc28677e2b60e1baf7a4b027af09",
+      "captured_at": "2026-11-12T01:03:05+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 368,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 6,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_4cda1c79-d2e2-49e5-b4c7-c6fa9545333d",
+      "response_hash": "e06b4b63df1431fcbe174e9a4cfd5780ee270a7ecee96469ad20371c80ca985d",
+      "captured_at": "2026-11-12T01:03:20+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 373,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_d0782f14-c775-4525-bc4b-7d8b66f11710",
+      "response_hash": "166ffa26644fb8e6808345bd5eb40871ee46cd94c15ff68c9fbd2e1cadabe989",
+      "captured_at": "2026-11-12T01:02:58+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 374,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_3eeaba31-76c8-4458-8ec9-3707d13ba638",
+      "response_hash": "d71bd06b578a55bf035e0360be01eb1461069eedcb78c94331a5a286acb2f105",
+      "captured_at": "2026-11-12T01:02:58+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 39,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 6,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_8ab8f8f9-f92d-4b3c-86ce-17592d466f39",
+      "response_hash": "8d85ab5758b6793a81b4718e70a29aa4430ff4f646f71f5fdfe5dc0ef23eaead",
+      "captured_at": "2026-11-12T01:02:56+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 4,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 7,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_2e474af6-93e5-44c9-8025-8f3bf743e4fe",
+      "response_hash": "c0212e730e7e9cc9331d44d51c66d5fe3a93e0038cfc25552aaa7dffe9adac52",
+      "captured_at": "2026-11-12T01:01:36+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 401,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 2,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_8ebe0a3c-4228-4853-b108-014ec6d49916",
+      "response_hash": "ca775762235fdae8c14253a20ea262f8a1b2a804372176af4fa5d61b1424f7cc",
+      "captured_at": "2026-11-12T01:03:05+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 409,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_f41325db-946d-4009-baee-41cf9ab1a784",
+      "response_hash": "73f389d8a773af7c872135491cbad0cfe50e0c27f695e154a2bceebd100e0b58",
+      "captured_at": "2026-11-12T01:03:22+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 413,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 1,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_3aec2164-8374-4fe5-9a3b-9555649febde",
+      "response_hash": "5d1c0481ff637e855389d040220b606be99c0eed4ac233641296c846ec05939c",
+      "captured_at": "2026-11-12T01:03:10+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 423,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_2081127f-6751-4485-92be-5ed4745670ad",
+      "response_hash": "048214043b792170c1d7b55a0011035de5008417e20fdf22e5dcb110c65f57df",
+      "captured_at": "2026-11-12T01:03:04+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 430,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 1,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_4f12c4ba-11e9-4167-87c0-ff2d3d6b85f5",
+      "response_hash": "0478559712a0792530e88c55c1c8a3f1f3eca045cff86e6503733f99d278ac11",
+      "captured_at": "2026-11-12T01:03:22+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 432,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 1,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_a4732f91-d5dd-402c-8f92-b160839d67f6",
+      "response_hash": "cdfd532586a920af017f57f896a572761a4c411ebecccf78812a76a844b70382",
+      "captured_at": "2026-11-12T01:03:18+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 434,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 1,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_8fd1aa77-ca2a-419f-b218-c9ab7ffd9732",
+      "response_hash": "623823ed5382c51f1576ce724d709f20082f7ff1c7d4cd853906ccd7effc4669",
+      "captured_at": "2026-11-12T01:03:07+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 442,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_883192d9-7670-4f18-a7bb-e7addb266ab4",
+      "response_hash": "88f40a6518b39e2373b490edf0d555567d80d2fbd731603a3262a0a45cddf104",
+      "captured_at": "2026-11-12T01:03:07+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 443,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_32ae27a9-249a-49eb-be65-50bf24c7ed1f",
+      "response_hash": "3727eb50116d0baed578a65f0e7a4a18e7a22a9380ef10f5078bebc80e8c2916",
+      "captured_at": "2026-11-12T01:03:09+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 446,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 2,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_6cca7e4d-a2c8-4bf5-9c94-fd43cc1e6280",
+      "response_hash": "38af2646c24e3fcc8071920eb6242ef3e729bb42a056c90ee45757eecf1308f9",
+      "captured_at": "2026-11-12T01:03:07+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 449,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 2,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_c1857c87-ec87-4594-ad66-bc4482d70b8a",
+      "response_hash": "0b9551d113f76afd3c44a386cf665a01c87a0685c4d3310b9e0690090ccb1bf7",
+      "captured_at": "2026-11-12T01:03:21+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 45,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 5,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_91a0d2f4-d905-4841-be53-c352df60c815",
+      "response_hash": "e344200d285b95488786c87404910f75a7b3aae35e220ecc366f303aee4ab54e",
+      "captured_at": "2026-11-12T01:03:08+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 452,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 2,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_90a1803f-4853-4eca-8cb7-0a754f46731f",
+      "response_hash": "6e4d048b90163637960f10b3775d0d650608230e6d3524cf5a9259cc8f7122db",
+      "captured_at": "2026-11-12T01:03:14+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 454,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 2,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_3ba22a8d-579e-4d1d-a2de-bcab299f5f93",
+      "response_hash": "9bda1b3e4091750524ad3fb4f7380821952544abe61220a27f1b21b8db206583",
+      "captured_at": "2026-11-12T01:03:18+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 461,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 1,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_e185d5e2-1391-4c90-bf3d-7e8e287606f8",
+      "response_hash": "a3a8a74acf8716563831733dc73b69bb769f1a99f1159da0ca5de51ffa07bcfb",
+      "captured_at": "2026-11-12T01:03:11+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 469,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 1,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_73ffa2dd-2f71-4a43-9197-120609128f25",
+      "response_hash": "bf4ca0c09a0ea96da85bec329f3db574d34740596c3f1c42627f9fbf65bf4e8f",
+      "captured_at": "2026-11-12T01:02:58+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 470,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 1,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_7ec60286-ed98-45c1-ad93-b388d45186e3",
+      "response_hash": "a29b0437d472a604793003a9a9f26b60d08d635cf6aa5fd25ddbcc4e08547723",
+      "captured_at": "2026-11-12T01:03:13+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 62,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_0a2b868a-b6b4-4db9-8c1d-db4a443699bf",
+      "response_hash": "3ece04083a2b2686b4d93db3da38079c96dfc3ca32b0d8cba1ec795b7e75d53d",
+      "captured_at": "2026-11-12T01:03:08+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 81,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 4,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_2a398af8-34ab-4437-ae01-565e02a765a3",
+      "response_hash": "23731d9a926ef78fc7faa1d082ee0ea2e65e98bd7159c210a6597e3a52033f06",
+      "captured_at": "2026-11-12T01:05:48+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "case_id": 99,
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 2,
+        "last_page": 1
+      }
+    }
+  ],
+  "history_operations": {
+    "edit": 208,
+    "create": 75,
+    "cancel_order": 6,
+    "merge_status": 7,
+    "publish": 16,
+    "release": 29,
+    "comment": 4
+  },
+  "sample_release_results": [
+    {
+      "assigned": false,
+      "order_still_blocked": true,
+      "count": 5
+    },
+    {
+      "assigned": false,
+      "order_still_blocked": false,
+      "count": 19
+    },
+    {
+      "assigned": true,
+      "order_still_blocked": false,
+      "count": 5
+    }
+  ],
+  "order_captures": [
+    {
+      "request_id": "req_e6e803ee-1141-4364-989d-e3fb07e8c3d7",
+      "response_hash": "87b7bf5f36200443e63c6d9d2c8800eb98c7a20fca468651b70c8c1f21cdf44d",
+      "captured_at": "2026-11-12T01:03:31+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_e8df97aa-575b-4543-b47e-98971fbe44b0",
+      "response_hash": "f23d845eac7b8fc73057d8152082710780326e8d5587013b31753d674606847a",
+      "captured_at": "2026-11-12T01:03:29+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_0ae64ddd-321c-4853-b463-8317b1c9ee3e",
+      "response_hash": "e91d4cb56c68e49e6434f3ed0a81adbfb274cb5dbfdee8a30f7a33febe54fdaf",
+      "captured_at": "2026-11-12T01:03:30+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_8bb915d8-5cb6-43c0-8f58-650ca116edff",
+      "response_hash": "b11b1942094f1e4b5cc1358b06854c919ea15f1f5acc7f2b8cfe287da957bd26",
+      "captured_at": "2026-11-12T01:03:23+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_bf21b76a-33b5-4c3c-be39-10008a2d0ba9",
+      "response_hash": "45fd2598aaed439ddedee3b365a3d5eac08c0cb99629cd4721a68795b0473c81",
+      "captured_at": "2026-11-12T01:03:20+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_e7c12d7d-9e93-47d5-99b1-dcbb6cdefddc",
+      "response_hash": "09986e76e1fa7813fa49a0c033754733965f9f9381e661c2834a26e95536a30b",
+      "captured_at": "2026-11-12T01:03:20+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_875acb0b-015b-4d44-aaca-c75683b363e7",
+      "response_hash": "a798ce1474046aa2115f3c242fcd011b1ea5abf25535713d5b2874bb027a1ac7",
+      "captured_at": "2026-11-12T01:03:24+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_b18ee2a4-ce4d-4626-84d6-2f1eaf7e7d79",
+      "response_hash": "f7c2dae586bd52a569c86c6e8c476d48a49532fb532b6ce3f410a02dc4d9714b",
+      "captured_at": "2026-11-12T01:03:25+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_1da2111c-05ce-4939-bc27-41b91c30eccb",
+      "response_hash": "ba32d59908138752876dbe51608d602bcb0ff6a739fe845b9f3ac70900e65ae9",
+      "captured_at": "2026-11-12T01:03:22+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_7333cdca-ac4c-4971-9f04-8727690d0274",
+      "response_hash": "73a845f93f51db47037a1da406e3ca45d9d71f6670b9761d0b4d3468fdba9f75",
+      "captured_at": "2026-11-12T01:03:31+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_cd4ad0e2-d020-4d15-a29d-5cc5b040df9e",
+      "response_hash": "3a47121124bd902344a3392e699fe9e7ac9e48209bb034afd0136acc06d1db1a",
+      "captured_at": "2026-11-12T01:03:24+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_bbf3e606-5ad0-4049-8248-b59042efe302",
+      "response_hash": "76740e09f527072175e0aac3774db2a03023e885f12e1a9810a965c51a99ff5d",
+      "captured_at": "2026-11-12T01:03:30+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_6a99579a-4a06-4514-b7f3-07550cae0b7d",
+      "response_hash": "0cf237e09f0a333524cac22990e5d374cecab61e1fb5e432bfd3e4ab080e4ad5",
+      "captured_at": "2026-11-12T01:03:21+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_87c5a2cd-6328-4e30-b37e-790f2b15f3aa",
+      "response_hash": "1c113861a32a7fa79c21ca9ca3ad7d9764977c25fc67170c67cad239e0ac8e27",
+      "captured_at": "2026-11-12T01:03:29+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_651b1f8d-d7ea-4eed-bfcd-5c270e2a348e",
+      "response_hash": "97c2e33864a0c4cf1a24833992f9f2d299156136f84b3c625af9a1e2e3c42c0a",
+      "captured_at": "2026-11-12T01:03:22+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_d03f01fb-db0f-4ee4-8980-e0f3d8e3270b",
+      "response_hash": "9517641ab43909b401e72479e117468e047b0e1f989af588f417918c627ffe77",
+      "captured_at": "2026-11-12T01:03:25+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_0248746b-5c62-4b07-89e6-a105c1059732",
+      "response_hash": "8776fb76874d2d844e21600d047b360611bef070c53e211a9c351415e5e1c2bc",
+      "captured_at": "2026-11-12T01:03:28+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    },
+    {
+      "request_id": "req_7377c49a-514b-413e-92a2-ad0233d8621c",
+      "response_hash": "ba44f1c3de4cf79c29f86456cdb252eed5c989ea4d2f5c38f9dda35635adaa23",
+      "captured_at": "2026-11-12T01:03:28+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin"
+    }
+  ],
+  "public_openapi_sha256": "07733d9d2fe5448a084451039321eb218e0108788db32ebaa1c4f1412ebbfd6c",
+  "limitations": [
+    "History sample is purposive, not random.",
+    "No customer mailbox or outbound delivery verification in this study.",
+    "Historical release results include assigned=true despite API docs stating no automatic assignment; no write verification performed.",
+    "Do not treat record count, work order count or Service quantity as dress count.",
+    "The three sampled work-order list responses have empty production_note; published supplier content was not independently verified."
+  ],
+  "business_writes_performed": false,
+  "emails_sent": false,
+  "work_order_captures": [
+    {
+      "request_id": "req_d509958e-e63c-4819-a000-0f2e40ecdbda",
+      "response_hash": "88a4a4e2fec8dd9546bdea80bdf0215c7705d0d7f58f1281a7708a5fbb90c80f",
+      "captured_at": "2026-11-12T01:10:27+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 2,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_6425869c-bb72-44ad-b957-badc072b1656",
+      "response_hash": "85b6a7e6cc27ae585932deb7c8a5f28f0b72c1e9e29cf5d88d85f13a53022524",
+      "captured_at": "2026-11-12T01:10:27+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 1,
+        "last_page": 1
+      }
+    },
+    {
+      "request_id": "req_c6a5e94a-c16b-4d11-986f-2fd19a5c96d2",
+      "response_hash": "726722f37f8c7e2537190d7335bbf31156b6b151557691f30a543c77af910cc8",
+      "captured_at": "2026-11-12T01:10:28+00:00",
+      "connection": "mydorris",
+      "base_url": "https://console-new.mydorris.com/api/admin",
+      "pagination": {
+        "current_page": 1,
+        "page_size": 100,
+        "total": 2,
+        "last_page": 1
+      }
+    }
+  ]
+}

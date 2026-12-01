@@ -79,6 +79,45 @@ class ProductQuestionDraftPlanGuardTest extends TestCase
         );
     }
 
+    public function test_size_options_are_not_ready_to_ship_inventory(): void
+    {
+        $guard = app(ProductQuestionDraftPlanGuard::class);
+        foreach ([
+            'I’m looking for a black wedding dress and I like few of your but I need size 2 or custom size. Is that available?',
+            'Is size 2 available?',
+            'Can I order size 8?',
+        ] as $question) {
+            $intents = $guard->normalizeIntents($question, ['ask_in_stock', 'request_custom_size']);
+            $this->assertNotContains('ask_in_stock', $intents, $question);
+            $this->assertContains('ask_product_details', $intents, $question);
+            $this->assertContains('request_custom_size', $intents, $question);
+            $this->assertNotContains('missing_current_stock_fact', $guard->blockingReasons(
+                $intents, ['product' => ['sizes' => ['2', '8'], 'stock_specs' => []]], [],
+            ), $question);
+        }
+    }
+
+    public function test_explicit_inventory_requests_still_require_stock_evidence(): void
+    {
+        $guard = app(ProductQuestionDraftPlanGuard::class);
+        foreach ([
+            'Is size 2 in stock?',
+            'Do you have size 2 ready to ship?',
+            'Can I order size 2 for immediate dispatch?',
+            'Is size 2 available now?',
+            'Do you have size 2 on hand?',
+            'Do you have size 2 left?',
+            'Is size 2 available or sold out?',
+            'Is size 2 available, and do you have any stock in other sizes?',
+        ] as $question) {
+            $intents = $guard->normalizeIntents($question, ['ask_in_stock']);
+            $this->assertContains('ask_in_stock', $intents, $question);
+            $this->assertContains('missing_current_stock_fact', $guard->blockingReasons(
+                $intents, ['product' => ['sizes' => ['2'], 'stock_specs' => []]], [],
+            ), $question);
+        }
+    }
+
     public function test_delivered_price_recovers_shipping_without_treating_photo_dispatch_as_shipping(): void
     {
         $guard = app(ProductQuestionDraftPlanGuard::class);

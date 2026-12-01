@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -48,8 +49,8 @@ return new class extends Migration
             $table->text('snippet')->nullable();
             $table->longText('body_text')->nullable();
             $table->longText('body_html')->nullable();
-            $table->json('label_ids')->default('[]');
-            $table->json('raw_headers')->default('{}');
+            $table->json('label_ids')->default(new Expression("('[]')"));
+            $table->json('raw_headers')->default(new Expression("('{}')"));
             $table->unsignedInteger('size_estimate')->nullable();
             $table->timestamps();
             $table->unique(['mailbox_id', 'gmail_message_id']);
@@ -59,7 +60,7 @@ return new class extends Migration
         Schema::create('attachments', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('message_id')->constrained()->cascadeOnDelete();
-            $table->string('gmail_attachment_id')->nullable();
+            $table->string('gmail_attachment_id', 1024)->nullable();
             $table->text('filename')->nullable();
             $table->string('mime_type')->nullable();
             $table->unsignedInteger('size')->nullable();
@@ -85,8 +86,8 @@ return new class extends Migration
             $table->foreignId('message_id')->unique()->constrained()->cascadeOnDelete();
             $table->string('category');
             $table->unsignedInteger('rule_score')->default(0);
-            $table->json('matched_rules')->default('[]');
-            $table->json('order_candidates')->default('[]');
+            $table->json('matched_rules')->default(new Expression("('[]')"));
+            $table->json('order_candidates')->default(new Expression("('[]')"));
             $table->string('analyzer_version');
             $table->dateTimeTz('analyzed_at');
             $table->timestamps();
@@ -102,7 +103,7 @@ return new class extends Migration
             $table->text('agent_reply_excerpt');
             $table->string('review_status')->default('candidate');
             $table->timestamps();
-            $table->unique(['customer_message_id', 'agent_message_id']);
+            $table->unique(['customer_message_id', 'agent_message_id'], 'candidate_reply_pairs_customer_message_id_agent__1e72d38ce2');
         });
 
         Schema::create('email_templates', function (Blueprint $table): void {
@@ -115,7 +116,7 @@ return new class extends Migration
             $table->text('subject')->nullable();
             $table->longText('body');
             $table->boolean('active')->nullable();
-            $table->json('raw_row')->default('{}');
+            $table->json('raw_row')->default(new Expression("('{}')"));
             $table->timestamps();
         });
     }

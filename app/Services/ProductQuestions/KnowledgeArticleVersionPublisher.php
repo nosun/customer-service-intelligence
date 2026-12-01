@@ -13,7 +13,7 @@ class KnowledgeArticleVersionPublisher
     public const FIELDS = [
         'title', 'knowledge_type', 'site_key', 'applicability', 'automation_tier',
         'required_facts', 'policy_rules', 'decision_tree', 'reply_strategy', 'reply_templates',
-        'action_steps', 'prohibited_claims', 'escalation_rules', 'source_notes',
+        'action_steps', 'prohibited_claims', 'escalation_rules', 'source_notes', 'site_keys',
     ];
 
     public const ARRAY_FIELDS = [
@@ -78,6 +78,7 @@ class KnowledgeArticleVersionPublisher
             $this->validate($version->snapshot);
             $article->update([
                 ...array_intersect_key($version->snapshot, array_flip(self::FIELDS)),
+                'site_keys' => $version->snapshot['site_keys'] ?? null,
                 'status' => 'verified',
                 'version' => $version->version,
                 'reviewed_by' => $userId,
@@ -109,12 +110,22 @@ class KnowledgeArticleVersionPublisher
     /** @return array<string,mixed> */
     public function snapshot(KnowledgeArticle $article): array
     {
-        return collect(self::FIELDS)->mapWithKeys(fn (string $field): array => [$field => $article->{$field}])->all();
+        return collect(self::FIELDS)
+            ->reject(fn (string $field): bool => $field === 'site_keys' && $article->site_keys === null)
+            ->mapWithKeys(fn (string $field): array => [$field => $article->{$field}])->all();
     }
 
     /** @param array<string,mixed> $snapshot */
     private function validate(array $snapshot): void
     {
+        if (($sites = $snapshot['site_keys'] ?? null) !== null) {
+            if (! is_array($sites) || ! array_is_list($sites) || $sites === []
+                || count(array_unique($sites, SORT_REGULAR)) !== count($sites)
+                || collect($sites)->contains(fn ($site): bool => ! is_string($site) || preg_match('/^[a-z0-9][a-z0-9_-]{0,99}$/', $site) !== 1)
+                || filled($snapshot['site_key'] ?? null)) {
+                throw new RuntimeException('Shared site scope must contain distinct site keys and cannot also set site_key.');
+            }
+        }
         if (! filled($snapshot['title'] ?? null)) {
             throw new RuntimeException('Policy title is required.');
         }

@@ -45,6 +45,7 @@ class ProductQuestionPolicyReviewer
                 ? $candidate->scenario_key
                 : $candidate->site->site_key.'_'.$candidate->scenario_key;
             $existingArticle = KnowledgeArticle::query()
+                ->whereNull('site_keys')
                 ->where(fn ($query) => $query->whereNull('site_key')->when(
                     ! $isGlobal,
                     fn ($siteQuery) => $siteQuery->orWhere('site_key', $candidate->site->site_key),
@@ -56,6 +57,9 @@ class ProductQuestionPolicyReviewer
                 ->when(! $isGlobal, fn ($query) => $query->where('site_key', $candidate->site->site_key))
                 ->first()
                 ?? KnowledgeArticle::where('key', $key)->first();
+            if ($existingArticle?->site_keys !== null) {
+                throw new RuntimeException('Shared knowledge must be changed through its versioned editing flow.');
+            }
             $article = KnowledgeArticle::updateOrCreate(
                 ['key' => $existingArticle?->key ?? $key],
                 [

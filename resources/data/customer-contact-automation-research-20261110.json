@@ -1,0 +1,2272 @@
+{
+  "research_date": "2026-11-10",
+  "scope": "只读研究；未发送客户消息、未修改沟通单、订单或运行配置",
+  "corpus": {
+    "conversations": 13127,
+    "conversation_events": 53765,
+    "email_templates": 70,
+    "gmail_messages": 1342,
+    "template_source": "email_csv",
+    "template_import_updated_at_utc": "2026-10-06 00:24:50"
+  },
+  "selection_method": {
+    "recent_interception": "2026-10-01 起 agent 消息正文，去掉引用后匹配 production system/manual approval/manual review，逐条人工确认多件拦截",
+    "event_date": "标题含 Event Date Confirmation 的 5 个历史会话；不等同于新系统 event<ETA 触发样本",
+    "notes": "按备注/测量/内衬相关正文选取案例，含售后前的沟通、歧义和实际返工观察",
+    "limitations": [
+      "关键词筛选、目的抽样，不估计总体占比或自动化正确率",
+      "当前订单快照不能还原历史触发/解除时点",
+      "Gmail 出站历史较少，不能据此证明未发信"
+    ]
+  },
+  "customer_contacts_access": {
+    "http_status": 200,
+    "success": true,
+    "request_id": "req_5e41095e-dd65-4a06-abc7-ac8c2d913cfd",
+    "pagination": {
+      "current_page": 1,
+      "page_size": 100,
+      "total": 20,
+      "last_page": 1
+    },
+    "initial_attempt": {
+      "http_status": 403,
+      "code": "FORBIDDEN",
+      "request_id": "req_0d0c744d-a8d3-41e1-b398-a6bca91c4eeb"
+    },
+    "resolution": "用户确认已补齐权限后，重新 GET 成功。"
+  },
+  "recent_interception_summary": {
+    "conversations": 7,
+    "with_customer_message_after_initial_contact": 2,
+    "without_observed_customer_response": 5,
+    "current_order_status_counts": {
+      "0": 5,
+      "1": 2
+    },
+    "interpretation": "关键词识别的近期 7 个会话并非全部拥有自动阻断；当前待处理状态不等同于 order.blocked=true。当前确认自动多件尚阻断的是 #15/#16/#20。"
+  },
+  "live_order_summary": {
+    "orders_read": 16,
+    "status_counts": {
+      "0": 6,
+      "125": 1,
+      "1": 9
+    },
+    "null_customer_event_date": 9
+  },
+  "live_orders": [
+    {
+      "private_snapshot": "order-dad20261009-38071.json",
+      "request_id": "req_ff26a3c6-c7d9-43ca-b8d6-4f10919a36df",
+      "status": {
+        "order_status": 0,
+        "order_status_text": "待处理",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 4,
+      "dress_quantity": 4,
+      "other_item_types": [],
+      "has_customer_event_date": false,
+      "has_item_note": false
+    },
+    {
+      "private_snapshot": "order-dad20261021-38188.json",
+      "request_id": "req_c1e77433-1549-48e8-a263-7fbee8b1744f",
+      "status": {
+        "order_status": 125,
+        "order_status_text": "暂停生产",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 1,
+      "dress_quantity": 1,
+      "other_item_types": [],
+      "has_customer_event_date": false,
+      "has_item_note": false
+    },
+    {
+      "private_snapshot": "order-dad20261026-38228.json",
+      "request_id": "req_0b0c6dda-d5bd-4847-abe5-4843d8adb52b",
+      "status": {
+        "order_status": 1,
+        "order_status_text": "处理中",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 2,
+      "dress_quantity": 2,
+      "other_item_types": [],
+      "has_customer_event_date": true,
+      "has_item_note": false
+    },
+    {
+      "private_snapshot": "order-dad20261027-38236.json",
+      "request_id": "req_6726ce97-10f3-4b9b-a291-059477154e9b",
+      "status": {
+        "order_status": 0,
+        "order_status_text": "待处理",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 3,
+      "dress_quantity": 3,
+      "other_item_types": [],
+      "has_customer_event_date": false,
+      "has_item_note": true
+    },
+    {
+      "private_snapshot": "order-dad20261028-38255.json",
+      "request_id": "req_6e2a4176-de3e-4fa9-92ff-dd2ad55ebf57",
+      "status": {
+        "order_status": 1,
+        "order_status_text": "处理中",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 2,
+      "dress_quantity": 2,
+      "other_item_types": [],
+      "has_customer_event_date": false,
+      "has_item_note": false
+    },
+    {
+      "private_snapshot": "order-dad20261029-38257.json",
+      "request_id": "req_1ac32a09-1077-43d2-a037-7d041fbc92f8",
+      "status": {
+        "order_status": 0,
+        "order_status_text": "待处理",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 8,
+      "dress_quantity": 8,
+      "other_item_types": [],
+      "has_customer_event_date": false,
+      "has_item_note": false
+    },
+    {
+      "private_snapshot": "order-dad20261101-38288.json",
+      "request_id": "req_0262ea25-2af9-4986-a036-e45ed491953b",
+      "status": {
+        "order_status": 1,
+        "order_status_text": "处理中",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 2,
+      "dress_quantity": 1,
+      "other_item_types": [
+        "garmentbag"
+      ],
+      "has_customer_event_date": false,
+      "has_item_note": true
+    },
+    {
+      "private_snapshot": "order-dad20261101-38291.json",
+      "request_id": "req_ca0e86c5-f327-4712-8225-589fb3d98da5",
+      "status": {
+        "order_status": 1,
+        "order_status_text": "处理中",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 1,
+      "dress_quantity": 1,
+      "other_item_types": [],
+      "has_customer_event_date": true,
+      "has_item_note": false
+    },
+    {
+      "private_snapshot": "order-dad20261102-38296.json",
+      "request_id": "req_b502c3bf-0f5a-4688-a36d-303dd54f2b69",
+      "status": {
+        "order_status": 1,
+        "order_status_text": "处理中",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 1,
+      "dress_quantity": 1,
+      "other_item_types": [],
+      "has_customer_event_date": true,
+      "has_item_note": true
+    },
+    {
+      "private_snapshot": "order-dad20261104-38305.json",
+      "request_id": "req_537cc540-4074-4890-9b62-d4af884f65a9",
+      "status": {
+        "order_status": 1,
+        "order_status_text": "处理中",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 2,
+      "dress_quantity": 1,
+      "other_item_types": [
+        "garmentbag"
+      ],
+      "has_customer_event_date": true,
+      "has_item_note": true
+    },
+    {
+      "private_snapshot": "order-dad20261105-38310.json",
+      "request_id": "req_a5a1482f-6eea-4adc-9183-65fc9be2ecc4",
+      "status": {
+        "order_status": 1,
+        "order_status_text": "处理中",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 2,
+      "dress_quantity": 1,
+      "other_item_types": [
+        "garmentbag"
+      ],
+      "has_customer_event_date": false,
+      "has_item_note": true
+    },
+    {
+      "private_snapshot": "order-dad20261105-38313.json",
+      "request_id": "req_9884f8ab-3c43-4771-b2e3-f16add8d8d93",
+      "status": {
+        "order_status": 0,
+        "order_status_text": "待处理",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 3,
+      "dress_quantity": 3,
+      "other_item_types": [],
+      "has_customer_event_date": false,
+      "has_item_note": false
+    },
+    {
+      "private_snapshot": "order-dad20261106-38315.json",
+      "request_id": "req_d0269579-63f8-4896-918a-8add2617c5cd",
+      "status": {
+        "order_status": 1,
+        "order_status_text": "处理中",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 1,
+      "dress_quantity": 1,
+      "other_item_types": [],
+      "has_customer_event_date": true,
+      "has_item_note": true
+    },
+    {
+      "private_snapshot": "order-dad20261108-38333.json",
+      "request_id": "req_2b4349a4-8892-4579-a594-9cab85f0ff8a",
+      "status": {
+        "order_status": 0,
+        "order_status_text": "待处理",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 5,
+      "dress_quantity": 4,
+      "other_item_types": [
+        "garmentbag"
+      ],
+      "has_customer_event_date": true,
+      "has_item_note": false
+    },
+    {
+      "private_snapshot": "order-dad20261108-38334.json",
+      "request_id": "req_b051c962-a327-456a-8637-f30f19d9e4a1",
+      "status": {
+        "order_status": 1,
+        "order_status_text": "处理中",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 1,
+      "dress_quantity": 1,
+      "other_item_types": [],
+      "has_customer_event_date": true,
+      "has_item_note": false
+    },
+    {
+      "private_snapshot": "order-ebd20261105-1295.json",
+      "request_id": "req_a9fcb706-d24f-4184-b6d7-64d0d5126dcc",
+      "status": {
+        "order_status": 0,
+        "order_status_text": "待处理",
+        "payment_status": 1,
+        "payment_status_text": "已付款",
+        "shipping_status": 0,
+        "shipping_status_text": "待发货",
+        "refund_status": 0,
+        "cancellation_stage": null,
+        "cancellation_reason": null,
+        "cancellation_email_requested": false
+      },
+      "item_rows": 2,
+      "dress_quantity": 2,
+      "other_item_types": [],
+      "has_customer_event_date": false,
+      "has_item_note": false
+    }
+  ],
+  "selected_history_cases": [
+    {
+      "id": 12421,
+      "external_short_id": "XIITEP",
+      "site_key": "dressafford.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 50932,
+          "occurred_at": "2026-10-26 06:04:11",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 52054,
+          "occurred_at": "2026-10-30 13:25:07",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 53615,
+          "occurred_at": "2026-11-07 13:42:13",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 12538,
+      "external_short_id": "S7L981",
+      "site_key": "dressafford.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 51264,
+          "occurred_at": "2026-10-27 15:58:32",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 52051,
+          "occurred_at": "2026-10-30 13:21:35",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 53618,
+          "occurred_at": "2026-11-07 13:45:28",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 12676,
+      "external_short_id": "S375YH",
+      "site_key": "dressafford.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 51685,
+          "occurred_at": "2026-10-29 05:26:12",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 51687,
+          "occurred_at": "2026-10-29 05:40:34",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 51713,
+          "occurred_at": "2026-10-29 09:07:34",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 53985,
+          "occurred_at": "2026-11-10 07:07:09",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 53989,
+          "occurred_at": "2026-11-10 07:21:49",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 12677,
+      "external_short_id": "DVPECB",
+      "site_key": "dressafford.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 51686,
+          "occurred_at": "2026-10-29 05:30:37",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 53614,
+          "occurred_at": "2026-11-07 13:39:40",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 53703,
+          "occurred_at": "2026-11-08 13:56:34",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 53721,
+          "occurred_at": "2026-11-08 14:56:10",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 13061,
+      "external_short_id": "9XEDIX",
+      "site_key": "dressafford.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 52844,
+          "occurred_at": "2026-11-03 10:11:28",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 53620,
+          "occurred_at": "2026-11-07 13:46:49",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 13285,
+      "external_short_id": "5ZQKE6",
+      "site_key": "dressafford.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 53613,
+          "occurred_at": "2026-11-07 13:36:45",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 53799,
+          "occurred_at": "2026-11-09 07:25:31",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 13308,
+      "external_short_id": "VIC3N3",
+      "site_key": "dressafford.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 53751,
+          "occurred_at": "2026-11-09 03:15:04",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 356,
+      "external_short_id": "0NK4YX",
+      "site_key": "ellenbridals.com",
+      "status": "solved",
+      "events": [
+        {
+          "id": 2395,
+          "occurred_at": "2026-08-27 06:07:16",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 2396,
+          "occurred_at": "2026-08-28 09:46:08",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 2399,
+          "occurred_at": "2026-08-28 20:34:36",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 2401,
+          "occurred_at": "2026-08-30 12:15:07",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 2403,
+          "occurred_at": "2026-08-30 14:30:30",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 2405,
+          "occurred_at": "2026-09-02 10:37:20",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "external_short_id": "UT3M8I",
+      "site_key": "dressafford.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 289,
+          "occurred_at": "2026-08-03 13:08:05",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 291,
+          "occurred_at": "2026-08-04 07:27:38",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 967,
+      "external_short_id": "EOYMC6",
+      "site_key": "ellenbridals.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 6614,
+          "occurred_at": "2025-06-26 07:31:48",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 6615,
+          "occurred_at": "2025-06-28 11:32:07",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 1029,
+      "external_short_id": "FQIFJD",
+      "site_key": "dressafford.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 7112,
+          "occurred_at": "2025-07-31 02:33:10",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 7113,
+          "occurred_at": "2025-08-01 12:03:57",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 7115,
+          "occurred_at": "2025-08-01 14:29:20",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 7117,
+          "occurred_at": "2025-08-02 04:29:18",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 7119,
+          "occurred_at": "2025-08-03 02:07:47",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 1045,
+      "external_short_id": "HZFJ70",
+      "site_key": "dressafford.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 7236,
+          "occurred_at": "2025-08-11 11:25:28",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 5178,
+      "external_short_id": "V2S29P",
+      "site_key": null,
+      "status": "solved",
+      "events": [
+        {
+          "id": 30932,
+          "occurred_at": "2025-03-31 14:17:48",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 30933,
+          "occurred_at": "2025-04-01 01:36:13",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 30934,
+          "occurred_at": "2025-04-06 20:59:31",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 30936,
+          "occurred_at": "2025-04-07 12:24:46",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 30938,
+          "occurred_at": "2025-04-09 17:21:58",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 30940,
+          "occurred_at": "2025-04-11 06:23:43",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 5520,
+      "external_short_id": "DGYNUO",
+      "site_key": "dressafford.com",
+      "status": "solved",
+      "events": [
+        {
+          "id": 34123,
+          "occurred_at": "2025-10-08 12:25:40",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 34124,
+          "occurred_at": "2025-10-08 13:05:53",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 34126,
+          "occurred_at": "2025-10-09 09:13:27",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 12356,
+      "external_short_id": "5JXY56",
+      "site_key": "dressafford.com",
+      "status": "onhold",
+      "events": [
+        {
+          "id": 50744,
+          "occurred_at": "2026-10-25 14:09:55",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 52057,
+          "occurred_at": "2026-10-30 13:28:02",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 10001,
+      "external_short_id": "U3NMBE",
+      "site_key": "ellenbridals.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 44780,
+          "occurred_at": "2026-10-01 06:07:41",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 44810,
+          "occurred_at": "2026-10-01 13:30:24",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 44813,
+          "occurred_at": "2026-10-01 13:42:41",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 44869,
+          "occurred_at": "2026-10-01 14:23:45",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 13266,
+      "external_short_id": "21PFQF",
+      "site_key": "dressafford.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 53537,
+          "occurred_at": "2026-11-06 15:06:05",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 53564,
+          "occurred_at": "2026-11-07 02:12:07",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    },
+    {
+      "id": 1209,
+      "external_short_id": "8Q3VKC",
+      "site_key": "dressafford.com",
+      "status": "pending",
+      "events": [
+        {
+          "id": 8456,
+          "occurred_at": "2025-12-20 20:58:32",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 8457,
+          "occurred_at": "2025-12-21 08:07:42",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 8460,
+          "occurred_at": "2025-12-21 14:08:19",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 8462,
+          "occurred_at": "2025-12-22 23:27:49",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 8464,
+          "occurred_at": "2025-12-23 09:48:27",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 8466,
+          "occurred_at": "2025-12-23 09:53:02",
+          "author_type": "agent",
+          "is_private": 0
+        },
+        {
+          "id": 8467,
+          "occurred_at": "2025-12-23 19:30:01",
+          "author_type": "client",
+          "is_private": 0
+        },
+        {
+          "id": 8469,
+          "occurred_at": "2025-12-25 11:29:02",
+          "author_type": "agent",
+          "is_private": 0
+        }
+      ]
+    }
+  ],
+  "templates_reviewed": [
+    {
+      "local_id": 25,
+      "external_key": "27",
+      "name": "Multiple Dresses"
+    },
+    {
+      "local_id": 35,
+      "external_key": "41",
+      "name": "orderEventDateConfirmation"
+    },
+    {
+      "local_id": 40,
+      "external_key": "46",
+      "name": "Buy-more-keep-one"
+    },
+    {
+      "local_id": 48,
+      "external_key": "56",
+      "name": "Order notes"
+    },
+    {
+      "local_id": 51,
+      "external_key": "59",
+      "name": "duplicate orders"
+    },
+    {
+      "local_id": 54,
+      "external_key": "62",
+      "name": "Customizations"
+    },
+    {
+      "local_id": 63,
+      "external_key": "74",
+      "name": "DRB_Buy-more-keep-one"
+    },
+    {
+      "local_id": 67,
+      "external_key": "78",
+      "name": "Cancel becasue of lack of comminication"
+    }
+  ],
+  "private_snapshot_directory": "storage/app/private/research/customer-contacts-20261110",
+  "snapshot_manifest": [
+    {
+      "file": "contact-1-histories.json",
+      "sha256": "96b72883838f259bf228fa9b760d8815c11fc5f8c298bec6e294b8c257cb95fb",
+      "captured_at_utc": "2026-11-10T14:54:22.062181+00:00",
+      "request_id": "req_e15a18e7-e0cf-4521-91de-329aef4d3389",
+      "success": true
+    },
+    {
+      "file": "contact-10-histories.json",
+      "sha256": "7e5dc766c69d20367ba537cabf9a52259394887d985e325991744705a7b27103",
+      "captured_at_utc": "2026-11-10T14:54:29.794373+00:00",
+      "request_id": "req_9fe46c28-45c8-493c-8ff7-4eaa092c02b2",
+      "success": true
+    },
+    {
+      "file": "contact-13-histories.json",
+      "sha256": "d874b0bd79cf2f1415b5e3c5cd084be63572120e9776b30ffc4df0ef47ff7a60",
+      "captured_at_utc": "2026-11-10T14:54:32.086727+00:00",
+      "request_id": "req_d2064100-3129-4fdb-90a2-699e3421812c",
+      "success": true
+    },
+    {
+      "file": "contact-14-histories.json",
+      "sha256": "39388dc82026f67aaaf9c369fd9726a9729a2bfb57394f1e179e5658a9405ccf",
+      "captured_at_utc": "2026-11-10T14:54:33.198162+00:00",
+      "request_id": "req_ed8fa5f9-39ec-41a3-8161-4c743ea49e36",
+      "success": true
+    },
+    {
+      "file": "contact-15-histories.json",
+      "sha256": "c86dc681d391b7e110827138f45e88c6fa2428a5ae68ea5a6459b2111972bc56",
+      "captured_at_utc": "2026-11-10T14:54:34.657367+00:00",
+      "request_id": "req_5822d94c-aa4c-416e-90a6-fd6d386816d1",
+      "success": true
+    },
+    {
+      "file": "contact-16-histories.json",
+      "sha256": "61b7a24a31af0eebc9fe7aa8fb419b9cf8e859f7dbee2fa500b6a376b4b92d49",
+      "captured_at_utc": "2026-11-10T14:54:35.876104+00:00",
+      "request_id": "req_0556751c-3a72-471b-8a13-116ae0e5f24b",
+      "success": true
+    },
+    {
+      "file": "contact-17-histories.json",
+      "sha256": "fb4568161bf298dc6c03026f8beee8f4063688af87ef388a56b096ecb266b5bf",
+      "captured_at_utc": "2026-11-10T14:54:39.157806+00:00",
+      "request_id": "req_ac7a6161-756e-42af-8fcf-1c6403003dbe",
+      "success": true
+    },
+    {
+      "file": "contact-19-histories.json",
+      "sha256": "75c2e43168c881ae602b130bcbea282f405224cf4e4246e782d55bdb5215220d",
+      "captured_at_utc": "2026-11-10T14:54:41.565371+00:00",
+      "request_id": "req_d88d008c-fff5-4f54-8625-8a0d6168868c",
+      "success": true
+    },
+    {
+      "file": "contact-2-histories.json",
+      "sha256": "61c0aabb2c1ae586e068f0b90da7838f6f5677e34cb03f969875b0278216c80a",
+      "captured_at_utc": "2026-11-10T14:54:24.340843+00:00",
+      "request_id": "req_129d736e-6054-44ae-9d96-1c3f4ad8a5fe",
+      "success": true
+    },
+    {
+      "file": "contact-20-histories.json",
+      "sha256": "2b0b3f3b6ce9177bb374c29a44ec98add3d35e8301b70fa860b9e0ecc935d0dc",
+      "captured_at_utc": "2026-11-10T14:54:45.265851+00:00",
+      "request_id": "req_491d486e-217e-449c-9b31-2256caec7571",
+      "success": true
+    },
+    {
+      "file": "contact-8-histories.json",
+      "sha256": "e4240de431b06e016ab79c0b64d8244bf672859249e0bb2fd962919311134810",
+      "captured_at_utc": "2026-11-10T14:54:26.738276+00:00",
+      "request_id": "req_ca34d3cd-007f-4997-885e-b8d878efcc09",
+      "success": true
+    },
+    {
+      "file": "contact-9-histories.json",
+      "sha256": "dcaaf9ee7340a898668e6a70dfc8e93a54aa5f09b6d06da3f9f58e041d8369f5",
+      "captured_at_utc": "2026-11-10T14:54:27.889552+00:00",
+      "request_id": "req_ba67cca8-0301-4c03-9f7d-345c59629b22",
+      "success": true
+    },
+    {
+      "file": "contacts-authorized-page-1.json",
+      "sha256": "2d25ac2a7ea1ca2aa0dcc45840c2b42f03b5facbfda4f3cf75e3529565e8be54",
+      "captured_at_utc": "2026-11-10T14:53:37.604545+00:00",
+      "request_id": "req_5e41095e-dd65-4a06-abc7-ac8c2d913cfd",
+      "success": true
+    },
+    {
+      "file": "contacts-page-1.json",
+      "sha256": "b761e434432fbe5bf93b9f1ae586368e641c9036ceb0e6d9fbae5d754185ed42",
+      "captured_at_utc": "2026-11-10T14:45:23.706894+00:00",
+      "request_id": "req_0d0c744d-a8d3-41e1-b398-a6bca91c4eeb",
+      "success": false
+    },
+    {
+      "file": "order-dad20261009-38071.json",
+      "sha256": "e20a7e0684b1cbc73cfbbe957db5d78274b37bf3424f69c2bc0943e97a97f3b4",
+      "captured_at_utc": "2026-11-10T14:48:15.434271+00:00",
+      "request_id": "req_ff26a3c6-c7d9-43ca-b8d6-4f10919a36df",
+      "success": true
+    },
+    {
+      "file": "order-dad20261021-38188.json",
+      "sha256": "9e0aab3ca9310039cc8f545f4535ad4445d24ec85d45d41d72238d75e604ff94",
+      "captured_at_utc": "2026-11-10T14:48:19.433335+00:00",
+      "request_id": "req_c1e77433-1549-48e8-a263-7fbee8b1744f",
+      "success": true
+    },
+    {
+      "file": "order-dad20261026-38228.json",
+      "sha256": "cccbac25fd226761fc0d9667de100173fbb6e8e42ed6e6dc0aca334418be3be0",
+      "captured_at_utc": "2026-11-10T14:48:02.890990+00:00",
+      "request_id": "req_0b0c6dda-d5bd-4847-abe5-4843d8adb52b",
+      "success": true
+    },
+    {
+      "file": "order-dad20261027-38236.json",
+      "sha256": "edd37f77b7bbc25a6d734400512a9cf223a351ac8f4b942b15e469cd7012168e",
+      "captured_at_utc": "2026-11-10T14:48:12.385531+00:00",
+      "request_id": "req_6726ce97-10f3-4b9b-a291-059477154e9b",
+      "success": true
+    },
+    {
+      "file": "order-dad20261028-38255.json",
+      "sha256": "f0af374ba09a80842b9b130ace88cdff1f48f9eb50ca30097a28151edb0ef651",
+      "captured_at_utc": "2026-11-10T14:48:06.140967+00:00",
+      "request_id": "req_6e2a4176-de3e-4fa9-92ff-dd2ad55ebf57",
+      "success": true
+    },
+    {
+      "file": "order-dad20261029-38257.json",
+      "sha256": "aaab9ec68d662afa19853e657c2fa5aa4b21410390f1c673962c32aef22a8298",
+      "captured_at_utc": "2026-11-10T14:48:10.423756+00:00",
+      "request_id": "req_1ac32a09-1077-43d2-a037-7d041fbc92f8",
+      "success": true
+    },
+    {
+      "file": "order-dad20261101-38288.json",
+      "sha256": "eebfc51bdc3e2783c2f0c70c1cd7c92301d3deaa2310c453e534897b985b1707",
+      "captured_at_utc": "2026-11-10T14:54:59.519568+00:00",
+      "request_id": "req_0262ea25-2af9-4986-a036-e45ed491953b",
+      "success": true
+    },
+    {
+      "file": "order-dad20261101-38291.json",
+      "sha256": "fa48bc043d44545d0836b41a1bc6fca15b4be93bf68df969eebe26e6809359a0",
+      "captured_at_utc": "2026-11-10T14:54:50.660087+00:00",
+      "request_id": "req_ca0e86c5-f327-4712-8225-589fb3d98da5",
+      "success": true
+    },
+    {
+      "file": "order-dad20261102-38296.json",
+      "sha256": "97a895d76ce07ca8984b24c76f6cf80cc0f19a0a1d5e4cf4a387ca49f3f31a5e",
+      "captured_at_utc": "2026-11-10T14:54:53.887611+00:00",
+      "request_id": "req_b502c3bf-0f5a-4688-a36d-303dd54f2b69",
+      "success": true
+    },
+    {
+      "file": "order-dad20261104-38305.json",
+      "sha256": "608b9b14da7ae0723f06436a19d42be57df5ff275326472cfa396fe731834b1a",
+      "captured_at_utc": "2026-11-10T14:48:23.606726+00:00",
+      "request_id": "req_537cc540-4074-4890-9b62-d4af884f65a9",
+      "success": true
+    },
+    {
+      "file": "order-dad20261105-38310.json",
+      "sha256": "dac5bda95cb13997f6af5393cbe71e288bc945d5e7dee2fa9cf406704cd6ff75",
+      "captured_at_utc": "2026-11-10T14:55:01.318825+00:00",
+      "request_id": "req_a5a1482f-6eea-4adc-9183-65fc9be2ecc4",
+      "success": true
+    },
+    {
+      "file": "order-dad20261105-38313.json",
+      "sha256": "804b6af70ae3f3ee64bf90f525b6b6464f8830e61385e6aeace9ccd18f33c284",
+      "captured_at_utc": "2026-11-10T14:48:01.637100+00:00",
+      "request_id": "req_9884f8ab-3c43-4771-b2e3-f16add8d8d93",
+      "success": true
+    },
+    {
+      "file": "order-dad20261106-38315.json",
+      "sha256": "af44b335db7842d1588826657e7a67e345b5525bee356560fbf4430a3c578f25",
+      "captured_at_utc": "2026-11-10T14:54:56.103534+00:00",
+      "request_id": "req_d0269579-63f8-4896-918a-8add2617c5cd",
+      "success": true
+    },
+    {
+      "file": "order-dad20261108-38333.json",
+      "sha256": "389544ec21ecad0fc280cb0b6c6026dc320185dbabc24a881a88858baae1c6d6",
+      "captured_at_utc": "2026-11-10T14:48:16.858024+00:00",
+      "request_id": "req_2b4349a4-8892-4579-a594-9cab85f0ff8a",
+      "success": true
+    },
+    {
+      "file": "order-dad20261108-38334.json",
+      "sha256": "ee7792d4c403e479043b916debcf390f917392f986e04d71deb72bb9446912b8",
+      "captured_at_utc": "2026-11-10T14:54:48.065771+00:00",
+      "request_id": "req_b051c962-a327-456a-8637-f30f19d9e4a1",
+      "success": true
+    },
+    {
+      "file": "order-ebd20261105-1295.json",
+      "sha256": "09aa1f885ff42adc6c7aca11bb8077deb63b9554319bfec7fd9dce38195909a0",
+      "captured_at_utc": "2026-11-10T14:55:02.584034+00:00",
+      "request_id": "req_a9fcb706-d24f-4184-b6d7-64d0d5126dcc",
+      "success": true
+    },
+    {
+      "file": "orders-status-125.json",
+      "sha256": "2e29c03258ea58bd77c3ae0d4eaa6d3d1a8ef8ca2cdd1be6412ad59c2031a402",
+      "captured_at_utc": "2026-11-10T14:46:56.222003+00:00",
+      "request_id": "req_b636da82-aad6-4b89-9bc8-3ed736d483b6",
+      "success": true
+    },
+    {
+      "file": "orders-status-126.json",
+      "sha256": "a78810ae303fe820b2b1802169b09d71f8910209569f8c8da6714e2df36e3f14",
+      "captured_at_utc": "2026-11-10T14:46:58.059939+00:00",
+      "request_id": "req_4b234cfe-3cc7-4c93-bc9a-0742f96fbcee",
+      "success": true
+    }
+  ],
+  "customer_contacts_summary": {
+    "total_visible": 20,
+    "current_order_blocked": 3,
+    "assignment_flag_true": 12,
+    "production_flag_true": 0,
+    "dirty": 2,
+    "by_source": {
+      "customer_date_before_eta": {
+        "total": 2,
+        "statuses": {
+          "done": 2
+        },
+        "order_blocked": 0,
+        "released": 2,
+        "published": 0,
+        "dirty": 0
+      },
+      "initial_comment": {
+        "total": 5,
+        "statuses": {
+          "done": 5
+        },
+        "order_blocked": 0,
+        "released": 5,
+        "published": 5,
+        "dirty": 1
+      },
+      "manual": {
+        "total": 8,
+        "statuses": {
+          "done": 3,
+          "customer": 5
+        },
+        "order_blocked": 0,
+        "released": 0,
+        "published": 3,
+        "dirty": 1
+      },
+      "multi_dress": {
+        "total": 5,
+        "statuses": {
+          "done": 2,
+          "customer": 3
+        },
+        "order_blocked": 3,
+        "released": 2,
+        "published": 0,
+        "dirty": 0
+      }
+    }
+  },
+  "customer_contacts": [
+    {
+      "id": 2,
+      "oid": 188212,
+      "source": "multi_dress",
+      "status": "done",
+      "version": 5,
+      "customer_revision": 68,
+      "item_ids": [
+        261534,
+        261533
+      ],
+      "work_order_ids": [
+        271876,
+        271877
+      ],
+      "blocks_assignment": true,
+      "blocks_production": false,
+      "released_at": "2026-11-09T13:25:46.000000Z",
+      "last_published_at": null,
+      "dirty": false,
+      "has_publication": false,
+      "created_at": "2026-10-29T00:56:04.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188212,
+        "number": "dad20261026-38228",
+        "sid": 35,
+        "status": 1,
+        "blocked": false
+      },
+      "history": [
+        {
+          "id": 72,
+          "operation": "edit",
+          "created_at": "2026-11-09T13:26:13.000000Z",
+          "result": []
+        },
+        {
+          "id": 71,
+          "operation": "release",
+          "created_at": "2026-11-09T13:25:46.000000Z",
+          "result": {
+            "assigned": false,
+            "order_still_blocked": false
+          }
+        },
+        {
+          "id": 69,
+          "operation": "edit",
+          "created_at": "2026-11-08T15:04:13.000000Z",
+          "result": []
+        },
+        {
+          "id": 68,
+          "operation": "edit",
+          "created_at": "2026-11-08T15:04:07.000000Z",
+          "result": []
+        },
+        {
+          "id": 39,
+          "operation": "edit",
+          "created_at": "2026-11-06T12:07:25.000000Z",
+          "result": []
+        },
+        {
+          "id": 2,
+          "operation": "create",
+          "created_at": "2026-10-29T00:56:04.000000Z",
+          "result": []
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "oid": 188321,
+      "source": "multi_dress",
+      "status": "customer",
+      "version": 1,
+      "customer_revision": 70,
+      "item_ids": [
+        261697,
+        261698,
+        261696,
+        261695,
+        261694
+      ],
+      "work_order_ids": [
+        272039,
+        272040,
+        272041,
+        272042,
+        272043
+      ],
+      "blocks_assignment": true,
+      "blocks_production": false,
+      "released_at": null,
+      "last_published_at": null,
+      "dirty": false,
+      "has_publication": false,
+      "created_at": "2026-11-08T18:56:04.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188321,
+        "number": "dad20261108-38333",
+        "sid": 35,
+        "status": 0,
+        "blocked": true
+      },
+      "history": [
+        {
+          "id": 70,
+          "operation": "create",
+          "created_at": "2026-11-08T18:56:04.000000Z",
+          "result": []
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "oid": 188322,
+      "source": "customer_date_before_eta",
+      "status": "done",
+      "version": 3,
+      "customer_revision": 63,
+      "item_ids": [
+        261699
+      ],
+      "work_order_ids": [
+        272044
+      ],
+      "blocks_assignment": true,
+      "blocks_production": false,
+      "released_at": "2026-11-08T11:55:21.000000Z",
+      "last_published_at": null,
+      "dirty": false,
+      "has_publication": false,
+      "created_at": "2026-11-08T01:56:03.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188322,
+        "number": "dad20261108-38334",
+        "sid": 35,
+        "status": 1,
+        "blocked": false
+      },
+      "history": [
+        {
+          "id": 67,
+          "operation": "edit",
+          "created_at": "2026-11-08T11:55:47.000000Z",
+          "result": []
+        },
+        {
+          "id": 66,
+          "operation": "release",
+          "created_at": "2026-11-08T11:55:21.000000Z",
+          "result": {
+            "assigned": false,
+            "order_still_blocked": false
+          }
+        },
+        {
+          "id": 65,
+          "operation": "edit",
+          "created_at": "2026-11-08T10:29:20.000000Z",
+          "result": []
+        },
+        {
+          "id": 63,
+          "operation": "create",
+          "created_at": "2026-11-08T01:56:03.000000Z",
+          "result": []
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "oid": 188307,
+      "source": "manual",
+      "status": "done",
+      "version": 3,
+      "customer_revision": 64,
+      "item_ids": [
+        261676
+      ],
+      "work_order_ids": [
+        272021
+      ],
+      "blocks_assignment": false,
+      "blocks_production": false,
+      "released_at": null,
+      "last_published_at": null,
+      "dirty": false,
+      "has_publication": false,
+      "created_at": "2026-11-06T14:20:29.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188307,
+        "number": "dad20261106-38319",
+        "sid": 35,
+        "status": -1,
+        "blocked": false
+      },
+      "history": []
+    },
+    {
+      "id": 13,
+      "oid": 188292,
+      "source": "initial_comment",
+      "status": "done",
+      "version": 4,
+      "customer_revision": 61,
+      "item_ids": [
+        261653
+      ],
+      "work_order_ids": [
+        271998
+      ],
+      "blocks_assignment": true,
+      "blocks_production": false,
+      "released_at": "2026-11-06T12:25:19.000000Z",
+      "last_published_at": "2026-11-06T12:26:56.000000Z",
+      "dirty": true,
+      "has_publication": true,
+      "created_at": "2026-11-03T23:56:04.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188292,
+        "number": "dad20261104-38305",
+        "sid": 35,
+        "status": 1,
+        "blocked": false
+      },
+      "history": [
+        {
+          "id": 61,
+          "operation": "edit",
+          "created_at": "2026-11-07T02:08:24.000000Z",
+          "result": []
+        },
+        {
+          "id": 42,
+          "operation": "publish",
+          "created_at": "2026-11-06T12:26:56.000000Z",
+          "result": {
+            "work_order": "success",
+            "supplier_note": "success"
+          }
+        },
+        {
+          "id": 41,
+          "operation": "edit",
+          "created_at": "2026-11-06T12:26:08.000000Z",
+          "result": []
+        },
+        {
+          "id": 40,
+          "operation": "release",
+          "created_at": "2026-11-06T12:25:19.000000Z",
+          "result": {
+            "assigned": false,
+            "order_still_blocked": false
+          }
+        },
+        {
+          "id": 33,
+          "operation": "edit",
+          "created_at": "2026-11-06T10:33:13.000000Z",
+          "result": []
+        },
+        {
+          "id": 24,
+          "operation": "create",
+          "created_at": "2026-11-03T23:56:04.000000Z",
+          "result": []
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "oid": 188210,
+      "source": "manual",
+      "status": "done",
+      "version": 4,
+      "customer_revision": 60,
+      "item_ids": [
+        261530
+      ],
+      "work_order_ids": [
+        271873
+      ],
+      "blocks_assignment": false,
+      "blocks_production": false,
+      "released_at": null,
+      "last_published_at": "2026-11-02T17:30:10.000000Z",
+      "dirty": true,
+      "has_publication": true,
+      "created_at": "2026-11-02T17:30:06.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188210,
+        "number": "dad20261026-38226",
+        "sid": 35,
+        "status": -1,
+        "blocked": false
+      },
+      "history": []
+    },
+    {
+      "id": 10,
+      "oid": 188282,
+      "source": "initial_comment",
+      "status": "done",
+      "version": 3,
+      "customer_revision": 29,
+      "item_ids": [
+        261638
+      ],
+      "work_order_ids": [
+        271983
+      ],
+      "blocks_assignment": true,
+      "blocks_production": false,
+      "released_at": "2026-11-06T12:52:22.000000Z",
+      "last_published_at": "2026-11-06T12:51:55.000000Z",
+      "dirty": false,
+      "has_publication": true,
+      "created_at": "2026-11-01T21:56:04.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188282,
+        "number": "dad20261102-38296",
+        "sid": 35,
+        "status": 1,
+        "blocked": false
+      },
+      "history": [
+        {
+          "id": 58,
+          "operation": "edit",
+          "created_at": "2026-11-06T12:52:47.000000Z",
+          "result": []
+        },
+        {
+          "id": 57,
+          "operation": "release",
+          "created_at": "2026-11-06T12:52:22.000000Z",
+          "result": {
+            "assigned": false,
+            "order_still_blocked": false
+          }
+        },
+        {
+          "id": 56,
+          "operation": "publish",
+          "created_at": "2026-11-06T12:51:55.000000Z",
+          "result": {
+            "work_order": "success",
+            "supplier_note": "success"
+          }
+        },
+        {
+          "id": 29,
+          "operation": "edit",
+          "created_at": "2026-11-06T08:17:00.000000Z",
+          "result": []
+        },
+        {
+          "id": 18,
+          "operation": "create",
+          "created_at": "2026-11-01T21:56:04.000000Z",
+          "result": []
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "oid": 188303,
+      "source": "initial_comment",
+      "status": "done",
+      "version": 3,
+      "customer_revision": 30,
+      "item_ids": [
+        261670
+      ],
+      "work_order_ids": [
+        272015
+      ],
+      "blocks_assignment": true,
+      "blocks_production": false,
+      "released_at": "2026-11-06T12:50:58.000000Z",
+      "last_published_at": "2026-11-06T12:50:48.000000Z",
+      "dirty": false,
+      "has_publication": true,
+      "created_at": "2026-11-06T02:56:04.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188303,
+        "number": "dad20261106-38315",
+        "sid": 35,
+        "status": 1,
+        "blocked": false
+      },
+      "history": [
+        {
+          "id": 55,
+          "operation": "edit",
+          "created_at": "2026-11-06T12:51:47.000000Z",
+          "result": []
+        },
+        {
+          "id": 54,
+          "operation": "release",
+          "created_at": "2026-11-06T12:50:58.000000Z",
+          "result": {
+            "assigned": false,
+            "order_still_blocked": false
+          }
+        },
+        {
+          "id": 53,
+          "operation": "publish",
+          "created_at": "2026-11-06T12:50:48.000000Z",
+          "result": {
+            "work_order": "success",
+            "supplier_note": "success"
+          }
+        },
+        {
+          "id": 30,
+          "operation": "edit",
+          "created_at": "2026-11-06T09:22:21.000000Z",
+          "result": []
+        },
+        {
+          "id": 28,
+          "operation": "create",
+          "created_at": "2026-11-06T02:56:04.000000Z",
+          "result": []
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "oid": 188274,
+      "source": "initial_comment",
+      "status": "done",
+      "version": 3,
+      "customer_revision": 31,
+      "item_ids": [
+        261628
+      ],
+      "work_order_ids": [
+        271973
+      ],
+      "blocks_assignment": true,
+      "blocks_production": false,
+      "released_at": "2026-11-06T12:46:25.000000Z",
+      "last_published_at": "2026-11-06T12:44:42.000000Z",
+      "dirty": false,
+      "has_publication": true,
+      "created_at": "2026-10-31T21:56:04.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188274,
+        "number": "dad20261101-38288",
+        "sid": 35,
+        "status": 1,
+        "blocked": false
+      },
+      "history": [
+        {
+          "id": 52,
+          "operation": "edit",
+          "created_at": "2026-11-06T12:47:19.000000Z",
+          "result": []
+        },
+        {
+          "id": 51,
+          "operation": "release",
+          "created_at": "2026-11-06T12:46:25.000000Z",
+          "result": {
+            "assigned": false,
+            "order_still_blocked": false
+          }
+        },
+        {
+          "id": 50,
+          "operation": "publish",
+          "created_at": "2026-11-06T12:44:42.000000Z",
+          "result": {
+            "work_order": "success",
+            "supplier_note": "success"
+          }
+        },
+        {
+          "id": 31,
+          "operation": "edit",
+          "created_at": "2026-11-06T09:47:06.000000Z",
+          "result": []
+        },
+        {
+          "id": 12,
+          "operation": "create",
+          "created_at": "2026-10-31T21:56:04.000000Z",
+          "result": []
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "oid": 188297,
+      "source": "initial_comment",
+      "status": "done",
+      "version": 3,
+      "customer_revision": 47,
+      "item_ids": [
+        261660
+      ],
+      "work_order_ids": [
+        272005
+      ],
+      "blocks_assignment": true,
+      "blocks_production": false,
+      "released_at": "2026-11-06T12:42:36.000000Z",
+      "last_published_at": "2026-11-06T12:44:01.000000Z",
+      "dirty": false,
+      "has_publication": true,
+      "created_at": "2026-11-04T17:56:03.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188297,
+        "number": "dad20261105-38310",
+        "sid": 35,
+        "status": 1,
+        "blocked": false
+      },
+      "history": [
+        {
+          "id": 49,
+          "operation": "publish",
+          "created_at": "2026-11-06T12:44:01.000000Z",
+          "result": {
+            "work_order": "success",
+            "supplier_note": "success"
+          }
+        },
+        {
+          "id": 48,
+          "operation": "publish",
+          "created_at": "2026-11-06T12:43:58.000000Z",
+          "result": {
+            "work_order": "success",
+            "supplier_note": "success"
+          }
+        },
+        {
+          "id": 47,
+          "operation": "edit",
+          "created_at": "2026-11-06T12:43:55.000000Z",
+          "result": []
+        },
+        {
+          "id": 46,
+          "operation": "release",
+          "created_at": "2026-11-06T12:42:36.000000Z",
+          "result": {
+            "assigned": false,
+            "order_still_blocked": false
+          }
+        },
+        {
+          "id": 45,
+          "operation": "publish",
+          "created_at": "2026-11-06T12:41:58.000000Z",
+          "result": {
+            "work_order": "success",
+            "supplier_note": "success"
+          }
+        },
+        {
+          "id": 32,
+          "operation": "edit",
+          "created_at": "2026-11-06T10:24:35.000000Z",
+          "result": []
+        },
+        {
+          "id": 25,
+          "operation": "create",
+          "created_at": "2026-11-04T17:56:03.000000Z",
+          "result": []
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "oid": 188277,
+      "source": "customer_date_before_eta",
+      "status": "done",
+      "version": 3,
+      "customer_revision": 13,
+      "item_ids": [
+        261632
+      ],
+      "work_order_ids": [
+        271977
+      ],
+      "blocks_assignment": true,
+      "blocks_production": false,
+      "released_at": "2026-11-06T12:41:00.000000Z",
+      "last_published_at": null,
+      "dirty": false,
+      "has_publication": false,
+      "created_at": "2026-11-01T01:56:03.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188277,
+        "number": "dad20261101-38291",
+        "sid": 35,
+        "status": 1,
+        "blocked": false
+      },
+      "history": [
+        {
+          "id": 44,
+          "operation": "edit",
+          "created_at": "2026-11-06T12:41:53.000000Z",
+          "result": []
+        },
+        {
+          "id": 43,
+          "operation": "release",
+          "created_at": "2026-11-06T12:41:00.000000Z",
+          "result": {
+            "assigned": false,
+            "order_still_blocked": false
+          }
+        },
+        {
+          "id": 36,
+          "operation": "edit",
+          "created_at": "2026-11-06T11:16:16.000000Z",
+          "result": []
+        },
+        {
+          "id": 13,
+          "operation": "create",
+          "created_at": "2026-11-01T01:56:03.000000Z",
+          "result": []
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "oid": 188211,
+      "source": "manual",
+      "status": "customer",
+      "version": 3,
+      "customer_revision": 21,
+      "item_ids": [
+        261532
+      ],
+      "work_order_ids": [
+        271875
+      ],
+      "blocks_assignment": false,
+      "blocks_production": false,
+      "released_at": null,
+      "last_published_at": null,
+      "dirty": false,
+      "has_publication": false,
+      "created_at": "2026-11-02T17:30:50.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188211,
+        "number": "dad20261026-38227",
+        "sid": 35,
+        "status": 0,
+        "blocked": false
+      },
+      "history": []
+    },
+    {
+      "id": 16,
+      "oid": 188301,
+      "source": "multi_dress",
+      "status": "customer",
+      "version": 1,
+      "customer_revision": 27,
+      "item_ids": [
+        261668,
+        261667
+      ],
+      "work_order_ids": [
+        272012,
+        272013
+      ],
+      "blocks_assignment": true,
+      "blocks_production": false,
+      "released_at": null,
+      "last_published_at": null,
+      "dirty": false,
+      "has_publication": false,
+      "created_at": "2026-11-05T13:56:04.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188301,
+        "number": "ebd20261105-1295",
+        "sid": 36,
+        "status": 0,
+        "blocked": true
+      },
+      "history": [
+        {
+          "id": 27,
+          "operation": "create",
+          "created_at": "2026-11-05T13:56:04.000000Z",
+          "result": []
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "oid": 188300,
+      "source": "multi_dress",
+      "status": "customer",
+      "version": 1,
+      "customer_revision": 26,
+      "item_ids": [
+        261664,
+        261665,
+        261666
+      ],
+      "work_order_ids": [
+        272009,
+        272010,
+        272011
+      ],
+      "blocks_assignment": true,
+      "blocks_production": false,
+      "released_at": null,
+      "last_published_at": null,
+      "dirty": false,
+      "has_publication": false,
+      "created_at": "2026-11-05T12:56:03.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188300,
+        "number": "dad20261105-38313",
+        "sid": 35,
+        "status": 0,
+        "blocked": true
+      },
+      "history": [
+        {
+          "id": 26,
+          "operation": "create",
+          "created_at": "2026-11-05T12:56:03.000000Z",
+          "result": []
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "oid": 188241,
+      "source": "multi_dress",
+      "status": "done",
+      "version": 4,
+      "customer_revision": 5,
+      "item_ids": [
+        261576,
+        261577
+      ],
+      "work_order_ids": [
+        271919,
+        271920
+      ],
+      "blocks_assignment": true,
+      "blocks_production": false,
+      "released_at": "2026-10-30T00:09:57.000000Z",
+      "last_published_at": null,
+      "dirty": false,
+      "has_publication": false,
+      "created_at": "2026-10-28T13:56:04.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188241,
+        "number": "dad20261028-38255",
+        "sid": 35,
+        "status": 1,
+        "blocked": false
+      },
+      "history": [
+        {
+          "id": 23,
+          "operation": "edit",
+          "created_at": "2026-11-03T12:41:34.000000Z",
+          "result": []
+        },
+        {
+          "id": 22,
+          "operation": "edit",
+          "created_at": "2026-11-02T17:31:52.000000Z",
+          "result": []
+        },
+        {
+          "id": 10,
+          "operation": "release",
+          "created_at": "2026-10-30T00:09:57.000000Z",
+          "result": {
+            "assigned": false,
+            "order_still_blocked": false
+          }
+        },
+        {
+          "id": 5,
+          "operation": "edit",
+          "created_at": "2026-10-29T09:23:53.000000Z",
+          "result": []
+        },
+        {
+          "id": 1,
+          "operation": "create",
+          "created_at": "2026-10-28T13:56:04.000000Z",
+          "result": []
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "oid": 188045,
+      "source": "manual",
+      "status": "customer",
+      "version": 2,
+      "customer_revision": 11,
+      "item_ids": [
+        261299,
+        261298,
+        261297,
+        261300
+      ],
+      "work_order_ids": [
+        271640,
+        271641,
+        271642,
+        271643
+      ],
+      "blocks_assignment": false,
+      "blocks_production": false,
+      "released_at": null,
+      "last_published_at": null,
+      "dirty": false,
+      "has_publication": false,
+      "created_at": "2026-10-30T02:20:28.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188045,
+        "number": "dad20261009-38071",
+        "sid": 35,
+        "status": 0,
+        "blocked": false
+      },
+      "history": []
+    },
+    {
+      "id": 6,
+      "oid": 188026,
+      "source": "manual",
+      "status": "customer",
+      "version": 2,
+      "customer_revision": 8,
+      "item_ids": [
+        261270
+      ],
+      "work_order_ids": [
+        271613
+      ],
+      "blocks_assignment": false,
+      "blocks_production": false,
+      "released_at": null,
+      "last_published_at": "2026-10-29T16:22:04.000000Z",
+      "dirty": false,
+      "has_publication": true,
+      "created_at": "2026-10-29T16:21:12.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188026,
+        "number": "dad20261008-38052",
+        "sid": 35,
+        "status": 2,
+        "blocked": false
+      },
+      "history": []
+    },
+    {
+      "id": 5,
+      "oid": 188221,
+      "source": "manual",
+      "status": "customer",
+      "version": 2,
+      "customer_revision": 7,
+      "item_ids": [
+        261545,
+        261546,
+        261547
+      ],
+      "work_order_ids": [
+        271888,
+        271889,
+        271890
+      ],
+      "blocks_assignment": false,
+      "blocks_production": false,
+      "released_at": null,
+      "last_published_at": null,
+      "dirty": false,
+      "has_publication": false,
+      "created_at": "2026-10-29T16:20:15.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188221,
+        "number": "dad20261027-38236",
+        "sid": 35,
+        "status": 0,
+        "blocked": false
+      },
+      "history": []
+    },
+    {
+      "id": 4,
+      "oid": 188243,
+      "source": "manual",
+      "status": "customer",
+      "version": 2,
+      "customer_revision": 6,
+      "item_ids": [
+        261580,
+        261583,
+        261585,
+        261586,
+        261582,
+        261581,
+        261584,
+        261579
+      ],
+      "work_order_ids": [
+        271922,
+        271923,
+        271924,
+        271925,
+        271926,
+        271927,
+        271928,
+        271929
+      ],
+      "blocks_assignment": false,
+      "blocks_production": false,
+      "released_at": null,
+      "last_published_at": null,
+      "dirty": false,
+      "has_publication": false,
+      "created_at": "2026-10-29T13:45:17.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188243,
+        "number": "dad20261029-38257",
+        "sid": 35,
+        "status": 0,
+        "blocked": false
+      },
+      "history": []
+    },
+    {
+      "id": 3,
+      "oid": 188233,
+      "source": "manual",
+      "status": "done",
+      "version": 1,
+      "customer_revision": 3,
+      "item_ids": [
+        261563
+      ],
+      "work_order_ids": [
+        271906
+      ],
+      "blocks_assignment": false,
+      "blocks_production": false,
+      "released_at": null,
+      "last_published_at": "2026-10-29T03:44:46.000000Z",
+      "dirty": false,
+      "has_publication": true,
+      "created_at": "2026-10-29T03:37:41.000000Z",
+      "deleted_at": null,
+      "order": {
+        "oid": 188233,
+        "number": "ebd20261028-1293",
+        "sid": 36,
+        "status": 1,
+        "blocked": false
+      },
+      "history": []
+    }
+  ],
+  "history_summary": {
+    "contacts": 12,
+    "history_entries": 50,
+    "all_pages_complete": true
+  },
+  "findings": [
+    {
+      "contact_id": 13,
+      "kind": "published_revision_stale",
+      "evidence": "history #61 在 publish #42 后更新 customer_requirement，当前 dirty=true。"
+    },
+    {
+      "contact_id": 10,
+      "kind": "structured_measurement_differs_from_latest_requirement",
+      "evidence": "最新邮件和已发布要求将袖窿 11 改为15；当前订单结构化 Armhole 仍为11。需跟单核对，不自动覆盖。"
+    },
+    {
+      "contact_id": 8,
+      "kind": "request_coverage_gap",
+      "evidence": "原文希望短一些并给出身高；中文 customer_requirement 只保留身高。"
+    },
+    {
+      "contact_id": 9,
+      "kind": "acceptance_evidence_missing",
+      "evidence": "有 release 历史，但已读沟通单未保存客户接受较晚到货证据。"
+    },
+    {
+      "contact_id": 19,
+      "kind": "shipment_vs_arrival",
+      "evidence": "人工注明14号前出货并解除；不能据此证明活动前送达。"
+    }
+  ]
+}

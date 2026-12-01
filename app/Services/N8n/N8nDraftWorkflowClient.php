@@ -3,6 +3,7 @@
 namespace App\Services\N8n;
 
 use App\Models\ProductQuestionDraftRequest;
+use App\Services\ProductQuestions\N8nProductQuestionDraftService;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -23,7 +24,10 @@ class N8nDraftWorkflowClient
 
         $request->loadMissing('question.site');
         $response = $this->request()->post(
-            trim((string) config('services.n8n.draft_webhook_path'), '/'),
+            $request->workflow_key === N8nProductQuestionDraftService::WORKFLOW_KEY
+                && in_array($request->workflow_version, ['1.3.0', '1.3.1'], true)
+                ? 'webhook/product-question-draft-requests-v'.str_replace('.', '', $request->workflow_version)
+                : trim((string) config('services.n8n.draft_webhook_path'), '/'),
             [
                 'request_id' => $request->request_id,
                 'question_id' => $request->product_question_id,

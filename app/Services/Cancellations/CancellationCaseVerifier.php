@@ -5,18 +5,18 @@ namespace App\Services\Cancellations;
 use App\Models\BusinessContextSnapshot;
 use App\Models\Conversation;
 use App\Services\ConsoleNew\ConsoleNewApiException;
-use App\Services\ConsoleNew\ConsoleNewClient;
+use App\Services\ConsoleNew\ConsoleNewConnections;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Arr;
 use Throwable;
 
 class CancellationCaseVerifier
 {
-    public function __construct(private readonly ConsoleNewClient $client) {}
+    public function __construct(private readonly ConsoleNewConnections $consoles) {}
 
     public function isConfigured(): bool
     {
-        return $this->client->isConfigured();
+        return $this->consoles->anyConfigured();
     }
 
     /** @return list<string> */
@@ -63,14 +63,16 @@ class CancellationCaseVerifier
         }
 
         $orderNumber = $candidates[0];
+        $client = null;
         try {
-            $result = $this->client->findOrder($orderNumber);
+            $client = $this->consoles->forContext($conversation->site_key, $orderNumber);
+            $result = $client->findOrder($orderNumber);
             if ($result['status'] === 'not_found') {
                 $snapshot = $this->snapshot($conversation, [
                     'lookup_key' => $orderNumber,
                     'lookup_status' => 'not_found',
                     'outcome' => 'order_not_found',
-                    'summary' => ['order_number' => $orderNumber],
+                    'summary' => ['order_number' => $orderNumber, 'console' => $client->source()],
                     'response_hash' => $result['response_hash'],
                     'source_request_id' => $result['request_id'],
                 ]);
@@ -78,7 +80,7 @@ class CancellationCaseVerifier
                 return $this->result($snapshot, 'console-new 未找到该订单。');
             }
 
-            $summary = $this->summarize($conversation, $result['data']);
+            $summary = [...$this->summarize($conversation, $result['data']), 'console' => $client->source()];
             $snapshot = $this->snapshot($conversation, [
                 'lookup_key' => $orderNumber,
                 'lookup_status' => 'found',
@@ -94,6 +96,7 @@ class CancellationCaseVerifier
                 'lookup_key' => $orderNumber,
                 'lookup_status' => 'failed',
                 'error_code' => $exception->errorCode,
+                'summary' => ['order_number' => $orderNumber, 'console' => $client?->source()],
                 'error_message' => $exception->getMessage(),
                 'source_request_id' => $exception->requestId,
             ]);
@@ -107,6 +110,7 @@ class CancellationCaseVerifier
                 'lookup_key' => $orderNumber,
                 'lookup_status' => 'failed',
                 'error_code' => 'REQUEST_FAILED',
+                'summary' => ['order_number' => $orderNumber, 'console' => $client?->source()],
                 'error_message' => mb_substr($exception->getMessage(), 0, 5000),
             ]);
 
@@ -174,7 +178,8 @@ class CancellationCaseVerifier
                 'pending_refund_records' => $pendingRefunds,
                 'policy_review' => 'manual_review_required',
                 'policy_reason' => '取消政策计时起点尚待业务确认，且当前政策快照不能自动追溯历史适用版本。',
-                'policy_source' => 'docs/policies/dressafford-cancellation-and-return-policy.md',
+                'policy_source' => in_array(ConsoleNewConnections::normalizeSite((string) $conversation->site_key), ['dressafford', 'dressafford.com'], true)
+                    ? 'docs/policies/dressafford-cancellation-and-return-policy.md' : null,
             ],
         ];
     }
@@ -182,16 +187,16 @@ class CancellationCaseVerifier
     /** @param array<string, mixed> $site */
     private function siteMatches(?string $ticketSite, array $site): ?bool
     {
-        $ticketSite = strtolower(trim((string) $ticketSite));
+        $ticketSite = ConsoleNewConnections::normalizeSite((string) $ticketSite);
         if ($ticketSite === '') {
             return null;
         }
-        $haystack = strtolower(implode(' ', array_filter([
-            (string) ($site['name'] ?? ''),
-            (string) ($site['url'] ?? ''),
-        ])));
+        $host = ConsoleNewConnections::normalizeSite((string) ($site['url'] ?? ''));
+        $name = ConsoleNewConnections::normalizeSite((string) ($site['name'] ?? ''));
 
-        return $haystack === '' ? null : str_contains($haystack, $ticketSite);
+        return $host === '' && $name === '' ? null
+            : in_array($ticketSite, [$host, $name], true)
+                || (! str_contains($ticketSite, '.') && $host === $ticketSite.'.com');
     }
 
     /** @param array<string, mixed> $attributes */

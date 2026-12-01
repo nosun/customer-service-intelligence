@@ -50,6 +50,7 @@ class KnowledgeArticleController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'knowledge_type' => ['required', Rule::in(array_keys(KnowledgeArticle::TYPES))],
             'site_key' => ['nullable', 'string', 'max:100'],
+            'site_keys' => ['sometimes', 'nullable', 'string', 'max:2000'],
             'applicability' => ['nullable', 'string', 'max:20000'],
             'automation_tier' => ['required', Rule::in(['draft_low_risk', 'draft_sensitive', 'manual_only'])],
             'source_notes' => ['nullable', 'string', 'max:20000'],
@@ -58,6 +59,11 @@ class KnowledgeArticleController extends Controller
                 ->mapWithKeys(fn (string $field): array => [$field => ['required', 'string', 'max:100000']])->all(),
         ]);
         try {
+            if (array_key_exists('site_keys', $data)) {
+                $data['site_keys'] = filled($data['site_keys'])
+                    ? json_decode($data['site_keys'], true, flags: JSON_THROW_ON_ERROR)
+                    : null;
+            }
             foreach (KnowledgeArticleVersionPublisher::ARRAY_FIELDS as $field) {
                 $decoded = json_decode($data[$field], true, flags: JSON_THROW_ON_ERROR);
                 if (! is_array($decoded) || ! array_is_list($decoded)) {

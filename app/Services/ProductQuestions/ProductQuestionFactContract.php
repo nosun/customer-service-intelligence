@@ -54,6 +54,15 @@ class ProductQuestionFactContract
         return array_values(array_unique($groups));
     }
 
+    public function containsPrivateIdentifier(string $answer, ?string $customerEmail): bool
+    {
+        if ($customerEmail !== null && $customerEmail !== '' && str_contains(strtolower($answer), strtolower($customerEmail))) {
+            return true;
+        }
+
+        return preg_match('/\b(?:order\s*(?:number|no\.?|#)?\s*)?[A-Z]{2,8}\d{6,}(?:-\d+)?\b/i', $answer) === 1;
+    }
+
     public function requiresPrivateReply(array $intents): bool
     {
         return array_intersect(['ask_order_status', 'ask_tracking', 'ask_refund'], $intents) !== [];

@@ -108,7 +108,7 @@ export async function assist(initial, { model, reviewModel = model, modelLabel =
     ['read_product', 'Read product information only for an explicit product reference in this case.', z.object({ product_sn: z.string() })],
     ['list_documents', 'List current Ticket attachments and supported links, including separate attachment events.', z.object({})],
     ['inspect_document', 'Read a catalog document using local PDF/image OCR; returns safe postal fields or an explicit access/format failure.', z.object({ document_id: z.string() })],
-    ['read_return_status', 'Check return-query capability and evidence gaps; never substitutes outbound shipping for return status.', z.object({})],
+    ['read_return_status', 'Query 17TRACK for references from inspected return documents. Inspect documents first. Report unavailable, pending or unregistered results as gaps; carrier delivery never proves warehouse receipt or inspection.', z.object({})],
     ['read_return_playbook', 'Read return-stage transitions, semantic condition interpretation and reply requirements. Required for return/refund assessment.', z.object({})],
     ['read_site_return_policy', 'Read the current public return policy from this Ticket site only; no caller-supplied URL. Returns terms or an explicit access gap.', z.object({})],
     ['record_return_assessment', 'Record evidence-backed conditions and customer position; backend selects next return stage separately from offer-data gaps.', returnAssessment],

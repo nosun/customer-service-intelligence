@@ -73,6 +73,7 @@ class ConversationController extends Controller
             'channelAccount',
             'analysis',
             'assistanceFeedback' => fn ($query) => $query->latest('id')->limit(30),
+            'followUps' => fn ($query) => $query->where('status', '!=', 'closed')->latest('id'),
             'labels',
             'events' => fn ($query) => $query->with('attachments')->orderBy('occurred_at')->orderBy('id'),
             'decisionCase.nodes.evidence.event',
@@ -94,7 +95,8 @@ class ConversationController extends Controller
                 'orderContext' => $ticket->latestOrderContext,
                 'contextFresh' => $ticket->latestOrderContext !== null && app(TicketOrderWorkbench::class)->isFresh($ticket, $ticket->latestOrderContext),
                 'orderActions' => ActionProposal::where('parameters->conversation_id', $ticket->id)->latest('id')->limit(10)->get(),
-                'relatedTickets' => filled($ticket->linked_order_number) ? Conversation::where('linked_order_number', $ticket->linked_order_number)->where('id', '!=', $ticket->id)->get(['id', 'external_short_id', 'status']) : collect(),
+                'relatedTickets' => filled($ticket->linked_order_number) && filled($ticket->site_key)
+                    ? Conversation::where('linked_order_number', $ticket->linked_order_number)->where('site_key', $ticket->site_key)->where('id', '!=', $ticket->id)->get(['id', 'external_short_id', 'status']) : collect(),
             ]));
     }
 

@@ -153,6 +153,8 @@ class TicketAgentInvestigationTest extends TestCase
         Http::fake(['https://console.test/api/admin/orders/*' => $email === 'lookup_failure'
             ? Http::response(['message' => 'failure with secret-address'], 500)
             : Http::response(['success' => true, 'data' => [
+                'order_no' => 'dad20261018-10001',
+                'site' => ['url' => 'https://www.dressafford.com'],
                 'customer' => ['email' => $email, 'address' => 'secret-address'],
                 'status' => ['order_status_text' => 'Completed', 'shipping_status_text' => 'Shipped'],
                 'shipping' => ['carrier' => 'Example', 'tracking_no' => 'SECRET-TRACKING-123', 'logistics_status' => 'Delivered'],

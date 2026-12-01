@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Seawave initial order comments every ten minutes
+
+[Timer]
+OnCalendar=*-*-* *:0/10:00 Asia/Shanghai
+Persistent=true
+Unit=csi-order-comments.service
+
+[Install]
+WantedBy=timers.target

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -21,8 +22,8 @@ return new class extends Migration
             $table->string('prompt_version')->nullable();
             $table->string('definition_checksum', 64)->nullable();
             $table->string('status')->default('experimental')->index();
-            $table->json('allowed_fact_keys')->default('[]');
-            $table->json('allowed_actions')->default('[]');
+            $table->json('allowed_fact_keys')->default(new Expression("('[]')"));
+            $table->json('allowed_actions')->default(new Expression("('[]')"));
             $table->json('replay_metrics')->nullable();
             $table->unsignedBigInteger('published_by')->nullable();
             $table->dateTimeTz('published_at')->nullable();
@@ -44,7 +45,7 @@ return new class extends Migration
         Schema::create('product_question_draft_feedback', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('product_question_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('product_question_draft_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignId('product_question_draft_id')->nullable()->constrained(indexName: 'product_question_draft_feedback_product_question_bc3cf69852')->nullOnDelete();
             $table->string('status')->default('previewed')->index();
             $table->longText('original_answer')->nullable();
             $table->longText('final_answer');

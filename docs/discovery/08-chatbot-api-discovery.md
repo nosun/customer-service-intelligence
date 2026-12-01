@@ -125,11 +125,11 @@ php artisan chatbot:sync --all
 Laravel Scheduler 已登记：
 
 ```text
-17 */6 * * *  php artisan chatbot:sync --chat-limit=80
+17 3 * * *  php artisan chatbot:sync --chat-limit=320
 ```
 
-任务每 6 小时重读最近 80 条 Chat，使用外部 ID 幂等更新。这一重叠窗口可以覆盖近期新增和仍在更新的会话，也避免每次扫描全部历史。
+任务每天北京时间（Asia/Shanghai）03:17 重读最近 320 条 Chat，使用外部 ID 幂等更新。2026-11-26 从每 6 小时最近 80 条调整为每日一次，并把单次窗口扩大到 320 条，保留原来一天四轮的总条数额度。这一重叠窗口用于覆盖近期新增和仍在更新的会话；如果新增积压超过 320 条（包括任务连续失败后的积压），仍可能遗漏窗口以外的会话，不能据此保证完整。
 
 当前 Mac 的 LaunchAgent `com.dressafford.customer-service-intelligence.scheduler` 正在运行 `php artisan schedule:work`，因此该任务会随现有 Scheduler 自动执行。迁移到其他机器后，仍需部署 Cron、进程管理器或等价机制持续运行 Laravel Scheduler。
 
-ChatBot Archive API 按 `createdAt` 向历史方向分页，官方没有提供按 `updatedAt` 增量读取的契约。因此定期任务只能通过“最近 80 条重叠窗口 + Chat ID 幂等更新”捕获近期变化；非常旧的 Chat 如果之后还能被修改，不能保证仅靠此接口发现。
+ChatBot Archive API 按 `createdAt` 向历史方向分页，官方没有提供按 `updatedAt` 增量读取的契约。因此定期任务只能通过“最近 320 条重叠窗口 + Chat ID 幂等更新”捕获近期变化；非常旧的 Chat 如果之后还能被修改，不能保证仅靠此接口发现。

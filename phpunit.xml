@@ -19,6 +19,13 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <env name="PRODUCT_QUESTION_DRAFT_ENGINE" value="n8n" force="true"/>
+        <env name="FEISHU_CONTACT_WEBHOOK_URL" value="" force="true"/>
+        <env name="FEISHU_CONTACT_SIGNING_SECRET" value="" force="true"/>
+        <env name="FEISHU_SPAM_WEBHOOK_URL" value="" force="true"/>
+        <env name="FEISHU_SPAM_SIGNING_SECRET" value="" force="true"/>
+        <env name="CONSOLE_MYDORRIS_API_TOKEN" value="" force="true"/>
+        <env name="N8N_PRODUCT_QUESTION_WORKFLOW_VERSION" value="1.1.0" force="true"/>
         <env name="APP_CONFIG_CACHE" value="bootstrap/cache/config-testing.php"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>

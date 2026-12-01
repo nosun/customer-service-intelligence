@@ -93,12 +93,12 @@
       "gap": "Obtain complete case-applicable address from verified guidance; no dedicated destination lookup or automatic address verification."
     },
     "return_tracking": {
-      "status": "unavailable",
+      "status": "partial",
       "tools": [
         "read_return_status"
       ],
       "owner": "logistics_integration",
-      "gap": "The tool reports capability gaps and extracted references; no actual return-carrier lookup is configured."
+      "gap": "17TRACK lookup of inspected return-document references requires TRACK17_TOKEN and registered numbers. No automatic registration; carrier delivery does not prove warehouse receipt or inspection."
     },
     "warehouse": {
       "status": "unavailable",

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -9,9 +10,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('knowledge_articles', function (Blueprint $table): void {
-            $table->json('decision_tree')->default('[]')->after('policy_rules');
-            $table->json('reply_strategy')->default('[]')->after('decision_tree');
-            $table->json('reply_templates')->default('[]')->after('reply_strategy');
+            $table->json('decision_tree')->default(new Expression("('[]')"))->after('policy_rules');
+            $table->json('reply_strategy')->default(new Expression("('[]')"))->after('decision_tree');
+            $table->json('reply_templates')->default(new Expression("('[]')"))->after('reply_strategy');
             $table->foreignId('source_finding_id')
                 ->nullable()
                 ->after('source_notes')

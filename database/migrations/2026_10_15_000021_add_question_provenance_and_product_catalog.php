@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -28,7 +29,7 @@ return new class extends Migration
             $table->integer('visible')->nullable()->index();
             $table->json('product');
             $table->json('product_detail')->nullable();
-            $table->json('images')->default('[]');
+            $table->json('images')->default(new Expression("('[]')"));
             $table->json('options')->nullable();
             $table->string('payload_hash', 64);
             $table->string('sync_status')->default('completed')->index();

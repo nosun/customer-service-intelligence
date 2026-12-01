@@ -1,0 +1,216 @@
+{
+  "source": {
+    "fetched_at": "2026-11-24T00:26:52+00:00",
+    "list_count": 120,
+    "detail_count": 103,
+    "crossed_boundary": true,
+    "story_published": true,
+    "story_version": 2
+  },
+  "cutoff_utc": "2026-11-14T18:24:00Z",
+  "sample_created_min_utc": "2026-11-14T18:31:08.805Z",
+  "sample_created_max_utc": "2026-11-23T23:16:28.656Z",
+  "denominator_definition": "At least one INPUT_MESSAGE, INPUT_BUTTON, or INPUT_BUTTON_GOTO; excludes INPUT_WELCOME",
+  "metrics": {
+    "total": 103,
+    "active": 58,
+    "events": {
+      "INPUT_WELCOME": 103,
+      "START_POINT": 103,
+      "BOT_RESPONSE": 420,
+      "INPUT_BUTTON_GOTO": 59,
+      "USER_INPUT": 101,
+      "INPUT_MESSAGE": 142,
+      "ASK_A_QUESTION": 45,
+      "SUCCESS": 17,
+      "HELPDESK_TICKET": 6,
+      "CLOSE_CHAT": 7,
+      "AI_ASSIST": 47,
+      "DEFAULT_FALLBACK": 16,
+      "INPUT_BUTTON": 4,
+      "GOTO": 3
+    },
+    "flags": {
+      "free_text": [
+        1086,
+        1084,
+        1083,
+        1082,
+        1105,
+        1104,
+        1103,
+        1106,
+        1112,
+        1111,
+        1110,
+        1109,
+        1108,
+        1113,
+        1117,
+        1116,
+        1115,
+        1123,
+        1122,
+        1121,
+        1120,
+        1126,
+        1133,
+        1132,
+        1138,
+        1136,
+        1139,
+        1140,
+        1145,
+        1150,
+        1157,
+        1156,
+        1155,
+        1160,
+        1163,
+        1173,
+        1172,
+        1171,
+        1169,
+        1176,
+        1175,
+        1178,
+        1183,
+        1187,
+        1186,
+        1198,
+        1196,
+        1194,
+        1193,
+        1191,
+        1190,
+        "6b04c94cddaf6200078d04ef"
+      ],
+      "ticket": [
+        1086,
+        1132,
+        1156,
+        1172,
+        1171,
+        1176
+      ],
+      "close": [
+        1086,
+        1122,
+        1132,
+        1156,
+        1172,
+        1171,
+        1176
+      ],
+      "empty_response": [
+        1086,
+        1160,
+        1166
+      ],
+      "form": [
+        1086,
+        1132,
+        1156,
+        1160,
+        1172,
+        1171,
+        1176
+      ],
+      "same_node_3plus": [
+        1086
+      ],
+      "ai": [
+        1084,
+        1105,
+        1112,
+        1111,
+        1110,
+        1108,
+        1113,
+        1122,
+        1133,
+        1132,
+        1136,
+        1145,
+        1150,
+        1157,
+        1156,
+        1155,
+        1160,
+        1163,
+        1169,
+        1175,
+        1187,
+        1198,
+        1196,
+        1194,
+        1193,
+        1190
+      ],
+      "policy_14_and_fee": [
+        1084,
+        1122,
+        1133,
+        1145,
+        1160,
+        1176,
+        1196,
+        1191
+      ],
+      "fallback": [
+        1083,
+        1105,
+        1104,
+        1103,
+        1111,
+        1108,
+        1116,
+        1115,
+        1123,
+        1120,
+        1132,
+        1138,
+        1139
+      ],
+      "form_no_ticket": [
+        [
+          1160,
+          "default_email"
+        ]
+      ]
+    }
+  },
+  "manual_findings": {
+    "help_request_wrongly_closed": [
+      1122
+    ],
+    "close_requests_without_close_action": [
+      1104,
+      1139,
+      1187
+    ],
+    "email_correction_saved_as_description": [
+      1171
+    ],
+    "refund_empty_response_chats": [
+      1086,
+      1160
+    ],
+    "browsing_empty_response_chats": [
+      1166
+    ],
+    "product_binding_insufficient_evidence_examples": [
+      1132,
+      1136,
+      1155,
+      1169
+    ]
+  },
+  "limitations": [
+    "Not an A/B comparison",
+    "No verified resolution-rate denominator",
+    "No-input sessions are not classified as failed",
+    "Current diagram equality does not establish equality of hidden settings or Knowledge",
+    "HELPDESK matches use local archive, not fresh remote reads"
+  ]
+}

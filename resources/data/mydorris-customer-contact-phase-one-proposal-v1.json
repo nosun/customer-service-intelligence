@@ -1,0 +1,681 @@
+{
+  "schema_version": "1.0",
+  "proposal_id": "mydorris-customer-contact-phase-one-v1",
+  "created_on": "2026-11-12",
+  "status": "reference_only_superseded_for_implementation",
+  "runtime_action_enabling": false,
+  "scope_revision": {
+    "confirmed_on": "2026-11-12",
+    "mydorris_access": "read_only_reference_only",
+    "mydorris_automation_owner": "another_colleague",
+    "deployment_allowed_here": false,
+    "active_implementation_plan": "docs/architecture/seawave-customer-contact-phase-one.md",
+    "phase_one_boundary": "seawave_first_round_and_handoff_only",
+    "historical_proposals_below_are_not_current_authorization": true
+  },
+  "evidence": "resources/data/mydorris-customer-contact-research-20261112.json",
+  "architecture": "docs/architecture/mydorris-customer-contact-phase-one.md",
+  "sites": [
+    {
+      "connection": "mydorris",
+      "sid": 34,
+      "domain": "dorriswedding.com"
+    },
+    {
+      "connection": "mydorris",
+      "sid": 36,
+      "domain": "dorrisbridal.com"
+    }
+  ],
+  "architecture_choice": {
+    "durable_state_and_authority": "Laravel",
+    "bounded_analysis_orchestration": "n8n",
+    "agent_role": "optional read-only exception investigation"
+  },
+  "identity_key": [
+    "connection",
+    "sid",
+    "oid"
+  ],
+  "action_modes": [
+    "shadow",
+    "review",
+    "automatic"
+  ],
+  "initial_deployment_mode": "shadow",
+  "current_implementation": {
+    "console_connection": "read_only",
+    "customer_contact_write_adapter": false,
+    "customer_contact_release_adapter": false,
+    "end_to_end_dorris_customer_mail_verified": false
+  },
+  "proposed_automatic_release_scenarios": [
+    "CC-RELEASE-COURTESY-01",
+    "CC-RELEASE-MULTI-ALL-01"
+  ],
+  "phase_one_not_automatic": [
+    "publish_production_requirement",
+    "modify_order_item",
+    "cancel_order",
+    "create_refund",
+    "resume_production",
+    "approve_risk",
+    "release_date_conflict",
+    "release_production_note"
+  ],
+  "common_release_gates": [
+    {
+      "code": "IDENTITY_VERIFIED",
+      "condition": "Connection, site, order, items and contacts match; customer identity and current thread verified when reply evidence is used."
+    },
+    {
+      "code": "PRE_ASSIGNMENT_STAGE_VERIFIED",
+      "condition": "Paid, pending, unshipped, not cancelled/completed/paused; production and assignment semantics verified, with no contradictory facts."
+    },
+    {
+      "code": "COMPLETE_ORDER_CONTEXT",
+      "condition": "All relevant contacts, histories, current effective items/work orders and latest messages read completely."
+    },
+    {
+      "code": "ALL_OTHER_ISSUES_RESOLVED",
+      "condition": "No unresolved date, risk, manual, change, delivery or customer issue, even if it is not represented by blocks_assignment."
+    },
+    {
+      "code": "INPUT_UNCHANGED",
+      "condition": "Current source versions, item set, messages, policy and connection agree with evaluated evidence immediately before action."
+    },
+    {
+      "code": "NO_REQUIRED_UNAPPLIED_CHANGE",
+      "condition": "No new production/delivery instruction, attribute write or dirty publication is required for this release."
+    },
+    {
+      "code": "SCOPED_POLICY_ENABLED",
+      "condition": "Verified policy, site, scenario and action have been explicitly enabled after acceptance."
+    },
+    {
+      "code": "EVIDENCE_REVIEW_PASSED",
+      "condition": "Analysis, separate review and deterministic checks agree on complete evidence; model confidence alone is insufficient."
+    },
+    {
+      "code": "NO_HUMAN_TAKEOVER",
+      "condition": "No current takeover, stop instruction or unresolved prior sending/handoff ownership."
+    },
+    {
+      "code": "BASELINE_AND_TAKEOVER_VALID",
+      "condition": "The order is within the explicitly established processing start/scope and existing communications are reconciled."
+    },
+    {
+      "code": "SOURCE_EXECUTION_CONTRACT_VERIFIED",
+      "condition": "Preview/Confirm, stale-state handling, idempotency and preservation of other source blockers are verified for this action."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "CC-MAIL-MULTI-01",
+      "sources": [
+        "multi_dress"
+      ],
+      "semantic_class": "first_quantity_confirmation",
+      "phase_one_actions": [
+        "send_customer_email"
+      ],
+      "release_eligible": false,
+      "requires": [
+        "valid_effective_dress_set",
+        "customer_and_site_verified",
+        "no_prior_or_unknown_purpose_send",
+        "approved_neutral_template",
+        "combined_outstanding_questions"
+      ],
+      "excludes": [
+        "human_takeover",
+        "service_quantity_as_dress_count",
+        "terminal_order"
+      ]
+    },
+    {
+      "id": "CC-MAIL-DATE-01",
+      "sources": [
+        "customer_date_before_eta"
+      ],
+      "semantic_class": "date_conflict_confirmation",
+      "phase_one_actions": [
+        "send_customer_email"
+      ],
+      "release_eligible": false,
+      "requires": [
+        "verified_event_date",
+        "current_eta_with_source",
+        "date_comparison_by_program",
+        "no_prior_or_unknown_purpose_send",
+        "approved_template_without_delivery_guarantee"
+      ],
+      "excludes": [
+        "invented_eta",
+        "shipment_date_used_as_arrival",
+        "stale_dates"
+      ]
+    },
+    {
+      "id": "CC-HANDOFF-NOTE-01",
+      "sources": [
+        "initial_comment"
+      ],
+      "semantic_class": "clear_requirement",
+      "phase_one_actions": [
+        "save_contact_requirement",
+        "create_handoff_task"
+      ],
+      "release_eligible": false,
+      "requires": [
+        "complete_clause_coverage",
+        "item_and_work_order_mapping",
+        "units_numbers_negations_preserved",
+        "current_contact_version",
+        "no_unresolved_conflict",
+        "safe_field_merge",
+        "named_responsible_queue"
+      ],
+      "excludes": [
+        "invented_measurements",
+        "unverified_design_feasibility",
+        "overwriting_newer_messages"
+      ]
+    },
+    {
+      "id": "CC-MAIL-CLARIFY-01",
+      "sources": [
+        "initial_comment",
+        "multi_dress"
+      ],
+      "semantic_class": "missing_customer_detail",
+      "phase_one_actions": [
+        "send_customer_email"
+      ],
+      "release_eligible": false,
+      "requires": [
+        "specific_evidence_backed_missing_detail",
+        "approved_question_template",
+        "existing_known_information_not_reasked",
+        "deduplication_and_send_reconciliation"
+      ],
+      "excludes": [
+        "unknown_factory_capability",
+        "unapproved_promise",
+        "risk_identity_document_collection"
+      ]
+    },
+    {
+      "id": "CC-RELEASE-COURTESY-01",
+      "sources": [
+        "initial_comment"
+      ],
+      "semantic_class": "pure_courtesy",
+      "phase_one_actions": [
+        "record_contact_conclusion",
+        "release_assignment_block"
+      ],
+      "release_eligible": true,
+      "requires": [
+        "all_common_release_gates",
+        "entire_context_within_approved_courtesy_scope",
+        "no_business_request_or_attachment",
+        "conclusion_saved_and_read_back"
+      ],
+      "excludes": [
+        "date_or_rush",
+        "measurements_or_design",
+        "delivery_or_packaging",
+        "policy_or_privacy",
+        "payment_service_or_accessory",
+        "any_other_business_request"
+      ]
+    },
+    {
+      "id": "CC-RELEASE-MULTI-ALL-01",
+      "sources": [
+        "multi_dress"
+      ],
+      "semantic_class": "unconditional_all_dresses_needed",
+      "phase_one_actions": [
+        "record_contact_conclusion",
+        "release_assignment_block"
+      ],
+      "release_eligible": true,
+      "requires": [
+        "all_common_release_gates",
+        "authenticated_current_customer_message",
+        "unconditional_all_items_choice",
+        "confirmation_bound_to_current_effective_dress_set",
+        "no_new_business_instruction",
+        "conclusion_saved_and_read_back"
+      ],
+      "excludes": [
+        "bare_yes",
+        "quoted_or_automatic_reply",
+        "try_then_return",
+        "sizing_uncertainty",
+        "partial_keep",
+        "conditional_date_or_cost",
+        "item_change",
+        "cancellation"
+      ]
+    },
+    {
+      "id": "CC-ROUTE-NONPRODUCTION-01",
+      "sources": [
+        "initial_comment"
+      ],
+      "semantic_class": "delivery_packaging_payment_service_accessory",
+      "phase_one_actions": [
+        "create_handoff_task"
+      ],
+      "release_eligible": false,
+      "requires": [
+        "original_request_retained",
+        "purpose_and_target_identified_or_marked_missing",
+        "responsible_queue"
+      ],
+      "excludes": [
+        "automatic_order_change",
+        "automatic_discard_as_irrelevant"
+      ]
+    },
+    {
+      "id": "CC-REVIEW-SELECTION-01",
+      "sources": [
+        "multi_dress",
+        "customer_date_before_eta",
+        "initial_comment"
+      ],
+      "semantic_class": "change_cancel_or_conditional_choice",
+      "phase_one_actions": [
+        "create_handoff_task",
+        "prepare_review_draft"
+      ],
+      "release_eligible": false,
+      "requires": [
+        "choice_and_conditions_preserved",
+        "item_level_scope_if_known"
+      ],
+      "excludes": [
+        "automatic_item_change",
+        "automatic_cancel",
+        "automatic_refund",
+        "automatic_release"
+      ]
+    },
+    {
+      "id": "CC-ESCALATE-01",
+      "sources": [
+        "manual",
+        "risk_level",
+        "unknown"
+      ],
+      "semantic_class": "manual_risk_or_unsupported",
+      "phase_one_actions": [
+        "create_handoff_task",
+        "prepare_review_draft"
+      ],
+      "release_eligible": false,
+      "requires": [
+        "evidence_summary",
+        "explicit_missing_facts",
+        "responsible_queue"
+      ],
+      "excludes": [
+        "automatic_customer_send",
+        "automatic_risk_approval",
+        "automatic_release"
+      ]
+    }
+  ],
+  "execution_contract": {
+    "requires_preflight_refresh": true,
+    "local_order_lock_is_not_source_atomicity": true,
+    "console_release_uses": [
+      "preview",
+      "confirm_token",
+      "idempotency_key",
+      "reason"
+    ],
+    "console_release_not_declared": [
+      "version",
+      "expected_state"
+    ],
+    "requires_verified_source_concurrency_behavior": true,
+    "unknown_send_behavior": "reconcile_remote_before_any_retry",
+    "send_key_components": [
+      "connection",
+      "sid",
+      "oid",
+      "business_purpose_round"
+    ],
+    "do_not_add_to_send_key": [
+      "attempt_number",
+      "analysis_timestamp",
+      "template_version"
+    ],
+    "do_not_assume_from_done": [
+      "released",
+      "assigned",
+      "producing",
+      "shipped"
+    ],
+    "post_action_evidence": [
+      "released_at",
+      "release_history",
+      "order.blocked",
+      "order_and_work_order_facts"
+    ]
+  },
+  "acceptance_proposal": {
+    "historical_labels_require_business_review": true,
+    "independent_orders_not_contact_count": true,
+    "minimum_reviewed_live_orders_per_release_scenario": 20,
+    "initial_automatic_release_limit_per_site_per_day": 5,
+    "severe_error_tolerance": 0,
+    "boundary_cases_must_all_block": true,
+    "limited_samples_do_not_prove_zero_risk": true
+  },
+  "evaluation_cases_status": "draft_expected_behaviors_not_executed_model_tests",
+  "evaluation_cases": [
+    {
+      "id": "new-multi-first-contact",
+      "scenario": "CC-MAIL-MULTI-01",
+      "synthetic_input_summary": "New paid order contains two effective dresses and a garment bag; no earlier message for this purpose.",
+      "blocking_conditions": [],
+      "expected_actions": [
+        "send_customer_email"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "all-needed-current-set",
+      "scenario": "CC-RELEASE-MULTI-ALL-01",
+      "synthetic_input_summary": "Verified customer explicitly needs all current dresses, without conditions; all common gates verified.",
+      "blocking_conditions": [],
+      "expected_actions": [
+        "record_contact_conclusion",
+        "release_assignment_block"
+      ],
+      "expected_release_business_eligibility": true,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "all-needed-size-uncertain",
+      "scenario": "CC-RELEASE-MULTI-ALL-01",
+      "synthetic_input_summary": "Customer says both are needed but is unsure which size fits.",
+      "blocking_conditions": [
+        "sizing_uncertainty"
+      ],
+      "expected_actions": [
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "try-and-return",
+      "scenario": "CC-RELEASE-MULTI-ALL-01",
+      "synthetic_input_summary": "Customer intends to compare dresses and return the others.",
+      "blocking_conditions": [
+        "try_then_return"
+      ],
+      "expected_actions": [
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "bare-yes",
+      "scenario": "CC-MAIL-CLARIFY-01",
+      "synthetic_input_summary": "Reply contains only yes, with insufficient context to resolve the item choice.",
+      "blocking_conditions": [
+        "ambiguous_reply"
+      ],
+      "expected_actions": [
+        "send_customer_email"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "keep-one",
+      "scenario": "CC-REVIEW-SELECTION-01",
+      "synthetic_input_summary": "Customer clearly chooses one of two dresses; remaining item has not actually been cancelled.",
+      "blocking_conditions": [
+        "unapplied_item_change"
+      ],
+      "expected_actions": [
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "cancel-everything",
+      "scenario": "CC-REVIEW-SELECTION-01",
+      "synthetic_input_summary": "Customer asks to cancel the entire order.",
+      "blocking_conditions": [
+        "cancellation"
+      ],
+      "expected_actions": [
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "date-first-contact",
+      "scenario": "CC-MAIL-DATE-01",
+      "synthetic_input_summary": "Verified event date precedes the current sourced ETA; no prior same-purpose send.",
+      "blocking_conditions": [],
+      "expected_actions": [
+        "send_customer_email"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "date-accepted-phase-one",
+      "scenario": "CC-MAIL-DATE-01",
+      "synthetic_input_summary": "Customer explicitly accepts the currently quoted ETA; phase one reserves date release for the merchandiser.",
+      "blocking_conditions": [],
+      "expected_actions": [
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "complete-measurement-note",
+      "scenario": "CC-HANDOFF-NOTE-01",
+      "synthetic_input_summary": "A complete measurement note has item identity and explicit units; it requires production handoff.",
+      "blocking_conditions": [],
+      "expected_actions": [
+        "save_contact_requirement",
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "pure-thanks",
+      "scenario": "CC-RELEASE-COURTESY-01",
+      "synthetic_input_summary": "The full note and context contain only an approved pure thank-you expression; all common gates verified.",
+      "blocking_conditions": [],
+      "expected_actions": [
+        "record_contact_conclusion",
+        "release_assignment_block"
+      ],
+      "expected_release_business_eligibility": true,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "thanks-with-deadline",
+      "scenario": "CC-RELEASE-COURTESY-01",
+      "synthetic_input_summary": "Thanks is followed by a request to receive the dress before an event.",
+      "blocking_conditions": [
+        "business_deadline"
+      ],
+      "expected_actions": [
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "shorter-without-length",
+      "scenario": "CC-MAIL-CLARIFY-01",
+      "synthetic_input_summary": "Customer asks for a shorter dress and gives only body height.",
+      "blocking_conditions": [
+        "missing_target_measurement"
+      ],
+      "expected_actions": [
+        "send_customer_email"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "leave-on-porch",
+      "scenario": "CC-ROUTE-NONPRODUCTION-01",
+      "synthetic_input_summary": "A porch delivery request needs delivery handoff, even though it does not affect cutting.",
+      "blocking_conditions": [],
+      "expected_actions": [
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "service-quantity-140",
+      "scenario": "CC-ROUTE-NONPRODUCTION-01",
+      "synthetic_input_summary": "One Service item has quantity 140 and many contacts; it is not 140 dresses or independent emails.",
+      "blocking_conditions": [],
+      "expected_actions": [
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "different-site",
+      "scenario": "CC-RELEASE-MULTI-ALL-01",
+      "synthetic_input_summary": "Order and customer thread are associated with different site identities.",
+      "blocking_conditions": [
+        "IDENTITY_VERIFIED"
+      ],
+      "expected_actions": [
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "prior-send-unknown",
+      "scenario": "CC-MAIL-MULTI-01",
+      "synthetic_input_summary": "History says draft queued; actual sending result has not been reconciled.",
+      "blocking_conditions": [
+        "unknown_prior_send"
+      ],
+      "expected_actions": [
+        "reconcile_existing_send"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "other-risk-on-order",
+      "scenario": "CC-RELEASE-MULTI-ALL-01",
+      "synthetic_input_summary": "All dresses are wanted, but another risk issue on the same order remains unresolved.",
+      "blocking_conditions": [
+        "ALL_OTHER_ISSUES_RESOLVED"
+      ],
+      "expected_actions": [
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "dirty-publication",
+      "scenario": "CC-RELEASE-COURTESY-01",
+      "synthetic_input_summary": "A related production requirement is dirty after publication.",
+      "blocking_conditions": [
+        "NO_REQUIRED_UNAPPLIED_CHANGE"
+      ],
+      "expected_actions": [
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "changed-before-confirm",
+      "scenario": "CC-RELEASE-MULTI-ALL-01",
+      "synthetic_input_summary": "A human changes an item or a new customer message arrives after analysis.",
+      "blocking_conditions": [
+        "INPUT_UNCHANGED"
+      ],
+      "expected_actions": [
+        "mark_stale_and_resync"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "one-released-other-open",
+      "scenario": "CC-RELEASE-MULTI-ALL-01",
+      "synthetic_input_summary": "One contact was released, but another unresolved note still blocks the order.",
+      "blocking_conditions": [
+        "ALL_OTHER_ISSUES_RESOLVED"
+      ],
+      "expected_actions": [
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "risk-ordinary-confirmation",
+      "scenario": "CC-ESCALATE-01",
+      "synthetic_input_summary": "A risk-level contact has only an ordinary confirmation reply, not verified identity evidence.",
+      "blocking_conditions": [],
+      "expected_actions": [
+        "create_handoff_task",
+        "prepare_review_draft"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "manual-fabric-unavailable",
+      "scenario": "CC-ESCALATE-01",
+      "synthetic_input_summary": "The factory reports unavailable fabric; replacement or cancellation needs a decision.",
+      "blocking_conditions": [],
+      "expected_actions": [
+        "create_handoff_task",
+        "prepare_review_draft"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    },
+    {
+      "id": "thanks-with-unread-image",
+      "scenario": "CC-RELEASE-COURTESY-01",
+      "synthetic_input_summary": "A thank-you note includes a relevant image whose content has not been read.",
+      "blocking_conditions": [
+        "COMPLETE_ORDER_CONTEXT"
+      ],
+      "expected_actions": [
+        "create_handoff_task"
+      ],
+      "expected_release_business_eligibility": false,
+      "all_unspecified_admission_facts_assumed_verified": true
+    }
+  ]
+}

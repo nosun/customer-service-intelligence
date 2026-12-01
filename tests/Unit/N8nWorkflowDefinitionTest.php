@@ -7,6 +7,47 @@ use Tests\TestCase;
 
 class N8nWorkflowDefinitionTest extends TestCase
 {
+    public function test_request_candidate_preserves_independent_review_evidence_through_assembly(): void
+    {
+        $workflow = json_decode(file_get_contents(base_path('n8n/workflows/work__qa-draft-agent-requests-v1_3.json')), true, flags: JSON_THROW_ON_ERROR);
+        $nodes = collect($workflow['nodes'])->keyBy('name');
+        foreach ($nodes as $node) {
+            if (isset($node['parameters']['jsCode'])) {
+                $process = new Process(['node', '-e', 'new Function("$", "$input", "$env", '.json_encode($node['parameters']['jsCode']).');']);
+                $process->mustRun();
+            }
+        }
+        $code = $nodes['Assemble Approved Draft']['parameters']['jsCode'];
+        $script = 'const $input = {first:()=>({json:{output:{request_decomposition_complete:true,request_assessments:[{request_id:"r1",coverage_complete:true}]}}})};'
+            .'const $=()=>({first:()=>({json:{output:{}}})});'
+            .'process.stdout.write(JSON.stringify((new Function("$input","$",'.json_encode($code).'))($input,$)[0].json.output));';
+        $process = new Process(['node', '-e', $script]);
+        $process->mustRun();
+        $result = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
+        $this->assertTrue($result['request_decomposition_complete']);
+        $this->assertSame('r1', $result['request_assessments'][0]['request_id']);
+        $this->assertTrue($result['request_assessments'][0]['coverage_complete']);
+        $this->assertStringContainsString('request_decomposition_complete', $nodes['Apply Review Guards']['parameters']['jsCode']);
+        $this->assertStringContainsString('request_decomposition_complete', $nodes['Apply Final Review Guards']['parameters']['jsCode']);
+        $this->assertStringContainsString('source_quote', $nodes['Build Classification Prompt']['parameters']['jsCode']);
+        $this->assertNotSame('product-question-draft-v1', $nodes['Draft Webhook']['parameters']['path']);
+    }
+
+    public function test_draft_failure_callback_preserves_string_and_object_node_errors(): void
+    {
+        $workflow = json_decode(file_get_contents(base_path('n8n/workflows/work__qa-draft-agent-v1.json')), true, flags: JSON_THROW_ON_ERROR);
+        $body = collect($workflow['nodes'])->keyBy('name')['Mark Draft Failed']['parameters']['body'];
+        $expression = trim(substr($body, 3, -2));
+        foreach ([['error' => 'Invalid service strategy'], ['error' => ['message' => 'Invalid service strategy']], ['message' => 'Invalid service strategy'], []] as $input) {
+            $script = 'const $json = '.json_encode($input, JSON_FORCE_OBJECT).';'
+                .'process.stdout.write((new Function("$json", "return "+'.json_encode($expression).'))($json));';
+            $process = new Process(['node', '-e', $script]);
+            $process->mustRun();
+            $result = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
+            $this->assertSame($input === [] ? 'n8n Draft workflow failed.' : 'Invalid service strategy', $result['error_message']);
+        }
+    }
+
     public function test_ticket_plan_normalizes_customer_text_without_discarding_supported_intent(): void
     {
         $workflow = json_decode(file_get_contents(base_path('n8n/workflows/work__ticket-draft-v1.json')), true, flags: JSON_THROW_ON_ERROR);
@@ -117,10 +158,12 @@ class N8nWorkflowDefinitionTest extends TestCase
     public function test_consultation_scope_requires_a_verified_channel_and_a_hidden_reply(): void
     {
         $workflow = json_decode(file_get_contents(base_path('n8n/workflows/work__qa-draft-agent-v1.json')), true, flags: JSON_THROW_ON_ERROR);
-        $code = collect($workflow['nodes'])->keyBy('name')['Plan Answer Scope']['parameters']['jsCode'];
-        foreach (['valid', 'wrong_email', 'public', 'missing_context', 'missing_strategy'] as $scenario) {
-            $strategy = ['public_value' => 'individual_case', 'recommended_visible' => $scenario === 'public',
-                'can_resolve_in_one_reply' => false, 'response_mode' => 'email_handoff', 'reason' => 'Needs individual requirements',
+        $nodes = collect($workflow['nodes'])->keyBy('name');
+        $code = $nodes['Plan Answer Scope']['parameters']['jsCode'];
+        $this->assertStringContainsString('response_mode=email_handoff|human_review', $nodes['Build Answer Scope Prompt']['parameters']['jsCode']);
+        foreach (['valid', 'wrong_email', 'public', 'public_human_review', 'missing_context', 'missing_strategy'] as $scenario) {
+            $strategy = ['public_value' => $scenario === 'public_human_review' ? 'general_product' : 'individual_case', 'recommended_visible' => in_array($scenario, ['public', 'public_human_review'], true),
+                'can_resolve_in_one_reply' => false, 'response_mode' => $scenario === 'public_human_review' ? 'human_review' : 'email_handoff', 'reason' => 'Needs individual requirements',
                 'contact_email' => $scenario === 'wrong_email' ? 'wrong@example.test' : 'support@example.test',
                 'email_context' => $scenario === 'missing_context' ? [] : ['Requested change']];
             $plan = ['version' => 'customer-decision-v1', 'customer_goal' => 'Discuss alterations',

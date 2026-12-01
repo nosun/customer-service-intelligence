@@ -1,0 +1,208 @@
+{
+  "facts": {
+    "snapshot": {
+      "schema_version": "multi_dress.first_round.input.v1",
+      "identity": {
+        "console_key": "seawave",
+        "site_key": "ellenbridals",
+        "sid": 36,
+        "oid": 900001,
+        "order_number": "ebd20990101-1"
+      },
+      "customer": {
+        "email": "customer@example.invalid"
+      },
+      "order": {
+        "paid": true,
+        "cancelled": false,
+        "shipped": false,
+        "production_started": false,
+        "on_hold": true
+      },
+      "items": [
+        {
+          "id": 101,
+          "type": "dress",
+          "active": true,
+          "item_code": "TEST-A",
+          "color": "As picture",
+          "size": "2",
+          "quantity": 1
+        },
+        {
+          "id": 102,
+          "type": "dress",
+          "active": true,
+          "item_code": "TEST-B",
+          "color": "Black",
+          "size": "2",
+          "quantity": 1
+        }
+      ],
+      "contacts": [
+        {
+          "id": 301,
+          "source": "multi_dress",
+          "version": 1,
+          "released": false,
+          "deleted": false,
+          "internal_note": "",
+          "status": "customer",
+          "customer_requirement": ""
+        }
+      ],
+      "trigger": {
+        "verified": true,
+        "original_count": 2,
+        "item_ids": [
+          101,
+          102
+        ],
+        "rule_version": "fixture-v1"
+      },
+      "human_hold": false,
+      "other_blockers": [],
+      "intent_complete": false,
+      "policy": {
+        "verified": true,
+        "version": "fixture-v1",
+        "url": "https://www.ellenbridals.com/article/return-policy.html"
+      },
+      "histories": [],
+      "work_orders": [
+        {
+          "id": 201,
+          "order_item_id": 101,
+          "size": "2",
+          "quantity": 1,
+          "work_process": 0,
+          "work_process_text": "待生产",
+          "product_status": 0,
+          "product_status_text": "待生产",
+          "production_started": false
+        },
+        {
+          "id": 202,
+          "order_item_id": 102,
+          "size": "2",
+          "quantity": 1,
+          "work_process": 0,
+          "work_process_text": "待生产",
+          "product_status": 0,
+          "product_status_text": "待生产",
+          "production_started": false
+        }
+      ]
+    },
+    "order": {
+      "id": 900001,
+      "order_no": "ebd20990101-1",
+      "site": {
+        "id": 36
+      },
+      "customer": {
+        "email": "customer@example.invalid"
+      }
+    }
+  },
+  "communication": {
+    "complete": true,
+    "gmail_ids": [],
+    "helpdesk_tickets": [
+      {
+        "ID": "fixture-original",
+        "subject": "Important Update About Your Order ebd20990101-1",
+        "requester": {
+          "email": "customer@example.invalid"
+        },
+        "events": [
+          {
+            "ID": "m1",
+            "type": "message",
+            "createdAt": "2099-01-01T01:00:00Z",
+            "author": {
+              "type": "client",
+              "ID": "customer-fixture"
+            },
+            "message": {
+              "isPrivate": false,
+              "text": "Please change both dresses to size 18W. Can you confirm the change?"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "first_contact": {
+    "facts": {
+      "snapshot": {
+        "schema_version": "multi_dress.first_round.input.v1",
+        "identity": {
+          "console_key": "seawave",
+          "site_key": "ellenbridals",
+          "sid": 36,
+          "oid": 900001,
+          "order_number": "ebd20990101-1"
+        },
+        "customer": {
+          "email": "customer@example.invalid"
+        },
+        "order": {
+          "paid": true,
+          "cancelled": false,
+          "shipped": false,
+          "production_started": false,
+          "on_hold": true
+        },
+        "items": [
+          {
+            "id": 101,
+            "type": "dress",
+            "active": true,
+            "item_code": "TEST-A",
+            "color": "As picture",
+            "size": "2",
+            "quantity": 1
+          },
+          {
+            "id": 102,
+            "type": "dress",
+            "active": true,
+            "item_code": "TEST-B",
+            "color": "Black",
+            "size": "2",
+            "quantity": 1
+          }
+        ],
+        "contacts": [
+          {
+            "id": 301,
+            "source": "multi_dress",
+            "version": 1,
+            "released": false,
+            "deleted": false,
+            "internal_note": "",
+            "status": "customer"
+          }
+        ],
+        "trigger": {
+          "verified": true,
+          "original_count": 2,
+          "item_ids": [
+            101,
+            102
+          ],
+          "rule_version": "fixture-v1"
+        },
+        "human_hold": false,
+        "other_blockers": [],
+        "intent_complete": false,
+        "policy": {
+          "verified": true,
+          "version": "fixture-v1",
+          "url": "https://www.ellenbridals.com/article/return-policy.html"
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -38,8 +39,8 @@ return new class extends Migration
             $table->string('urgency')->default('normal');
             $table->boolean('is_noise')->default(false);
             $table->string('noise_type')->nullable();
-            $table->json('matched_rules')->default('[]');
-            $table->json('order_candidates')->default('[]');
+            $table->json('matched_rules')->default(new Expression("('[]')"));
+            $table->json('order_candidates')->default(new Expression("('[]')"));
             $table->string('analyzer_version');
             $table->dateTimeTz('analyzed_at');
             $table->timestamps();
@@ -57,7 +58,7 @@ return new class extends Migration
             $table->string('review_status')->default('candidate');
             $table->timestamps();
             $table->unique(['customer_event_id', 'agent_event_id'], 'conversation_reply_event_pair_unique');
-            $table->index(['conversation_id', 'review_status']);
+            $table->index(['conversation_id', 'review_status'], 'conversation_reply_candidates_conversation_id_re_c4df03defc');
         });
     }
 

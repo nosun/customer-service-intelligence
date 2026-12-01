@@ -2,6 +2,7 @@
 
 namespace App\Services\ProductQuestions;
 
+use App\Models\AiWorkflow;
 use App\Models\CommerceProduct;
 use App\Models\ProductQuestion;
 use App\Services\AI\DraftCompletionClient;
@@ -15,9 +16,13 @@ class ProductQuestionDraftInput
     public function capture(
         ProductQuestion $question,
         string $workflowKey = N8nProductQuestionDraftService::WORKFLOW_KEY,
-        string $workflowVersion = N8nProductQuestionDraftService::WORKFLOW_VERSION,
-        string $promptVersion = N8nProductQuestionDraftService::PROMPT_VERSION,
+        ?string $workflowVersion = null,
+        ?string $promptVersion = null,
     ): array {
+        $workflowVersion ??= N8nProductQuestionDraftService::defaultWorkflowVersion();
+        $promptVersion ??= AiWorkflow::where('workflow_key', $workflowKey)
+            ->where('workflow_version', $workflowVersion)->value('prompt_version')
+            ?: N8nProductQuestionDraftService::PROMPT_VERSION;
         $question->loadMissing('site', 'analysis');
         $product = CommerceProduct::query()
             ->where('commerce_site_id', $question->commerce_site_id)
@@ -75,6 +80,10 @@ class ProductQuestionDraftInput
                 'model' => app(DraftCompletionClient::class)->model(),
             ],
         ];
+
+        if (version_compare($workflowVersion, ProductQuestionRequestAssessment::WORKFLOW_VERSION, '>=')) {
+            $snapshot['workflow']['request_contract_version'] = ProductQuestionRequestAssessment::VERSION;
+        }
 
         return [
             'hash' => hash('sha256', json_encode($snapshot, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)),

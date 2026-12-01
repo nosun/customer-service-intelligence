@@ -1,5 +1,5 @@
 @php
-    $replyLabels = ['unanswered' => '待回复', 'answered' => '已回复'];
+    $replyLabels = ['unanswered' => '待回复', 'answered' => '已回复', 'closed' => '已关闭'];
     $reviewLabels = ['unreviewed' => '未分析', 'reviewing' => '分析中', 'reviewed' => '已分析', 'ignored' => '已忽略'];
     $analysisReviewLabels = ['missing' => '尚未运行', 'candidate' => '待审核', 'confirmed' => '已确认', 'corrected' => '已修正', 'rejected' => '已驳回'];
     $categoryLabels = \App\Models\ProductQuestionAnalysis::CATEGORIES;
@@ -83,7 +83,7 @@
                     <td><a href="{{ admin_url('product-questions/'.$question->external_id.'?site_id='.$site->id) }}">#{{ $question->external_id }}</a><div class="qa-meta">SN {{ $question->sn ?: '—' }}</div></td>
                     <td class="qa-question"><a href="{{ admin_url('product-questions/'.$question->external_id.'?site_id='.$site->id) }}">{{ $question->question ?: '—' }}</a>@if($question->answer)<div class="qa-meta">{{ strip_tags($question->answer) }}</div>@endif @if($question->tags)<div>@foreach($question->tags as $tag)<span class="label label-info">{{ $tag }}</span> @endforeach</div>@endif</td>
                     <td>{{ $question->name ?: '—' }}<div class="qa-meta">{{ $question->email }}</div></td>
-                    <td><span class="label label-{{ $question->reply_status === 'unanswered' ? 'warning' : 'success' }}">{{ $replyLabels[$question->reply_status] ?? $question->reply_status }}</span><div class="qa-meta">{{ $question->visible ? '展示' : '隐藏' }} · helpful {{ $question->helpful }}</div></td>
+                    <td><span class="label label-{{ (int)$question->status !== 1 ? 'default' : ($question->reply_status === 'unanswered' ? 'warning' : 'success') }}">{{ (int)$question->status !== 1 ? '已关闭' : ($replyLabels[$question->reply_status] ?? $question->reply_status) }}</span><div class="qa-meta">{{ $question->visible ? '展示' : '隐藏' }} · helpful {{ $question->helpful }}</div></td>
                     <td><span class="label label-default">{{ $reviewLabels[$question->review_status] ?? $question->review_status }}</span></td>
                     <td>@if($question->analysis)<span class="label label-info">{{ $categoryLabels[$question->analysis->primary_category] ?? $question->analysis->primary_category }}</span>@if($question->analysis->work_queue)<span class="label label-warning">{{ $workQueueLabels[$question->analysis->work_queue] ?? $question->analysis->work_queue }}</span>@endif<div class="qa-meta">{{ $question->analysis->intent_key ?: '旧版分析' }} · {{ $riskLabels[$question->analysis->risk_level] ?? $question->analysis->risk_level }} · {{ $analysisReviewLabels[$question->analysis->review_status] ?? $question->analysis->review_status }}</div>@else<span class="text-muted">尚未运行</span>@endif</td>
                     <td>{{ optional($question->remote_updated_at)->format('Y-m-d H:i:s') ?: '—' }}<div class="qa-meta">同步 {{ optional($question->synced_at)->diffForHumans() }}</div></td>

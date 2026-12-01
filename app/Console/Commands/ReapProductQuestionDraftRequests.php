@@ -18,6 +18,11 @@ class ReapProductQuestionDraftRequests extends Command
 
     public function handle(N8nDraftWorkflowClient $n8n): int
     {
+        if (config('qa_codex.engine') === 'codex') {
+            $this->line('Product-question n8n dispatch is retired during the Codex trial. Existing audit records are retained.');
+
+            return self::SUCCESS;
+        }
         $queuedMinutes = max(1, (int) $this->option('queued-minutes'));
         $runningMinutes = max(1, (int) $this->option('running-minutes'));
         $maxAttempts = max(1, (int) $this->option('max-attempts'));
@@ -25,6 +30,8 @@ class ReapProductQuestionDraftRequests extends Command
         $failed = 0;
 
         ProductQuestionDraftRequest::query()
+            // Isolated replay runners own their deadlines; scheduler retries create duplicate executions.
+            ->whereHas('question', fn ($query) => $query->where('name', '!=', '__CSI_N8N_REPLAY__')->orWhereNull('name'))
             ->where('status', 'queued')
             ->where('updated_at', '<', now()->subMinutes($queuedMinutes))
             ->orderBy('id')
@@ -47,6 +54,8 @@ class ReapProductQuestionDraftRequests extends Command
             });
 
         ProductQuestionDraftRequest::query()
+            // Isolated replay runners own their deadlines; scheduler retries create duplicate executions.
+            ->whereHas('question', fn ($query) => $query->where('name', '!=', '__CSI_N8N_REPLAY__')->orWhereNull('name'))
             ->where('status', 'running')
             ->where('updated_at', '<', now()->subMinutes($runningMinutes))
             ->orderBy('id')

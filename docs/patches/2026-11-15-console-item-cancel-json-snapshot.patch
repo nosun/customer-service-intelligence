@@ -1,0 +1,72 @@
+diff --git a/app/Http/Controllers/AdminApi/OrderItemCancelController.php b/app/Http/Controllers/AdminApi/OrderItemCancelController.php
+index 8b0abf34..ca019f12 100644
+--- a/app/Http/Controllers/AdminApi/OrderItemCancelController.php
++++ b/app/Http/Controllers/AdminApi/OrderItemCancelController.php
+@@ -195,7 +195,10 @@ class OrderItemCancelController extends Controller
+                     ->lockForUpdate()
+                     ->firstOrFail();
+ 
+-                if (($confirmToken->payload['snapshot'] ?? []) !== $items->snapshot($lockedOrder, $lockedItem)) {
++                if (!$confirmTokens->payloadMatches(
++                    $confirmToken->payload['snapshot'] ?? [],
++                    $items->snapshot($lockedOrder, $lockedItem)
++                )) {
+                     throw new ValidationException('Order item changed after preview.');
+                 }
+ 
+diff --git a/tests/Feature/AdminApi/AdminApiP0Test.php b/tests/Feature/AdminApi/AdminApiP0Test.php
+index ae8c01ed..136fd77e 100644
+--- a/tests/Feature/AdminApi/AdminApiP0Test.php
++++ b/tests/Feature/AdminApi/AdminApiP0Test.php
+@@ -761,6 +761,15 @@ class AdminApiP0Test extends TestCase
+             'status_item' => OrderItem::STATUS_NORMAL,
+         ]);
+ 
++        // MySQL JSON storage can reorder object keys; SQLite preserves insertion order.
++        $record = \App\Models\AdminApi\AdminApiConfirmToken::query()
++            ->where('action', OrderItemCancelService::ACTION)
++            ->where('target_id', (string) $itemId)
++            ->firstOrFail();
++        $payload = $record->payload;
++        $payload['snapshot'] = array_reverse($payload['snapshot'], true);
++        $record->update(['payload' => $payload]);
++
+         $confirmPayload = [
+             'reason' => 'customer canceled one item',
+             'confirm_token' => $preview->json('data.confirm_token'),
+@@ -803,6 +812,35 @@ class AdminApiP0Test extends TestCase
+             ->count());
+     }
+ 
++    public function test_order_item_cancel_rejects_changed_active_items_after_preview(): void
++    {
++        $oid = $this->seedOrder('ORDER-ITEM-CANCEL-STALE');
++        $itemId = $this->seedOrderItem($oid, 'ORDER-ITEM-CANCEL-STALE', []);
++        $this->seedOrderItem($oid, 'ORDER-ITEM-CANCEL-STALE', []);
++        $token = $this->createToken(['order.update']);
++        $service = \Mockery::mock(OrderItemCancelService::class)->makePartial();
++        $service->shouldNotReceive('apply');
++        $service->shouldNotReceive('syncRemote');
++        $this->app->instance(OrderItemCancelService::class, $service);
++
++        $preview = $this->withHeaders($this->headers($token))
++            ->postJson("/api/admin/orders/ORDER-ITEM-CANCEL-STALE/items/{$itemId}/cancel", [
++                'preview' => true,
++                'reason' => 'customer canceled one item',
++            ])->assertOk();
++
++        $this->seedOrderItem($oid, 'ORDER-ITEM-CANCEL-STALE', []);
++
++        $this->withHeaders($this->headers($token))
++            ->postJson("/api/admin/orders/ORDER-ITEM-CANCEL-STALE/items/{$itemId}/cancel", [
++                'reason' => 'customer canceled one item',
++                'confirm_token' => $preview->json('data.confirm_token'),
++                'idempotency_key' => 'idem-item-cancel-stale',
++            ])->assertStatus(409)->assertJsonPath('errors.0.code', 'CONFIRM_TOKEN_STALE');
++
++        $this->assertDatabaseHas('orders_items', ['oiid' => $itemId, 'status_item' => OrderItem::STATUS_NORMAL]);
++    }
++
+     public function test_order_item_cancel_rejects_canceling_every_remaining_item(): void
+     {
+         $oid = $this->seedOrder('ORDER-LAST-ITEM');

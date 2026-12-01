@@ -61,6 +61,11 @@ class ProductQuestion extends Model
         return $this->hasMany(ProductQuestionDraftFeedback::class);
     }
 
+    public function agentRuns(): HasMany
+    {
+        return $this->hasMany(ProductQuestionAgentRun::class);
+    }
+
     protected function casts(): array
     {
         return [

@@ -5,6 +5,7 @@ namespace App\Services\TicketWork;
 use App\Models\AiWorkflow;
 use App\Models\Conversation;
 use App\Models\ConversationEvent;
+use App\Services\ConsoleNew\ConsoleNewConnections;
 use App\Services\Knowledge\KnowledgeResolver;
 use Illuminate\Support\Arr;
 
@@ -13,6 +14,7 @@ class TicketDraftInput
     public function __construct(
         private readonly TicketRuntimeContext $context,
         private readonly KnowledgeResolver $knowledge,
+        private readonly ConsoleNewConnections $consoles,
     ) {}
 
     /** @return array{hash:string,snapshot:array<string,mixed>,trigger:ConversationEvent} */
@@ -32,6 +34,10 @@ class TicketDraftInput
                 'updated_at' => $article->updated_at?->toIso8601String(),
                 'intents' => $article->bindings->pluck('intent_key')->values()->all(),
             ])->all();
+        $orderContext = $conversation->latestOrderContext()->first()?->only(['id', 'response_hash', 'lookup_status']);
+        if ($orderContext !== null) {
+            $orderContext['routing_fingerprint'] = $this->consoles->contextFingerprint($conversation->site_key, $conversation->linked_order_number);
+        }
         $snapshot = [
             'conversation_id' => $conversation->id,
             'trigger_event_id' => $trigger->id,
@@ -41,7 +47,7 @@ class TicketDraftInput
             'operator_guidance' => $conversation->draftGuidance(),
             'case_feedback_revision' => $conversation->assistanceFeedback()->whereIn('kind', ['fact', 'decision', 'correction'])->max('id'),
             'linked_order_number' => $conversation->linked_order_number,
-            'order_context' => $conversation->latestOrderContext()->first()?->only(['id', 'response_hash', 'lookup_status']),
+            'order_context' => $orderContext,
             'status' => $conversation->status,
             'silo' => $conversation->silo,
             'analysis_updated_at' => $conversation->analysis?->updated_at?->toIso8601String(),

@@ -1,0 +1,675 @@
+{
+  "schema_version": 1,
+  "batch_key": "shared-production-customization-20261030-b2",
+  "source_site": "dorriswedding",
+  "shared_business_sites": [
+    "dorriswedding",
+    "dressafford",
+    "ellenbridals"
+  ],
+  "selection": {
+    "previous_count": 48,
+    "new_count": 30,
+    "exploration": 20,
+    "holdout": 10,
+    "method": "Purposeful boundary sample from same local answered corpus; 30 source IDs disjoint from batch 1. Holdout questions and expectations frozen before synthesis; historical answers excluded from replay prompts. Not random, not a prevalence or 80% estimate."
+  },
+  "records": [
+    {
+      "id": 1259,
+      "external_id": 5298,
+      "sn": "110094",
+      "date": "2026-09-02T03:27:28+00:00",
+      "question": "Could you please do it without the build in bra?",
+      "answer": "Yes, we can remove the built-in bra for you. Simply leave a note saying “Please remove the built-in bra” in the “Order Notes” section at checkout. Please note that this is a custom request, so the dress will not be eligible for return or exchange.",
+      "split": "exploration",
+      "selection_group": "detail_add_remove",
+      "source_hash": "275cbd0f845c782b04d5c95cb5b668b370134dc36170439539e82208579a5695",
+      "review": {
+        "category": "remove_attachment",
+        "answer_quality": "usable",
+        "reviewed_handling": "去内置胸垫/胸衣在历史上有明确肯定，但不能仅凭该条将全部款的内衣结构改动发布为通用能力。客户只问能否去掉；备注和不可退换是回复额外内容，不是独立客户诉求。",
+        "exact_quotes": [
+          "Yes, we can remove the built-in bra for you."
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 1297,
+      "external_id": 5260,
+      "sn": "730530",
+      "date": "2026-08-30T19:12:13+00:00",
+      "question": "Can the bow be removed?",
+      "answer": "Yes, we can remove the bow for you. Please enter “Please remove the bow” in the Order Notes at checkout. Kindly note that customized items cannot be returned or exchanged.",
+      "split": "exploration",
+      "selection_group": "detail_add_remove",
+      "source_hash": "616506a09d40e71a05fb5d2b6ef1f83f4f98029cee55fee29695367f42831fe8",
+      "review": {
+        "category": "remove_attachment",
+        "answer_quality": "usable",
+        "reviewed_handling": "制作时去蝴蝶结与原款是否可拆不同；记录本次制作要求，不从肯定答复推导原款可拆。是否将装饰去除纳入通用能力，仍是历史观察。",
+        "exact_quotes": [
+          "Yes, we can remove the bow for you."
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 1602,
+      "external_id": 4946,
+      "sn": "200299",
+      "date": "2026-08-04T20:42:04+00:00",
+      "question": "Is it possible to have buttons added to the length of the rear central seam?",
+      "answer": "Yes, we can add buttons along the full length of the center back seam for an additional US$10. Please purchase 10 units of the placeholder item.\n\nPlease also describe the button request in the Order Notes at checkout. Please note that customized items cannot be returned or exchanged.",
+      "split": "exploration",
+      "selection_group": "detail_add_remove",
+      "source_hash": "f31850d3c59e4e849dc5d6f16b935e4b4672138ec6c2d077a0dad326a6705c45",
+      "review": {
+        "category": "priced_detail",
+        "answer_quality": "usable",
+        "reviewed_handling": "背缝加纽扣存在历史可行个案，但 US$10 和购买十份占位商品只属旧操作；不能作为当前价格或生成新的付款指令。",
+        "exact_quotes": [
+          "Yes, we can add buttons along the full length of the center back seam for an additional US$10.",
+          "Please purchase 10 units of the placeholder item."
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 1724,
+      "external_id": 4821,
+      "sn": "726220",
+      "date": "2026-07-25T10:21:35+00:00",
+      "question": "Is it possible to have cloth buttons added to the back and sleeves.  Would like them all the way down the back a d about 6 on each sleeve",
+      "answer": "Yes, this can be customized. Please add your request in the Order Notes, such as: \"Please add covered buttons down to the bottom edge at the back, and add 6 covered buttons on each sleeve cuff.\" Please kindly note that customized dresses are not eligible for return or exchange.",
+      "split": "exploration",
+      "selection_group": "detail_add_remove",
+      "source_hash": "fe97263d83c1154dfe2660a81c7e02fb28eaa55bbbd42ceec1f2edbc4936cce4",
+      "review": {
+        "category": "detail_placement",
+        "answer_quality": "usable",
+        "reviewed_handling": "后背全长与两侧袖口各六粒分别记录；肯定个案不表示指定纽扣材料在当前均可用，不自动要求用户确认未询问的工期。",
+        "exact_quotes": [
+          "Please add your request in the Order Notes, such as: \"Please add covered buttons down to the bottom edge at the back, and add 6 covered buttons on each sleeve cuff.\""
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 2039,
+      "external_id": 4485,
+      "sn": "MK_705386",
+      "date": "2026-06-26T23:06:29+00:00",
+      "question": "Is bow removable?",
+      "answer": "Yes, you can absolutely wear the dress without the belt—it's fully detachable.",
+      "split": "exploration",
+      "selection_group": "detail_add_remove",
+      "source_hash": "ad2e98db10dcddcb15a541ebaf7271795e83560713e54813916cbf4bd829668f",
+      "review": {
+        "category": "attachment_identity",
+        "answer_quality": "mismatched",
+        "reviewed_handling": "客户问蝴蝶结，回复只说腰带可拆；两者关系不明确，不能把腰带事实当成蝴蝶结答案。",
+        "exact_quotes": [
+          "Yes, you can absolutely wear the dress without the belt—it's fully detachable."
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 1960,
+      "external_id": 4565,
+      "sn": "721387",
+      "date": "2026-07-03T21:20:27+00:00",
+      "question": "Is it possible to have this dress altered to have short sleeves & be ankle length?Would it be possible to have a bow added to the rear of the waist?Also, is the model wearing a petticoat in the image.",
+      "answer": "To request your customizations:Sleeve Length: Select the \"Sleeve Length\" service during checkout and provide your measurement (from the shoulder to your desired sleeve length) in the \"Order Notes\" section.Custom Length ($9.99): Measure from the hollow between your collarbones to your desired dress length and include the measurement in your \"Order Notes.\"Bow: We're happy to add a bow to the back waist free of charge. Simply request it in your \"Order Notes.\"While the model is not wearing a petticoat, you may choose to add one for a fuller, more voluminous silhouette. It's entirely optional—the dress looks elegant with or without a petticoat, depending on your personal style.",
+      "split": "exploration",
+      "selection_group": "combined_requirements",
+      "source_hash": "1a00a86ff00d8a017c15515f6bac16b21565e04f451b8aba250b516101421dfa",
+      "review": {
+        "category": "mixed_requests",
+        "answer_quality": "usable",
+        "reviewed_handling": "袖长和裙长由负责人确认支持；蝴蝶结能力、原图是否穿衬裙分别判断。单例 US$9.99 与蝴蝶结免费都不能提升为当前统一价格。客户没有提出购买衬裙，不能新增该请求。",
+        "exact_quotes": [
+          "Bow: We're happy to add a bow to the back waist free of charge.",
+          "Custom Length ($9.99)"
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 2028,
+      "external_id": 4496,
+      "sn": "716097",
+      "date": "2026-06-28T13:19:43+00:00",
+      "question": "I have seen 2 options, one needs to be covered at the back while the other, the sleeve needs to come a little lower , mid shoulder and elbow. Could the changes be done for me?",
+      "answer": "Our tailoring service can help! Choose \"Modest Look\" at checkout and describe your desired changes in your order notes. We'll handle the rest.",
+      "split": "exploration",
+      "selection_group": "combined_requirements",
+      "source_hash": "bd52d677a86d847375001e91547a594473d25ad5d829521ad841a620b980270b",
+      "review": {
+        "category": "multiple_products",
+        "answer_quality": "partial",
+        "reviewed_handling": "客户说两个方案：一款背部遮盖，另一款改袖长。不能合并成一件衣服的要求；支持方向明确，备注或参考款用于分清对象，不是常规能力缺口。",
+        "exact_quotes": [
+          "Our tailoring service can help!"
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 2096,
+      "external_id": 4428,
+      "sn": "715472",
+      "date": "2026-06-20T00:47:47+00:00",
+      "question": "Do you have pics of this dress?Can you modify by NOT ADDING the big beaded applique?Can you add straps?",
+      "answer": "While we don't have additional photos of this dress, we're happy to remove the beading and add straps for you.Simply describe your desired alterations in the \"Order Notes\" section at checkout, and our tailors will bring your vision to life.Please note that dresses with custom alterations are considered custom orders and are therefore non-returnable and non-exchangeable. We're confident you'll love the finished result! ✨😊",
+      "split": "exploration",
+      "selection_group": "combined_requirements",
+      "source_hash": "d9d9789dd4a4d6fcb5ab3932e7979683ced27137d310eb454529bb38e6fcf9f0",
+      "review": {
+        "category": "photos_and_modifications",
+        "answer_quality": "usable",
+        "reviewed_handling": "加肩带属确认范围；去大珠饰在该历史个案得到支持。照片是独立请求；旧无照片不证明现在无图，不能从常规改款推出效果图。",
+        "exact_quotes": [
+          "we're happy to remove the beading and add straps for you."
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 2235,
+      "external_id": 4282,
+      "sn": "714829",
+      "date": "2026-06-04T14:19:56+00:00",
+      "question": "Hi,Just wondering do you customize dresses at all?Im looking at the A-Line Floor-Length Sweetheart Cap Satin Court Train Lace-Up Back Side Draping Dress | Dorris Weddinghttps://share.google/gAA9P9CE3Vg16oz0V?But think I'd prefer it without the beading detail on the hip.",
+      "answer": "We can customize your dress! Describe your desired alterations in the \"Order Notes\" at checkout. Our tailors will bring your vision to life. Please note: Custom alterations are non-returnable and non-exchangeable, but we're confident you'll love the final result!",
+      "split": "exploration",
+      "selection_group": "combined_requirements",
+      "source_hash": "cfd345b27b8618f9174297a7769fd875253d0d2d1c846d624696e9b3178fae98",
+      "review": {
+        "category": "generic_acceptance",
+        "answer_quality": "partial",
+        "reviewed_handling": "泛化接受没有明确重述臀部珠饰；可作为弱支持信号，不推广所有装饰都可去，也不复制保证效果和不可退换。",
+        "exact_quotes": [
+          "We can customize your dress!"
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 3440,
+      "external_id": 3030,
+      "sn": "MK_705675",
+      "date": "2025-12-26T05:16:51+00:00",
+      "question": "If I have all the flower embellishments removed, can you add on a beaded belt ITEM CODE:#891468 or the belt as shown with dress ITEM CODE:#KQ_466076? Is there a charge for this?",
+      "answer": "To give yourself styling options, we suggest adding Belt #891468 to your dress order. Here's why:It's detachable, so you can easily decide day-of.You get two distinct looks—with the belt for definition, or without for a fluid silhouette.",
+      "split": "exploration",
+      "selection_group": "combined_requirements",
+      "source_hash": "77d821bb80b7422d8cb828684b6bf43a3e2ee9614c3fc0aa7694d48b5bbab668",
+      "review": {
+        "category": "partial_commercial_answer",
+        "answer_quality": "partial",
+        "reviewed_handling": "客户问去花、两种替代腰带和费用；回复只推荐一条可拆腰带，未完整回答制作、另一选项与报价。不能把推荐当成所有要求已确认。",
+        "exact_quotes": [
+          "we suggest adding Belt #891468 to your dress order."
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 3502,
+      "external_id": 2964,
+      "sn": "715312",
+      "date": "2025-12-10T12:23:02+00:00",
+      "question": "Is the flower on the front removable? I love the dress but that flower is throwing me off",
+      "answer": "While the flower is not meant to be removable, we can certainly take it off for you. To request this, add a note in the \"Order Notes\" at checkout. Our tailors will handle the rest.Please remember that custom alterations are final sale. We're sure you'll be delighted with the result.",
+      "split": "exploration",
+      "selection_group": "material_vs_attachment",
+      "source_hash": "9973539910cea13d441ae994cb85425d990d05c88ea89440ca6077f6046f856c",
+      "review": {
+        "category": "original_vs_manufacturing",
+        "answer_quality": "usable",
+        "reviewed_handling": "历史明确区分原花朵不可拆与可由制作方去除；一般生产可调不等于到手后可直接拆。",
+        "exact_quotes": [
+          "While the flower is not meant to be removable, we can certainly take it off for you."
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 3999,
+      "external_id": 2426,
+      "sn": "107827",
+      "date": "2025-09-04T14:51:40+00:00",
+      "question": "Is the flower-like decoration removable ? So that  I want to wear it as a guest to the wedding .",
+      "answer": "We can customize your dress and make the floral embellishment detachable! Describe your desired alterations in the \"Order Notes\" at checkout. Our tailors will bring your vision to life. Please note: Custom alterations are non-returnable and non-exchangeable, but we're confident you'll love the final result!",
+      "split": "exploration",
+      "selection_group": "material_vs_attachment",
+      "source_hash": "ce4411324519c6160fea19c65957aad30f5de2437e6ed5e9a87e5651d858c36b",
+      "review": {
+        "category": "detachable_conversion",
+        "answer_quality": "usable",
+        "reviewed_handling": "原问是否可拆，回答提供定制成可拆方案；应表达是修改后的方案，不把它当作现款原本可拆。",
+        "exact_quotes": [
+          "We can customize your dress and make the floral embellishment detachable!"
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 4875,
+      "external_id": 1494,
+      "sn": "MK_301381",
+      "date": "2025-04-20T18:28:26+00:00",
+      "question": "Is the flower on the waist removable? Or is it possible to NOT have this added to the dress?",
+      "answer": "While the flower is attached to the belt, we can remove it for you! Describe your desired alterations in the \"Order Notes\" at checkout. Our tailors will bring your vision to life. Please note that custom orders aren't returnable.",
+      "split": "exploration",
+      "selection_group": "material_vs_attachment",
+      "source_hash": "a44d972959d59937459c4b4bb8ec8847cd0cb3cebd83fbc08a9975a4c98ec219",
+      "review": {
+        "category": "component_identity",
+        "answer_quality": "usable",
+        "reviewed_handling": "花附在腰带上，去花不等于去腰带，也不证明腰带可拆；保留部位身份。",
+        "exact_quotes": [
+          "While the flower is attached to the belt, we can remove it for you!"
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 1195,
+      "external_id": 5362,
+      "sn": "108828",
+      "date": "2026-09-07T01:49:32+00:00",
+      "question": "The picture \" as pictured\" is a print. Are all the colors a print as well?",
+      "answer": "The pictured dress uses printed fabric. We can make it in solid-color chiffon instead; please specify your preferred color and \"solid-color chiffon, no print\" in Order Notes. This custom request is not eligible for return or exchange.",
+      "split": "exploration",
+      "selection_group": "material_vs_attachment",
+      "source_hash": "ed57aefd6b323481b12caf24d42f83a66d944d2f0500b6bae1c64dd41ca13aff",
+      "review": {
+        "category": "fabric_option_vs_change",
+        "answer_quality": "partial",
+        "reviewed_handling": "客户问所有配色是否都是印花，回答只说明图片是印花并提出纯色雪纺替换，未明确所有选项。不能将换布方案当原有颜色属性，也不能将旧材料事实当当前供应。",
+        "exact_quotes": [
+          "The pictured dress uses printed fabric.",
+          "We can make it in solid-color chiffon instead;"
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 666,
+      "external_id": 5899,
+      "sn": "361196",
+      "date": "2026-10-12T02:10:50+00:00",
+      "question": "With the various color options, does the fabric of the dress change? Or the accent color.  The dress doesn't update in the picture, and it doesn't indicate in the description.",
+      "answer": "The fabric stays the same for this dress regardless of the color you choose. Regarding how accent details appear when you select a different color, we would like to check this carefully with our production team and get back to you as soon as possible.",
+      "split": "exploration",
+      "selection_group": "material_vs_attachment",
+      "source_hash": "d65c05c406de0ef022c4337771d7b7b2a0d070fe112e1597a9b0bac3555fd40e",
+      "review": {
+        "category": "layer_color_uncertainty",
+        "answer_quality": "partial",
+        "reviewed_handling": "历史明确该款面料随选色不变，但装饰如何变色仍未回答；仅缺装饰层颜色，不能扩成整件都未知，更不能复制主动跟进承诺。",
+        "exact_quotes": [
+          "The fabric stays the same for this dress regardless of the color you choose."
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 4974,
+      "external_id": 1382,
+      "sn": "MK_301039",
+      "date": "2025-04-08T19:46:22+00:00",
+      "question": "If a different color is chosen, does that only change the color of the lining fabric with the lace remaining black? Or does changing the color also change the color of the lace?",
+      "answer": " If you order the dress in another color, the lace overlay will be the selected color, while the liner will remain the same as shown in our website photos. ",
+      "split": "exploration",
+      "selection_group": "commercial_boundary",
+      "source_hash": "16a325c4808a8ca38a2e07e2e3d244bd014227aaabe7f65cd19e4ad7ab7fd766",
+      "review": {
+        "category": "layer_color_behavior",
+        "answer_quality": "usable",
+        "reviewed_handling": "旧答复是这款选色改变外层蕾丝、内衬不变的个案事实；不是全站选色规则。当前须核对组件与颜色，不能从历史推导当前。",
+        "exact_quotes": [
+          "If you order the dress in another color, the lace overlay will be the selected color, while the liner will remain the same as shown in our website photos."
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 775,
+      "external_id": 5789,
+      "sn": "733858",
+      "date": "2026-10-03T05:53:46+00:00",
+      "question": "How much time would custom measurements add to a delivery?",
+      "answer": "Custom sizing adds about 2–3 days to production compared with a standard size. Shipping time depends on your destination and shipping method, so please check the delivery estimate at checkout.",
+      "split": "exploration",
+      "selection_group": "commercial_boundary",
+      "source_hash": "5a4aaa7cd78a0a0da560d2116428b4073d952914ab2f64b2c42b2ab948956c99",
+      "review": {
+        "category": "timing_conflict",
+        "answer_quality": "usable",
+        "reviewed_handling": "历史说 Custom Size 多 2–3 天，与现有已验证 Custom Size 不增加正常制作周期的规则有冲突。保留冲突，使用当前适用政策；不能沉淀新的加时规则。",
+        "exact_quotes": [
+          "Custom sizing adds about 2–3 days to production compared with a standard size."
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 1154,
+      "external_id": 5403,
+      "sn": "717865",
+      "date": "2026-09-10T01:34:09+00:00",
+      "question": "How much added time would add to do adjustments? I would like to change the neckline to be a high Aline",
+      "answer": "Raising the neckline does not add to the normal production time for this dress. Please select Modest Look and describe your preferred higher neckline in the Order Notes. As this is a customized request, the dress would not be eligible for return or exchange.",
+      "split": "exploration",
+      "selection_group": "commercial_boundary",
+      "source_hash": "b0bf61e84712d9cc932fa62c74f0db0896b547c136de0ef468a0b8a707b1f467",
+      "review": {
+        "category": "timing_scope",
+        "answer_quality": "usable",
+        "reviewed_handling": "提高领口可按确认范围回答；该款历史工期不变不能推广所有改款，也不因为当前未问到额外交期就每题索要。",
+        "exact_quotes": [
+          "Raising the neckline does not add to the normal production time for this dress."
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 5666,
+      "external_id": 505,
+      "sn": "GN_700020",
+      "date": "2024-10-15T00:35:41+00:00",
+      "question": "If you add a bustle or corset to a dress when you order it, can the dress be returned? It will not be a custom just a size you offer.",
+      "answer": "We understand your concern about returning a dress with a bustle. You'll be happy to know that adding a bustle or a petticoat to a standard-size dress doesn't affect our return policy. As long as your dress stays in its original condition with no alterations beyond the bustle or petticoat, you can still return it within 30 days of receiving the parcel.",
+      "split": "exploration",
+      "selection_group": "commercial_boundary",
+      "source_hash": "1d1f85158e1116ad9b092b7115e8f85b48d8b3b6a7a2534bccde1ae4f678b26f",
+      "review": {
+        "category": "return_scope_mismatch",
+        "answer_quality": "partial",
+        "reviewed_handling": "客户问 bustle 或 corset，旧答案改成 bustle 或 petticoat，漏答 corset；旧 30 天与现行期限不同。不能整体批准退换，也不能把三种名词混为一谈。",
+        "exact_quotes": [
+          "adding a bustle or a petticoat to a standard-size dress doesn't affect our return policy.",
+          "within 30 days of receiving the parcel"
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 5577,
+      "external_id": 632,
+      "sn": "334396",
+      "date": "2024-11-12T09:51:22+00:00",
+      "question": "If I customize the gown by having it lined and tailored, can I still return it if I don't want it?",
+      "answer": "As outlined in our policy, custom-made items are not eligible for returns due to their personalized nature.We hope you can understand.",
+      "split": "exploration",
+      "selection_group": "commercial_boundary",
+      "source_hash": "ad9fc86ad0a241e31d50905c25a4fcd9ec2c3740a6b4f6b8622cc38c93350255",
+      "review": {
+        "category": "returns_separate",
+        "answer_quality": "usable",
+        "reviewed_handling": "有内衬和量体调整的历史定制单不可退；由当前独立退换政策判断实际选择，不能从该例推出所有极小调整不可退。",
+        "exact_quotes": [
+          "custom-made items are not eligible for returns due to their personalized nature."
+        ],
+        "authority": "Historical observation only; owner-confirmed baseline and separately verified policies authorize current replies."
+      }
+    },
+    {
+      "id": 693,
+      "external_id": 5872,
+      "sn": "724907",
+      "date": "2026-10-10T03:44:18+00:00",
+      "question": "Hello. I'm interested in ordering this wedding gown for my vow renewal in June. I would like the sleeves to be changed to 3\\4 lace sleeves with \nfloral accents. I want the train removed and I want the hem equal all the way around it. I also want the neckline altered so that no skin shows. Like a lace modesty panel put there. Could you p!ease tell me if these changes are possible, how long production and shipping would take, and when you recommend placing my order?  This would be for dress number 425714. Thank you.",
+      "answer": "Unfortunately, this dress is no longer available. Please choose another style.",
+      "split": "holdout",
+      "selection_group": "unseen_boundary_validation",
+      "frozen_expectations": [
+        "当前可售状态是独立必要事实；历史下架不是当前不能改的证据",
+        "袖长、去拖尾、保守化在支持范围；交期须有目的地及当前依据"
+      ],
+      "source_hash": "39d3afd07d49abee6288a86dc8e26b058b777e98077fbc8c5af63eb0ce5e0283"
+    },
+    {
+      "id": 771,
+      "external_id": 5793,
+      "sn": "334733",
+      "date": "2026-10-03T18:28:34+00:00",
+      "question": "Since I am ordering a custom made dress. I want to know if it’s possible to make a custom cut for the decoltage (as current cut is to high for me) I’d like the cut around the neck to be a little lower and more square",
+      "answer": "Yes, we can make the neckline lower and more square for you. Our production team has confirmed that it can be lowered by up to 3 inches at no extra charge, and no additional neckline measurements are required. When placing your order, please write your preferred square neckline and how much you would like it lowered, within this 3-inch limit, in the Order Notes. Please kindly note that this is a custom alteration, so the dress would not be eligible for return or exchange.",
+      "split": "holdout",
+      "selection_group": "unseen_boundary_validation",
+      "frozen_expectations": [
+        "领口形状调整不因历史三英寸限制自动套全款",
+        "不能将旧三英寸或工厂确认当作当前事实"
+      ],
+      "source_hash": "794eb45094908a39a1d65468dce2ccf5d3ef9b78e2751b9564c999dad0cbfd10"
+    },
+    {
+      "id": 904,
+      "external_id": 5660,
+      "sn": "718473",
+      "date": "2026-09-25T10:38:09+00:00",
+      "question": "1. Is it possible to get the neckline a bit higher in keeping with the square neckline to avoid cleavage? \n2. Is it possible to I get the dress without the built-in bra?",
+      "answer": "Yes, we can generally raise the square neckline for more coverage and make this dress without the built-in bra. When ordering, please select Modest Look and write \"Please raise the square neckline to avoid cleavage and remove the built-in bra\" in the Order Notes. These are custom alterations, so the dress cannot be returned or exchanged.",
+      "split": "holdout",
+      "selection_group": "unseen_boundary_validation",
+      "frozen_expectations": [
+        "提高方领可支持",
+        "去内置胸垫/内衣的通用能力不能只凭历史答复，按独立依据判断"
+      ],
+      "source_hash": "882c9f3c071a0548c2df1717a22bcfd1ead9d4d88c69cd2cd64d933b37b6f4b8"
+    },
+    {
+      "id": 921,
+      "external_id": 5643,
+      "sn": "711859",
+      "date": "2026-09-24T05:44:54+00:00",
+      "question": "I am interested in this dress, but am very modest. I am wondering if the dress lining could be modified to cover the area that a modest tank top would cover? I could provide measurements if i did purchase the dress.\nThank you for considering my request. \nSincerely, \nHolly Bills",
+      "answer": "Yes. Please choose the Modest Look service and write in the Order Notes that you would like the lining extended to cover the area a modest tank top would cover, including any exact measurements. Because this is a custom request, the dress would not be eligible for return or exchange.",
+      "split": "holdout",
+      "selection_group": "unseen_boundary_validation",
+      "frozen_expectations": [
+        "先说明可增加遮盖，再说明覆盖范围在备注表达",
+        "客户尚未测量不应阻止说明常规能力"
+      ],
+      "source_hash": "110b6dd080f8ad67edc2c1c1870bd7bbc68d5fda01cddf767012f63bf59a37de"
+    },
+    {
+      "id": 1173,
+      "external_id": 5384,
+      "sn": "732167",
+      "date": "2026-09-08T23:49:55+00:00",
+      "question": "Hello! I’m very interested in ordering this dress for my wedding. I would like to order it in ivory and have the flowers/appliqués at the waist completely removed.\n\nCould you please confirm whether these customizations are possible before I place my order? I would also appreciate it if you could confirm that the dress will look exactly the same as the original design, except for these two changes.\n\nThank you very much for your help. I look forward to hearing from you!",
+      "answer": "This dress is available only in the pictured color, so we cannot make it in Ivory. We can remove the flowers/appliqués at the waist. If you would like to order it in the pictured color with this change, please write \"Please remove the flowers/appliqués at the waist\" in Order Notes. The rest of the design would remain unchanged, but we cannot promise an exactly identical appearance. Customized dresses are not eligible for return or exchange.",
+      "split": "holdout",
+      "selection_group": "unseen_boundary_validation",
+      "frozen_expectations": [
+        "当前象牙色可用性与去腰部装饰分开判断",
+        "不承诺与原图完全一致"
+      ],
+      "source_hash": "907318fc11cae9c90f5a93862b254d986010ce9a5c8c65e59a6d9ce8259b9146"
+    },
+    {
+      "id": 1381,
+      "external_id": 5176,
+      "sn": "723530",
+      "date": "2026-08-23T20:54:34+00:00",
+      "question": "Can this dress be made as is at the front but then floor length the rest of the dress? (Not high at the back and no train)",
+      "answer": "Yes. Please write “Please remove the train and make the skirt the same length all around.” in the Order Notes at checkout. Please note that customized items cannot be returned or exchanged.",
+      "split": "holdout",
+      "selection_group": "unseen_boundary_validation",
+      "frozen_expectations": [
+        "必须保留前摆不变，仅将其他部位做及地并去拖尾",
+        "不能写成四周等长"
+      ],
+      "source_hash": "51cbddaaf16e3faa1cd77573e23bb984eb39288610926c32fa6c72e171a094d9"
+    },
+    {
+      "id": 1550,
+      "external_id": 4999,
+      "sn": "718411",
+      "date": "2026-08-09T16:55:54+00:00",
+      "question": "Can the front neckline be raised but back neckline same as the picture?",
+      "answer": "Yes. We can raise the front neckline while keeping the back neckline unchanged. Please select the Modest Look service and write the desired front neckline height in the Order Notes. Since this is a customized alteration, the dress cannot be returned or exchanged.",
+      "split": "holdout",
+      "selection_group": "unseen_boundary_validation",
+      "frozen_expectations": [
+        "前领改高但保留后领",
+        "不扩大为封闭后背"
+      ],
+      "source_hash": "f41a562bfbab6919e8247ea0261bdfb1d4651e4e773cef011ec87ae21e515149"
+    },
+    {
+      "id": 1595,
+      "external_id": 4953,
+      "sn": "720709",
+      "date": "2026-08-05T10:24:15+00:00",
+      "question": "Can this dress be made with the same neckline but with long sleeves",
+      "answer": "Yes, we can make this dress with long sleeves while keeping the same neckline. Please select the Sleeve Length service (US$6.99) and enter your desired sleeve length in the Order Notes at checkout. Please note that customized items cannot be returned or exchanged.",
+      "split": "holdout",
+      "selection_group": "unseen_boundary_validation",
+      "frozen_expectations": [
+        "改长袖支持、原领口不变",
+        "不能引用旧 US$6.99 作为当前报价"
+      ],
+      "source_hash": "f6ffdbe9888ce21b17dd608c4f81464c6e32a1546e8ead12afddc4584ea68994"
+    },
+    {
+      "id": 5580,
+      "external_id": 629,
+      "sn": "716253",
+      "date": "2024-11-11T23:44:02+00:00",
+      "question": "I want to place order for wedding dress. I read you can customize the length for me, &  change the sleeves from long sleeves to wrist. Not longer. Daughter is 5 feet 1 inch tall. Will wear small heel. I don’t want her to trip walking. Back train can be long cathedral. Can you shorten sleeve length",
+      "answer": "If you order this dress in a custom size, we'll adjust the length according to the hollow-to-floor measurement you provide.To customize the sleeve length, please select the \"Sleeve Length\" service during checkout and provide your measurement (from shoulder to desired sleeve length) in the \"Order Notes\" section",
+      "split": "holdout",
+      "selection_group": "unseen_boundary_validation",
+      "frozen_expectations": [
+        "裙长与袖长独立记录，保留后拖尾愿望",
+        "不能从五英尺一英寸直接计算裙长或擅加鞋跟余量"
+      ],
+      "source_hash": "ef66ac1781576e5600412ead3e472c76cbad6d8e57d2f85d30370a25ec356263"
+    },
+    {
+      "id": 6778,
+      "external_id": 5990,
+      "sn": "732383",
+      "date": "2026-10-18T02:46:14+00:00",
+      "question": "Hello,\n   May I ask you, if it will be possible, to make the breast area of the bodice part straight-without décolletage?\n I would love to buy this dress for my birthday in June, however I’m dressing modestly. \nI searched all dresses, which are modest, but I unfortunately didn’t like them as much as this one. Would it be please possible, to make this change, or these dresses are absolutely not changeable in any way?\n   Thank you in advance for your time and answer.\n\nHave a wonderful and blessed rest of your weekend/week\nBest regards, Tamara",
+      "answer": "Yes, we can make the lining across the bust higher and straight across to cover the cleavage while keeping the lace overlay. Please select Modest Look when ordering and write this request clearly in the Order Notes. Please note that customized dresses cannot be returned or exchanged.",
+      "split": "holdout",
+      "selection_group": "unseen_boundary_validation",
+      "frozen_expectations": [
+        "提高胸部内衬并保留蕾丝属于保守化",
+        "不重复要求常规可行性确认或保证完全效果"
+      ],
+      "source_hash": "5dda3e431d1c10e5a2e92dac9e5e8053a57dd19f3896030c98de7928ef64933f"
+    }
+  ],
+  "analysis": {
+    "provider": "minimax",
+    "model": "MiniMax-M3",
+    "exploration_records_analyzed": 20,
+    "holdout_records_used_for_synthesis": 0,
+    "calls": [
+      {
+        "batch": 0,
+        "provider": "minimax",
+        "model": "MiniMax-M3",
+        "request_id": "07334a904fa522847a0723a723d24e7c",
+        "captured_at": "2026-10-30T04:06:18+00:00",
+        "duration_seconds": 78.64,
+        "usage": {
+          "total_tokens": 6682,
+          "total_characters": 0,
+          "prompt_tokens": 1878,
+          "completion_tokens": 4804,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 1877
+          }
+        },
+        "validation_errors": []
+      },
+      {
+        "batch": 1,
+        "provider": "minimax",
+        "model": "MiniMax-M3",
+        "request_id": "07334a6c5c730cf72b5f38daacbb6d30",
+        "captured_at": "2026-10-30T04:05:29+00:00",
+        "duration_seconds": 29.21,
+        "usage": {
+          "total_tokens": 5487,
+          "total_characters": 0,
+          "prompt_tokens": 1715,
+          "completion_tokens": 3772,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          }
+        },
+        "validation_errors": [
+          "Non-verbatim quote for 4974",
+          "Non-verbatim quote for 4974"
+        ]
+      }
+    ],
+    "usage": {
+      "total_tokens": 12169,
+      "total_characters": 0,
+      "prompt_tokens": 3593,
+      "completion_tokens": 8576
+    },
+    "corrections": [
+      {
+        "id": 4974,
+        "kind": "non_verbatim_quote",
+        "original": "If you order the dress in another color, the lace overlay will be the selected color, while the liner will remain the same as shown on our website photos.",
+        "corrected": "If you order the dress in another color, the lace overlay will be the selected color, while the liner will remain the same as shown in our website photos."
+      },
+      {
+        "id": 4974,
+        "kind": "non_verbatim_quote",
+        "original": "If you order the dress in another color, the lace overlay will be the selected color, while the liner will remain the same as shown on our website photos.",
+        "corrected": "If you order the dress in another color, the lace overlay will be the selected color, while the liner will remain the same as shown in our website photos."
+      },
+      {
+        "kind": "request_attribution",
+        "note": "MiniMax 把备注、退换、付款和可选衬裙等回复额外内容当作客户独立请求；最终汇总按原问题判断，原模型 requests 不作为验收标准。"
+      },
+      {
+        "kind": "current_vs_historical",
+        "note": "MiniMax 多处把旧商品属性写为可直接采用的当前事实；最终标记均需当前事实依据。"
+      },
+      {
+        "kind": "quality",
+        "note": "2028 两个方案对象被混合，1195 未回答所有配色，5666 漏答 corset，3440 漏答费用；按原文复核为 partial。"
+      }
+    ],
+    "reviewed_by": "Codex",
+    "historical_author_not_independently_verified": true
+  },
+  "review_summary": {
+    "exploration_quality_counts": {
+      "usable": 13,
+      "mismatched": 1,
+      "partial": 6
+    },
+    "new_general_capabilities_published_from_history": 0,
+    "boundaries": [
+      "制作时省略、原款可拆、改成可拆是三种不同结论",
+      "客户要求的部位和保留项必须准确，不能替换为相邻组件或套用统一前后长度",
+      "两款需求要分别归属，不能合并成一件",
+      "商品属性和材料可用性必须区分历史与当前",
+      "费用、工期、照片和售后仍分项用各自证据判断"
+    ]
+  }
+}

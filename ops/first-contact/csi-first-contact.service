@@ -1,0 +1,20 @@
+[Unit]
+Description=Hourly Seawave first-contact emails and supervised follow-up monitoring
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=csi
+Group=www-data
+WorkingDirectory=/opt/customer-service-intelligence
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=APP_CONFIG_CACHE=/opt/customer-service-intelligence/bootstrap/cache/first-contact-runtime.php
+Environment=FIRST_CONTACT_AUTOMATION_ENABLED=true
+Environment=HTTPS_PROXY=http://127.0.0.1:18080
+Environment=HTTP_PROXY=http://127.0.0.1:18080
+Environment=NO_PROXY=127.0.0.1,localhost
+ExecStart=/usr/bin/php artisan contacts:first-round-run --execute --no-interaction
+TimeoutStartSec=45min
+UMask=0077
+Nice=10

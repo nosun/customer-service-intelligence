@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -15,12 +16,12 @@ return new class extends Migration
             $table->string('provider')->default('minimax');
             $table->string('model');
             $table->string('prompt_version');
-            $table->json('intents')->default('[]');
-            $table->json('knowledge_article_ids')->default('[]');
-            $table->json('facts')->default('[]');
-            $table->json('fact_sources')->default('[]');
-            $table->json('missing_facts')->default('[]');
-            $table->json('safety_flags')->default('[]');
+            $table->json('intents')->default(new Expression("('[]')"));
+            $table->json('knowledge_article_ids')->default(new Expression("('[]')"));
+            $table->json('facts')->default(new Expression("('[]')"));
+            $table->json('fact_sources')->default(new Expression("('[]')"));
+            $table->json('missing_facts')->default(new Expression("('[]')"));
+            $table->json('safety_flags')->default(new Expression("('[]')"));
             $table->string('customer_language')->nullable();
             $table->longText('answer_en')->nullable();
             $table->longText('answer_localized')->nullable();

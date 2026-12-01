@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -53,14 +54,14 @@ return new class extends Migration
             $table->string('problem_type')->nullable()->index();
             $table->string('scenario_key')->nullable()->index();
             $table->text('request_summary');
-            $table->json('observed_facts')->default('[]');
-            $table->json('missing_facts')->default('[]');
+            $table->json('observed_facts')->default(new Expression("('[]')"));
+            $table->json('missing_facts')->default(new Expression("('[]')"));
             $table->string('observed_decision')->default('unknown')->index();
             $table->text('observed_action')->nullable();
             $table->text('stated_reason')->nullable();
             $table->text('observed_outcome')->nullable();
             $table->boolean('is_exception')->default(false)->index();
-            $table->json('uncertainties')->default('[]');
+            $table->json('uncertainties')->default(new Expression("('[]')"));
             $table->decimal('extraction_confidence', 5, 4)->default(0);
             $table->string('review_status')->default('candidate')->index();
             $table->string('extractor_version');

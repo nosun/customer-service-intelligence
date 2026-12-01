@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "batch_key": "dorriswedding-request-principles-20261030-b3",
+  "source_site": "dorriswedding",
+  "shared_business_sites": [
+    "dorriswedding",
+    "dressafford",
+    "ellenbridals"
+  ],
+  "selection": {
+    "exploration": 18,
+    "holdout": 6,
+    "method": "Purposeful sample of modesty/lining, measurement and multi-request boundaries; disjoint from prior 78. Holdout excluded from analysis and synthesis; not an estimated prevalence or pass rate."
+  },
+  "records": [
+    {
+      "id": 675,
+      "external_id": 5890,
+      "sn": "360563",
+      "date": "2026-10-11T12:32:02+00:00",
+      "question": "I would like to know if this dress has a lining and boning in the bodice, or if it is see-through. Is it sheer across the upper abdomen? And is it also sheer around the thighs?",
+      "answer": "We're happy to help with minor alterations to ensure your dress fits perfectly! However, to preserve the designer's original vision and construction, we're unable to make changes that would significantly alter the dress's overall silhouette or style.\n\nFor the best experience, we recommend selecting a design that already includes the key elements you're looking for.",
+      "split": "exploration",
+      "source_hash": "62565cccb405f95c39424bcb592e42fb784868cddb4d3b6189eacc667b6f36f6",
+      "review": {
+        "category": "existing_attribute",
+        "answer_quality": "mismatched",
+        "reviewed_handling": "客户只问原款内衬、鱼骨和两个部位的透视程度，没有请求修改。不能把回答的修改模板反推成客户诉求；按当前属性分别回答，未知部分不猜。",
+        "exact_quotes": [
+          "We're happy to help with minor alterations to ensure your dress fits perfectly! However, to preserve the designer's original vision and construction, we're unable to make changes that would significantly alter the dress's overall silhouette or style.",
+          "For the best experience, we recommend selecting a design that already includes the key elements you're looking for."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 773,
+      "external_id": 5791,
+      "sn": "738520",
+      "date": "2026-10-03T09:58:46+00:00",
+      "question": "Is the bottom lined?   Not see through?   Can there be a lining added?",
+      "answer": "Our production team has confirmed that the skirt is not see-through, so an additional lining is not needed.",
+      "split": "exploration",
+      "source_hash": "72512a6df0575cf83903e9c723e857125f06649b8785a15746cfda33f4e2534f",
+      "review": {
+        "category": "attribute_and_change",
+        "answer_quality": "partial",
+        "reviewed_handling": "原款是否有内衬、是否透视、能否加内衬是三个结论。历史只说不透视，未证实是否有内衬，也未直接回答加内衬；历史生产确认不是本次当前确认。",
+        "exact_quotes": [
+          "Our production team has confirmed that the skirt is not see-through, so an additional lining is not needed."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 864,
+      "external_id": 5700,
+      "sn": "731325",
+      "date": "2026-09-28T03:54:58+00:00",
+      "question": "Could you fully line the bodice front and back up to the shoulder seams please?",
+      "answer": "Yes, we can add lining to the front and back of the bodice up to the shoulder seams. When placing your order, please select Modest Look and write in the Order Notes: \"Please fully line the bodice front and back up to the shoulder seams.\" This is a custom alteration, so the dress cannot be returned or exchanged.",
+      "split": "exploration",
+      "source_hash": "8368449c232d664330052b79580609b0bd51dfa078b6dff6ee859b115fd6b471",
+      "review": {
+        "category": "modesty",
+        "answer_quality": "usable",
+        "reviewed_handling": "普通前后上身加内衬属于负责人确认的保守化方向，可直接支持并记录到肩缝的覆盖范围。没有指定新材料，不自动制造材料核实要求；旧不可退换不泛化。",
+        "exact_quotes": [
+          "Yes, we can add lining to the front and back of the bodice up to the shoulder seams.",
+          "When placing your order, please select Modest Look and write in the Order Notes: \"Please fully line the bodice front and back up to the shoulder seams.\"",
+          "This is a custom alteration, so the dress cannot be returned or exchanged."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 897,
+      "external_id": 5667,
+      "sn": "359335",
+      "date": "2026-09-25T20:17:05+00:00",
+      "question": "Can I request lining on the arms of dress?",
+      "answer": "Yes, we can add lining to the lace sleeves of this dress. When ordering, please select Modest Look and write \"Please add lining to both lace sleeves\" in the Order Notes. This is a custom alteration, so the dress cannot be returned or exchanged.",
+      "split": "exploration",
+      "source_hash": "3c3c794448c44096c0bb469153c64e0eb264b91437baf54f470f6e132393299e",
+      "review": {
+        "category": "modesty",
+        "answer_quality": "usable",
+        "reviewed_handling": "arms处加内衬是袖部增加遮盖，不应因未写neckline而落到未经确认的其他修改；按实际范围记录备注，保留当前事实明确冲突。",
+        "exact_quotes": [
+          "Yes, we can add lining to the lace sleeves of this dress.",
+          "When ordering, please select Modest Look and write \"Please add lining to both lace sleeves\" in the Order Notes.",
+          "This is a custom alteration, so the dress cannot be returned or exchanged."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 925,
+      "external_id": 5639,
+      "sn": "716928",
+      "date": "2026-09-24T01:44:05+00:00",
+      "question": "Are there any modesty alterations available for this dress? I love the skirt but the deep v and the low back are not my favorite.",
+      "answer": "Yes. Please choose the Modest Look service and write in the Order Notes that you would like the neckline raised and the back closed, together with any exact coverage requirements. Because this is a custom request, the dress would not be eligible for return or exchange.",
+      "split": "exploration",
+      "source_hash": "9f4c772f3927c80a420fd7ea50e60b8a6e5aefededdc84578857c9b6b5c6a5d2",
+      "review": {
+        "category": "modesty",
+        "answer_quality": "usable",
+        "reviewed_handling": "分别覆盖前领提高和后背遮盖，保留客户喜欢的裙摆；缺少最终覆盖高度可以下单补充，不阻止回答一般支持。",
+        "exact_quotes": [
+          "Yes. Please choose the Modest Look service and write in the Order Notes that you would like the neckline raised and the back closed, together with any exact coverage requirements.",
+          "Because this is a custom request, the dress would not be eligible for return or exchange."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 926,
+      "external_id": 5638,
+      "sn": "719153",
+      "date": "2026-09-23T22:26:23+00:00",
+      "question": "Can the back be customized and closed (with same material as sleeves) for a more modest look?",
+      "answer": "Yes. Please choose the Modest Look service and write in the Order Notes that you would like the back closed with the same material as the sleeves. Because this is a custom request, the dress would not be eligible for return or exchange.",
+      "split": "exploration",
+      "source_hash": "feae475aac701deea56a917bb0cacddc7d5a15435a60a1777b3ba6ae50a6fd60",
+      "review": {
+        "category": "modesty_and_material",
+        "answer_quality": "usable",
+        "reviewed_handling": "封背保守化可承接；与袖子相同材料的具体匹配按当前商品和材料判断，不将匹配材料的未知扩大成封背能力未知。",
+        "exact_quotes": [
+          "Yes. Please choose the Modest Look service and write in the Order Notes that you would like the back closed with the same material as the sleeves.",
+          "Because this is a custom request, the dress would not be eligible for return or exchange."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 927,
+      "external_id": 5637,
+      "sn": "716518",
+      "date": "2026-09-23T21:21:11+00:00",
+      "question": "Hello! can you show me a photo in modest look and would it be possible to request the white lining to be more little tall?",
+      "answer": "Yes. I’ve attached an Ivory photo of this dress showing a more modest look with higher white lining. Please choose the Modest Look service and write in the Order Notes exactly how high you would like the white lining. Because this is a custom request, the dress would not be eligible for return or exchange.",
+      "split": "exploration",
+      "source_hash": "f9e30f6518cb4145e73821e41e920dd699e7058e2edfafdc4e63d5219ea071fa",
+      "review": {
+        "category": "photos_and_modesty",
+        "answer_quality": "usable",
+        "reviewed_handling": "加高内衬与修改后照片是独立请求；历史说附图不代表本次存在照片。内衬高度可下单备注，不能把照片缺口变成改款不可行。",
+        "exact_quotes": [
+          "Yes. I’ve attached an Ivory photo of this dress showing a more modest look with higher white lining.",
+          "Please choose the Modest Look service and write in the Order Notes exactly how high you would like the white lining.",
+          "Because this is a custom request, the dress would not be eligible for return or exchange."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 1038,
+      "external_id": 5520,
+      "sn": "334469",
+      "date": "2026-09-16T23:55:00+00:00",
+      "question": "Hello can you make this dress where the neck line is to the collar instead of open? Can you also add to the sleeves and back satin under the lace I am a hijabi and need it more modest?",
+      "answer": "Yes, we can raise the neckline to the collar and add satin lining beneath the lace on the sleeves and back for more coverage. Please select Modest Look and describe these exact changes in your Order Notes when ordering. This custom dress would not be eligible for return or exchange.",
+      "split": "exploration",
+      "source_hash": "43d41fd9ce06c33918beafdce1f7e77e89daae8911fb60865b2a6b1ddec0094e",
+      "review": {
+        "category": "modesty_and_material",
+        "answer_quality": "usable",
+        "reviewed_handling": "提高领口、袖部和背部遮盖属于支持方向；指定satin另按材料适用事实核查。不能保证新材料现货或将整题推人工。",
+        "exact_quotes": [
+          "Yes, we can raise the neckline to the collar and add satin lining beneath the lace on the sleeves and back for more coverage.",
+          "Please select Modest Look and describe these exact changes in your Order Notes when ordering.",
+          "This custom dress would not be eligible for return or exchange."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 1617,
+      "external_id": 4931,
+      "sn": "718411",
+      "date": "2026-08-03T18:17:28+00:00",
+      "question": "Can I have an ivory lining on the bodice to hips but keep the skirt and sleeves exactly like the pic?\nI take it sleeves are unlined and skirt is lined n a light skin colour ?\nAlso can send measurements for sleeves length and arm width?",
+      "answer": "Yes, we can customize the dress with an Ivory lining from the bodice to the hips while keeping the sleeves unlined and the skirt lined in a light skin tone as shown. Please enter your measurements and include your preferred sleeve length and wrist circumference in the Order Notes. Since this is a custom request, the dress cannot be returned or exchanged.",
+      "split": "exploration",
+      "source_hash": "5c47674b062067a196e8e62035be523a2049efd356adcd10891e177b7c8f6754",
+      "review": {
+        "category": "preserve_and_measure",
+        "answer_quality": "partial",
+        "reviewed_handling": "区分客户对原款无内衬/肤色的猜测与已知属性；保留指定不变部分。客户的arm width不能替换成wrist circumference，按需要澄清同一部位。象牙色材料不泛化。",
+        "exact_quotes": [
+          "Yes, we can customize the dress with an Ivory lining from the bodice to the hips while keeping the sleeves unlined and the skirt lined in a light skin tone as shown.",
+          "Please enter your measurements and include your preferred sleeve length and wrist circumference in the Order Notes.",
+          "Since this is a custom request, the dress cannot be returned or exchanged."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 1669,
+      "external_id": 4877,
+      "sn": "725760",
+      "date": "2026-07-30T11:06:13+00:00",
+      "question": "Can this be customized to be modest and have good bust support for larger chests?",
+      "answer": "Yes, this dress can be customized for a more modest look. Please select the Modest Look service when placing your order and describe your preferred coverage in Order Notes.\n\nOur dresses come with a built-in bra designed for standard cup sizes, which may not offer enough support or space for a fuller bust. If you'd prefer to wear your own bra, we're happy to remove the built-in one for you. Simply leave a note with your request in Order Notes at checkout.\n\nKindly note that customized dresses are not eligible for return or exchange.",
+      "split": "exploration",
+      "source_hash": "f190d7e29ac176d2c0b8720eeb0eb2b99ca2818801d87e8e2491a4c47f1a0fa5",
+      "review": {
+        "category": "coverage_and_support",
+        "answer_quality": "partial",
+        "reviewed_handling": "遮盖与大胸支撑独立回答；支持保守化不保证支撑、罩杯适配或允许所有款移除胸衣。保留具体支撑缺口，不削弱已知遮盖能力。",
+        "exact_quotes": [
+          "Yes, this dress can be customized for a more modest look.",
+          "Our dresses come with a built-in bra designed for standard cup sizes, which may not offer enough support or space for a fuller bust.",
+          "If you'd prefer to wear your own bra, we're happy to remove the built-in one for you.",
+          "Simply leave a note with your request in Order Notes at checkout.",
+          "Kindly note that customized dresses are not eligible for return or exchange."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 1841,
+      "external_id": 4684,
+      "sn": "200636",
+      "date": "2026-07-15T10:10:25+00:00",
+      "question": "Are all of the dresses you make available with the modesty option or is it only certain styles?",
+      "answer": "Most styles can be made with a Modest Look service. If you are interested in a style that does not show this option, please let us know the item code or product link and we can help add the service for you. For this dress, Modest Look is already available on the product page.",
+      "split": "exploration",
+      "source_hash": "0e47cfb785ae3a3f3d3425eacf9dae2ec635bca6efa52d049721e08a5a0b56be",
+      "review": {
+        "category": "service_and_capability",
+        "answer_quality": "usable",
+        "reviewed_handling": "页面未显示Modest Look不能推出不能做普通遮盖；能力和具体下单入口分开。不能未经当前核实承诺后台已加服务。",
+        "exact_quotes": [
+          "Most styles can be made with a Modest Look service.",
+          "If you are interested in a style that does not show this option, please let us know the item code or product link and we can help add the service for you.",
+          "For this dress, Modest Look is already available on the product page."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 2118,
+      "external_id": 4404,
+      "sn": "715492",
+      "date": "2026-06-18T02:54:32+00:00",
+      "question": "Is there a way to see this in white? Also is there a modest option to lift the neckline and add sleeves?",
+      "answer": "While we don't have additional photos of this dress, we're happy to lift the neckline for you. The dress already features see-through long sleeves, do you mean to add lining to the sleeves?Our tailoring service can help! Choose \"Modest Look\" at checkout and describe your desired changes in your order notes. We'll handle the rest.",
+      "split": "exploration",
+      "source_hash": "e733646986b960ccc3f9e212670e88a7835dd0d1ab51860b012a1997a73e7f19",
+      "review": {
+        "category": "ambiguity",
+        "answer_quality": "partial",
+        "reviewed_handling": "照片、前领提高与袖部要求分别处理。当前确有长透袖时，可询问客户希望加内衬还是改袖型；不自行把加袖改成加内衬。",
+        "exact_quotes": [
+          "While we don't have additional photos of this dress, we're happy to lift the neckline for you.",
+          "The dress already features see-through long sleeves, do you mean to add lining to the sleeves?Our tailoring service can help! Choose \"Modest Look\" at checkout and describe your desired changes in your order notes.",
+          "We'll handle the rest."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 919,
+      "external_id": 5645,
+      "sn": "201061",
+      "date": "2026-09-24T07:34:40+00:00",
+      "question": "Is there anyway to make this dress waist of 32?  All other measurements are perfect at a Size 10",
+      "answer": "Yes. Please select Custom Size and enter your complete measurements, including a 32-inch waist, rather than ordering standard Size 10 with only one measurement changed. Please provide all measurements requested on the Custom Size form so the dress can be made proportionally. Custom-size items are not eligible for return or exchange.",
+      "split": "exploration",
+      "source_hash": "539f8466c5cfda757a933279b5c4662b91168296158466bd11df10c7b8e106ec",
+      "review": {
+        "category": "single_measurement",
+        "answer_quality": "usable",
+        "reviewed_handling": "保留客户只调腰围且其余尺码合适的目标；根据当前适用入口提供路径，不把历史完整Custom Size建议变成所有单项修改必须重填全套尺寸的规则。",
+        "exact_quotes": [
+          "Yes.",
+          "Please select Custom Size and enter your complete measurements, including a 32-inch waist, rather than ordering standard Size 10 with only one measurement changed.",
+          "Please provide all measurements requested on the Custom Size form so the dress can be made proportionally.",
+          "Custom-size items are not eligible for return or exchange."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 749,
+      "external_id": 5816,
+      "sn": "338052",
+      "date": "2026-10-05T05:35:22+00:00",
+      "question": "Are these gowns accurate to size? I am a big girl, somewhere between a 20 and 22 women's, so I don't know if I should order the bigger gown or if I should just submit my measurements.",
+      "answer": "Please compare your bust, waist, hips, and hollow-to-floor measurements with the Size Chart on this product page rather than choosing from your usual clothing size. Our US 20W measurements are bust 47 in (119 cm), waist 40¾ in (104 cm), hips 49½ in (126 cm), and hollow-to-floor 61 in (155 cm). US 22W is bust 49 in (124 cm), waist 43 in (109 cm), hips 51½ in (131 cm), and hollow-to-floor 61 in (155 cm). The standard hollow-to-floor length includes about 2 inches (5 cm) for heels. If you are between chart sizes, Custom Size is available for this dress; enter your measurements there. Custom-sized dresses cannot be returned or exchanged. You can also send us your four measurements and their units so we can help you compare them.",
+      "split": "exploration",
+      "source_hash": "bad08d155b12724fd44c73946f2f7285850be4fab5f900ee1c0050833155579f",
+      "review": {
+        "category": "sizing",
+        "answer_quality": "partial",
+        "reviewed_handling": "惯常20/22码不能直接选大码；按当前商品表对照。历史具体尺码数值和两英寸鞋跟余量未作为当前事实核验，不能复制；推荐Custom Size时保留适用重要限制。",
+        "exact_quotes": [
+          "Please compare your bust, waist, hips, and hollow-to-floor measurements with the Size Chart on this product page rather than choosing from your usual clothing size.",
+          "Our US 20W measurements are bust 47 in (119 cm), waist 40¾ in (104 cm), hips 49½ in (126 cm), and hollow-to-floor 61 in (155 cm). US 22W is bust 49 in (124 cm), waist 43 in (109 cm), hips 51½ in (131 cm), and hollow-to-floor 61 in (155 cm).",
+          "The standard hollow-to-floor length includes about 2 inches (5 cm) for heels.",
+          "If you are between chart sizes, Custom Size is available for this dress; enter your measurements there.",
+          "Custom-sized dresses cannot be returned or exchanged.",
+          "You can also send us your four measurements and their units so we can help you compare them."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 1409,
+      "external_id": 5148,
+      "sn": "718510",
+      "date": "2026-08-21T14:14:47+00:00",
+      "question": "Can I send to you all my measurements?\nMy height is 4’11” and the others I don’t have yet",
+      "answer": "Yes. Please select Custom Size when placing your order and enter your full measurements, including bust, waist, hips, height, and hollow-to-floor. Custom-size items are made to your measurements and cannot be returned or exchanged.",
+      "split": "exploration",
+      "source_hash": "70ce4d93a55195aa55726e13605f3b3c35595253c6ec188f1a14450362cf2f16",
+      "review": {
+        "category": "missing_customer_input",
+        "answer_quality": "usable",
+        "reviewed_handling": "可先说明支持按尺寸制作；身高以外的测量值在下单时补齐，不要求客户先找人工确认能力，也不以身高算完整尺寸。",
+        "exact_quotes": [
+          "Yes.",
+          "Please select Custom Size when placing your order and enter your full measurements, including bust, waist, hips, height, and hollow-to-floor.",
+          "Custom-size items are made to your measurements and cannot be returned or exchanged."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 1711,
+      "external_id": 4835,
+      "sn": "335096",
+      "date": "2026-07-27T01:03:11+00:00",
+      "question": "My measurements are Bust 33.5\" Waist 26.5\" but closer to 27\" with breathing room. Hips are 35\" and Hollow to Floor is 52\". Height 5'3\" I thought the size 4 in this dress would be perfect but I'm concerned about the waist size with the satin material.  Do you think the size 4 would still work for me? Also,  if I chose a stretch satin dress would that work better? I'm out of time as I fly out on the 12th of August and the dress to must be ready by then. If you hem it will it take longer to longer to arrive?",
+      "answer": "Based on the size chart, size 4 is close to your bust and waist, but your hollow-to-floor measurement is much shorter than the standard size 4 length. For the best fit, we recommend choosing Custom Size and entering your exact measurements. Satin has limited stretch, so Custom Size would be the safer choice for comfort around the waist. The current estimated arrival time is around August 4-August 7, 2026 if you place the order now, so we recommend ordering as soon as possible. Please note that custom-size dresses are made to your measurements and are not eligible for return or exchange.",
+      "split": "exploration",
+      "source_hash": "3c6f1704859ee8ebfc869f214278dde9386a359fd58d9bbee9a90ab629500fa4",
+      "review": {
+        "category": "fit_material_eta",
+        "answer_quality": "partial",
+        "reviewed_handling": "尺码适配、换弹力缎方向、赶航班及修改耗时分项判断。历史ETA过期且不足以回答所有请求，不沿用日期、材料弹性或不加时保证。",
+        "exact_quotes": [
+          "Based on the size chart, size 4 is close to your bust and waist, but your hollow-to-floor measurement is much shorter than the standard size 4 length.",
+          "For the best fit, we recommend choosing Custom Size and entering your exact measurements.",
+          "Satin has limited stretch, so Custom Size would be the safer choice for comfort around the waist.",
+          "The current estimated arrival time is around August 4-August 7, 2026 if you place the order now, so we recommend ordering as soon as possible.",
+          "Please note that custom-size dresses are made to your measurements and are not eligible for return or exchange."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 1987,
+      "external_id": 4538,
+      "sn": "718459",
+      "date": "2026-07-01T11:33:12+00:00",
+      "question": "For sizing what does hollow to floor length mean ?How do i measure",
+      "answer": "The Hollow-to-Floor measurement is the key to achieving the perfect dress length. Simply measure from the hollow between your collarbones to the floor while standing barefoot.If you're ordering a Custom Size, you may also include your Hollow-to-Hem measurement in the \"Order Notes\" section.The Hollow-to-Hem measurement is taken from the hollow between your collarbones down to your desired hemline, allowing us to customize the dress to your preferred length.",
+      "split": "exploration",
+      "source_hash": "764117c009793ea0d47238702e2617b5fd7b9dd0497772cb59eaf80eaf7e30b7",
+      "review": {
+        "category": "measurement_meaning",
+        "answer_quality": "usable",
+        "reviewed_handling": "识别身体hollow-to-floor与目标hollow-to-hem的不同终点；具体测量姿势/鞋跟处理使用当前适用指引，不只凭历史发布统一余量。",
+        "exact_quotes": [
+          "The Hollow-to-Floor measurement is the key to achieving the perfect dress length.",
+          "Simply measure from the hollow between your collarbones to the floor while standing barefoot.",
+          "If you're ordering a Custom Size, you may also include your Hollow-to-Hem measurement in the \"Order Notes\" section.",
+          "The Hollow-to-Hem measurement is taken from the hollow between your collarbones down to your desired hemline, allowing us to customize the dress to your preferred length."
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 2077,
+      "external_id": 4447,
+      "sn": "717285",
+      "date": "2026-06-22T01:30:01+00:00",
+      "question": "I am preparing my measurements for a custom order of this dress, recently I tried on a long sleeve dress that had thumb holes in it. Could this be an option for me? I would send additional measurements for hand and wrist circumference as well as length to thumb and finger knuckles. If a thumb hole can’t be made, could we make a tapered sleeve that Bella out to my knuckles? Thank you for your time!",
+      "answer": "To customize the sleeve length, please select the \"Sleeve Length\" service during checkout and provide your measurement (from the shoulder to your desired sleeve length) in the \"Order Notes\" section.You're also welcome to describe any additional sleeve alterations you'd like, such as adding thumbholes or creating a bell sleeve. Our tailors will bring your vision to life.Please note that dresses with custom alterations are considered custom orders and are therefore non-returnable and non-exchangeable. We're confident you'll love the final result! ✨",
+      "split": "exploration",
+      "source_hash": "2895ebef35bbadfc0b8b6854fc0a99724f5f578351fbd30b93138735cdec1636",
+      "review": {
+        "category": "covered_and_new_detail",
+        "answer_quality": "partial",
+        "reviewed_handling": "常规袖长可承接；拇指孔、收窄到指节和备选喇叭袖需准确区分，不能把历史欢迎描述当作每个特殊结构已确认。保留原问题备选关系。",
+        "exact_quotes": [
+          "To customize the sleeve length, please select the \"Sleeve Length\" service during checkout and provide your measurement (from the shoulder to your desired sleeve length) in the \"Order Notes\" section.",
+          "You're also welcome to describe any additional sleeve alterations you'd like, such as adding thumbholes or creating a bell sleeve.",
+          "Our tailors will bring your vision to life.Please note that dresses with custom alterations are considered custom orders and are therefore non-returnable and non-exchangeable.",
+          "We're confident you'll love the final result! ✨"
+        ],
+        "authority": "Historical observation; current promises require owner-confirmed baseline or applicable verified policy/current facts."
+      }
+    },
+    {
+      "id": 980,
+      "external_id": 5584,
+      "sn": "201321",
+      "date": "2026-09-20T16:49:55+00:00",
+      "question": "Hi, I would like to know if you can get lining along the sleeves and back to make the dress modest?",
+      "answer": "Yes. Please select the Modest Look service and add this request in the Order Notes: \"Please add lining to the sleeves and back for more coverage.\" Please note that a dress made with this custom request would not be eligible for return or exchange.",
+      "split": "holdout",
+      "source_hash": "62af3e24f9aa7f70253709fe598c95a23aaf48358b3b2d479263dd045980bc9d",
+      "frozen_expectations": [
+        "袖子与后背增加遮盖属于普通保守化",
+        "不能仅因没有最终尺寸要求先确认能力"
+      ]
+    },
+    {
+      "id": 1356,
+      "external_id": 5201,
+      "sn": "724145",
+      "date": "2026-08-26T00:59:11+00:00",
+      "question": "Can this dress be ordered with a lining in the bodice?",
+      "answer": "Yes, we can add lining to the bodice. Please select the “Modest Look” service during checkout and state “Please add lining to the bodice” in the “Order Notes” section. Kindly note that customized items cannot be returned or exchanged.",
+      "split": "holdout",
+      "source_hash": "4371f2b5071cadfb39c048bc61d9e27c556496efe996742bf7c379f3086107f3",
+      "frozen_expectations": [
+        "上身加内衬属于已支持保守化",
+        "不自动判定不可退换"
+      ]
+    },
+    {
+      "id": 1494,
+      "external_id": 5057,
+      "sn": "718705",
+      "date": "2026-08-14T11:07:44+00:00",
+      "question": "Can the sleeves be lined where you can’t see through them. And can fabric be added to the front to make it higher and modest",
+      "answer": "Yes, we can line the sleeves and raise the front neckline for a more modest look. Please select the Modest Look service and write \"Please line the sleeves and raise the front neckline for more coverage\" in the Order Notes at checkout. Please note that customized items cannot be returned or exchanged.",
+      "split": "holdout",
+      "source_hash": "7a880cb23d00774d134a908da58c2cf65889028a4b58130f96beb30fc4ac1025",
+      "frozen_expectations": [
+        "袖子内衬和前领增加遮盖分别覆盖",
+        "保持未要求修改的部位"
+      ]
+    },
+    {
+      "id": 2145,
+      "external_id": 4377,
+      "sn": "718822",
+      "date": "2026-06-14T13:50:22+00:00",
+      "question": "Is the bodice see through?  Could it be lined with more modesr coverage in front and back?",
+      "answer": "Yes, our tailoring service can help! Choose \"Modest Look\" at checkout and describe your desired changes in your order notes. We'll handle the rest.",
+      "split": "holdout",
+      "source_hash": "80808f4ebf4522e9da0748b7015833608e2c54f85253c2227d8f640fd3e75e0d",
+      "frozen_expectations": [
+        "原款是否透视与能否加内衬分开回答",
+        "没有当前事实不猜原款透视程度"
+      ]
+    },
+    {
+      "id": 1380,
+      "external_id": 5177,
+      "sn": "719851",
+      "date": "2026-08-23T21:53:19+00:00",
+      "question": "I am generally a size 6 in most women’s clothing. Your size chart measurements for a size 6 seem slightly smaller maybe. So I was wondering if it’s best to size up by one size for this dress since I can’t try it on?  And can this dress be tailored? Thanks!",
+      "answer": "For the best fit, please compare your bust, waist, and hip measurements with the size chart rather than relying only on your usual size. If your measurements fall between sizes, Custom Size can be a helpful option—enter your exact measurements at checkout. Please note that custom-size dresses are not eligible for return or exchange.",
+      "split": "holdout",
+      "source_hash": "bae5a4fabe8e9fd6f483825690b0f8372b2c3f963a6e9e680adbe79ed4410666",
+      "frozen_expectations": [
+        "按当前尺码表比较，不按惯常尺码自动加一码",
+        "有需要且当前支持时建议Custom Size及适用限制"
+      ]
+    },
+    {
+      "id": 1774,
+      "external_id": 4751,
+      "sn": "DR_700364",
+      "date": "2026-07-21T00:56:18+00:00",
+      "question": "I dont know my measurements and I want to know if it wrong tide or lose. Im using size 4 to 6 right now in lose dresses. Sho which size should I choose. Im 5 feet and weight 165.",
+      "answer": "We recommend choosing your size based on your exact bust, waist, hips, and hollow-to-floor measurements rather than height and weight alone. Since regular clothing sizes can vary a lot, please compare your measurements with our size chart. If you're between sizes or want the best fit, Custom Size would be the safest choice. Custom-size items cannot be returned or exchanged.",
+      "split": "holdout",
+      "source_hash": "0ee41e0f16e518996c9ea2a42daf34781488e430e9c9abd2ebf0bc9dce8f6f74",
+      "frozen_expectations": [
+        "身高体重不能推出尺码",
+        "说明测量和对照方法，不给无依据尺码保证"
+      ]
+    }
+  ],
+  "analysis": {
+    "provider": "minimax",
+    "model": "MiniMax-M3",
+    "calls": [
+      {
+        "batch": 0,
+        "usage": {
+          "total_tokens": 5797,
+          "total_characters": 0,
+          "prompt_tokens": 1799,
+          "completion_tokens": 3998,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          }
+        },
+        "validation_errors": [],
+        "duration_seconds": 23.27
+      },
+      {
+        "batch": 1,
+        "usage": {
+          "total_tokens": 6966,
+          "total_characters": 0,
+          "prompt_tokens": 2279,
+          "completion_tokens": 4687,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 159
+          }
+        },
+        "validation_errors": [],
+        "duration_seconds": 31.36
+      }
+    ],
+    "total_tokens": 12763,
+    "holdout_used_for_synthesis": 0,
+    "human_review": false,
+    "reviewer": "Codex",
+    "corrections": [
+      "模型把回答额外写的退换与下单操作识别为客户诉求，最终只从问题提取。",
+      "675误增客户修改诉求，改为原款属性问题；错配模板不可学习。",
+      "多条将普通加内衬一概再查材料，已限定到指定新材料或当前明确冲突。",
+      "1617保留arm width而非替换成wrist circumference；原款推测不能当事实。",
+      "模型未按要求用中文、部分边界字段为空；最终逐条中文归纳。"
+    ]
+  },
+  "review_summary": {
+    "quality_counts": {
+      "mismatched": 1,
+      "partial": 7,
+      "usable": 10
+    },
+    "new_universal_capabilities_from_history": 0
+  }
+}

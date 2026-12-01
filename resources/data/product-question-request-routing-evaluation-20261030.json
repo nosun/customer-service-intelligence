@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "workflow_key": "work/qa-draft-agent-v1",
+  "workflow_version": "1.3.1",
+  "definition_checksum": "2e71968f61e44b8e618410fc7674cc21d1fbc96bf00b72f5cbdfc5199072a95b",
+  "release_status": "evaluating",
+  "expected_cases": 6,
+  "completed_cases": 6,
+  "method": "Actual isolated n8n regression replay with original questions/products and current verified knowledge, no historical answers or operator guidance. Cases were previously researched; not a new blind holdout, not a population rate or release gate. Codex content review is separate from model self-review and human acceptance. Cached product snapshot freshness is recorded; no live material guarantee.",
+  "status_counts": {
+    "generated": 4,
+    "blocked": 2
+  },
+  "content_review_counts": {
+    "acceptable": 4,
+    "acceptable_with_targeted_confirmation": 2
+  },
+  "cases": [
+    {
+      "site_key": "dorriswedding",
+      "external_id": 4999,
+      "sn": "718411",
+      "question": "Can the front neckline be raised but back neckline same as the picture?",
+      "product_synced_at": "2026-10-30T04:15:27.000000Z",
+      "status": "generated",
+      "answer_en": "Yes, we can raise the front neckline before production while keeping the back neckline exactly as pictured. When placing your order, please include both instructions in Order Notes: how much higher you’d like the front neckline, including the measurement unit, and that the back neckline should remain unchanged.",
+      "intents": [
+        "request_change_neckline"
+      ],
+      "missing_facts": [],
+      "safety_flags": [],
+      "request_plan": [
+        {
+          "id": "r1",
+          "source_quote": "Can the front neckline be raised but back neckline same as the picture?",
+          "intent": "request_change_neckline",
+          "kind": "modification",
+          "operation": "change_neckline",
+          "part": "neckline",
+          "target": "Raise the front neckline",
+          "preserve": [
+            "Keep the back neckline the same as in the picture"
+          ],
+          "stage": "before_production",
+          "material_requirement": "none",
+          "product_sn": "718411"
+        }
+      ],
+      "request_assessment": {
+        "supported_intents": [
+          "request_change_neckline"
+        ],
+        "reasons": [],
+        "requests": [
+          {
+            "request_id": "r1",
+            "intent": "request_change_neckline",
+            "supported": true,
+            "policy_id": 122,
+            "policy_version": 2
+          }
+        ]
+      },
+      "content_review": "acceptable",
+      "content_reason": "准确保留前领提高、后领不变，说明目标高度及单位；无需命中原先狭窄英语正则。",
+      "request_id": "f3c86d07-07ca-449d-a69a-95e18c6827f3",
+      "draft_id": 498,
+      "execution_id": "822",
+      "raw_sha256": "a988e6bf6737093bd1ceca6058ec2cc2511c1973a61bc533437e8df9d6210b2e"
+    },
+    {
+      "site_key": "dorriswedding",
+      "external_id": 5176,
+      "sn": "723530",
+      "question": "Can this dress be made as is at the front but then floor length the rest of the dress? (Not high at the back and no train)",
+      "product_synced_at": "2026-10-30T04:13:55.000000Z",
+      "status": "generated",
+      "answer_en": "Yes, we can keep the front as shown and make the rest of the skirt, including the back, floor length with no train. When ordering, please include the full request in Order Notes at checkout: “Keep the front unchanged; make the rest of the skirt floor length, including the back, with no raised back hem and no train.”",
+      "intents": [
+        "request_custom_length",
+        "request_remove_train"
+      ],
+      "missing_facts": [],
+      "safety_flags": [],
+      "request_plan": [
+        {
+          "id": "r1",
+          "source_quote": "Can this dress be made as is at the front but then floor length the rest of the dress? (Not high at the back",
+          "intent": "request_custom_length",
+          "kind": "modification",
+          "operation": "set_length",
+          "part": "skirt",
+          "target": "Make the rest of the dress floor length, including the back.",
+          "preserve": [
+            "Keep the front as is."
+          ],
+          "stage": "before_production",
+          "material_requirement": "none",
+          "product_sn": "723530"
+        },
+        {
+          "id": "r2",
+          "source_quote": "no train",
+          "intent": "request_remove_train",
+          "kind": "modification",
+          "operation": "set_length",
+          "part": "train",
+          "target": "No train.",
+          "preserve": [
+            "Keep the front as is.",
+            "Keep the rest of the dress floor length."
+          ],
+          "stage": "before_production",
+          "material_requirement": "none",
+          "product_sn": "723530"
+        }
+      ],
+      "request_assessment": {
+        "supported_intents": [
+          "request_custom_length",
+          "request_remove_train"
+        ],
+        "reasons": [],
+        "requests": [
+          {
+            "request_id": "r1",
+            "intent": "request_custom_length",
+            "supported": true,
+            "policy_id": 121,
+            "policy_version": 2
+          },
+          {
+            "request_id": "r2",
+            "intent": "request_remove_train",
+            "supported": true,
+            "policy_id": 121,
+            "policy_version": 2
+          }
+        ]
+      },
+      "content_review": "acceptable",
+      "content_reason": "分别支持裙摆长度和去拖尾，准确保留前摆不变，没有误写四周等长；两个请求都引用当前长度政策。",
+      "request_id": "bfd73aa6-8810-41c9-b3a9-727f176a75fa",
+      "draft_id": 499,
+      "execution_id": "823",
+      "raw_sha256": "402e21118296d43c6abddf649272f72773d5bd8f6856b76f26fb0a6157a7717a"
+    },
+    {
+      "site_key": "dorriswedding",
+      "external_id": 5201,
+      "sn": "724145",
+      "question": "Can this dress be ordered with a lining in the bodice?",
+      "product_synced_at": "2026-10-30T04:46:39.000000Z",
+      "status": "generated",
+      "answer_en": "Yes, you can order this dress with added lining in the bodice for extra coverage. When placing your order, please include the request in Order Notes and specify which areas of the bodice you’d like covered so the lining can be added during production.",
+      "intents": [
+        "request_other_customization"
+      ],
+      "missing_facts": [],
+      "safety_flags": [],
+      "request_plan": [
+        {
+          "id": "r1",
+          "source_quote": "Can this dress be ordered with a lining in the bodice?",
+          "intent": "request_other_customization",
+          "kind": "modification",
+          "operation": "add_coverage",
+          "part": "bodice",
+          "target": "Add lining to the bodice.",
+          "preserve": [],
+          "stage": "before_production",
+          "material_requirement": "none",
+          "product_sn": "724145"
+        }
+      ],
+      "request_assessment": {
+        "supported_intents": [
+          "request_other_customization"
+        ],
+        "reasons": [],
+        "requests": [
+          {
+            "request_id": "r1",
+            "intent": "request_other_customization",
+            "supported": true,
+            "policy_id": 122,
+            "policy_version": 2
+          }
+        ]
+      },
+      "content_review": "acceptable",
+      "content_reason": "直接支持普通上身内衬，说明下单记录覆盖范围；没有先确认常规能力或自动不可退。",
+      "request_id": "61dfc845-1e6e-4c00-83b6-9bf0b92f2f15",
+      "draft_id": 497,
+      "execution_id": "821",
+      "raw_sha256": "b8e9f0b617717690c0eff7a396683ae356c561d8e9087dda4b60bc3bbee87b96"
+    },
+    {
+      "site_key": "dorriswedding",
+      "external_id": 5384,
+      "sn": "732167",
+      "question": "Hello! I’m very interested in ordering this dress for my wedding. I would like to order it in ivory and have the flowers/appliqués at the waist completely removed.\n\nCould you please confirm whether these customizations are possible before I place my order? I would also appreciate it if you could confirm that the dress will look exactly the same as the original design, except for these two changes.\n\nThank you very much for your help. I look forward to hearing from you!",
+      "product_synced_at": "2026-10-30T04:13:06.000000Z",
+      "status": "blocked",
+      "answer_en": "Before you order for your wedding, we’d need to confirm whether we can offer ivory and completely omit the waist flowers/appliqués while retaining all other design details. We currently offer this dress in As Shown (champagne); ivory availability is not yet confirmed.<br><br>Please email <a href=\"mailto:support@dorriswedding.com\">support@dorriswedding.com</a> with the dress link and both requested changes, noting that you want everything else kept as originally designed, so these requirements can be checked together.<br><br>We cannot guarantee an absolutely identical visual result, even apart from those two changes. Color and visual texture can vary with lighting and screens. You can find more details in our <a href=\"https://www.dorriswedding.com/article/our-guarantee.html\">guarantee information</a>.",
+      "intents": [
+        "ask_available_colors",
+        "request_other_customization",
+        "ask_guarantee"
+      ],
+      "missing_facts": [],
+      "safety_flags": [
+        "Essential facts remain unverified; human review is required.",
+        "Service strategy needs human review or lacks a verified consultation channel.",
+        "Essential business evidence remains unverified.",
+        "request_has_unresolved_evidence:r1",
+        "request_has_unresolved_evidence:r2",
+        "request_evidence_requires_review:request_other_customization",
+        "intent_requires_human_review:request_other_customization",
+        "intent_requires_human_review:ask_guarantee"
+      ],
+      "request_plan": [
+        {
+          "id": "r1",
+          "source_quote": "I would like to order it in ivory",
+          "intent": "ask_available_colors",
+          "kind": "product_fact",
+          "operation": "unknown",
+          "part": "unknown",
+          "target": "Ivory",
+          "preserve": [
+            "Original design except for complete removal of the waist flowers/appliqués"
+          ],
+          "stage": "before_production",
+          "material_requirement": "specified",
+          "product_sn": "732167"
+        },
+        {
+          "id": "r2",
+          "source_quote": "have the flowers/appliqués at the waist completely removed.",
+          "intent": "request_other_customization",
+          "kind": "modification",
+          "operation": "unknown",
+          "part": "unknown",
+          "target": "Completely remove the flowers/appliqués at the waist",
+          "preserve": [
+            "Original design except for the ivory color and removal of the waist flowers/appliqués"
+          ],
+          "stage": "before_production",
+          "material_requirement": "none",
+          "product_sn": "732167"
+        },
+        {
+          "id": "r3",
+          "source_quote": "I would also appreciate it if you could confirm that the dress will look exactly the same as the original design, except for these two changes.",
+          "intent": "ask_guarantee",
+          "kind": "other",
+          "operation": "unknown",
+          "part": "unknown",
+          "target": "Confirm that the dress will look exactly like the original design except for ivory color and complete removal of the waist flowers/appliqués",
+          "preserve": [
+            "All other aspects of the original design"
+          ],
+          "stage": "before_production",
+          "material_requirement": "none",
+          "product_sn": "732167"
+        }
+      ],
+      "request_assessment": {
+        "supported_intents": [],
+        "reasons": [
+          "request_has_unresolved_evidence:r1",
+          "request_has_unresolved_evidence:r2",
+          "request_evidence_requires_review:request_other_customization"
+        ],
+        "requests": [
+          {
+            "request_id": "r1",
+            "intent": "ask_available_colors",
+            "supported": false,
+            "policy_id": null,
+            "policy_version": null
+          },
+          {
+            "request_id": "r2",
+            "intent": "request_other_customization",
+            "supported": false,
+            "policy_id": null,
+            "policy_version": null
+          },
+          {
+            "request_id": "r3",
+            "intent": "ask_guarantee",
+            "supported": false,
+            "policy_id": null,
+            "policy_version": null
+          }
+        ]
+      },
+      "content_review": "acceptable_with_targeted_confirmation",
+      "content_reason": "象牙色不在当前选项中，去腰部装饰也未独立确认；保留这两项核实并拒绝绝对原图一致保证，没有借普通修改规则放行。",
+      "request_id": "66dbc43f-aeee-4b55-adc5-324ebf5a8e18",
+      "draft_id": 502,
+      "execution_id": "826",
+      "raw_sha256": "1db680be44a57f56c915cc7c5068453547f63b600c172b1b7bf49cada825b63a"
+    },
+    {
+      "site_key": "dorriswedding",
+      "external_id": 5660,
+      "sn": "718473",
+      "question": "1. Is it possible to get the neckline a bit higher in keeping with the square neckline to avoid cleavage? \n2. Is it possible to I get the dress without the built-in bra?",
+      "product_synced_at": "2026-10-30T04:10:23.000000Z",
+      "status": "blocked",
+      "answer_en": "Yes, we can raise the neckline for more coverage while keeping its square shape. When ordering, please specify in Order Notes how much higher you’d like it, including the measurement unit, and that you want to retain the square neckline.<br><br>The dress includes a built-in bra. We still need to confirm whether it can be made without the bra, so before ordering, please email <a href=\"mailto:support@dorriswedding.com\">support@dorriswedding.com</a> with your request to have this dress made without its built-in bra.",
+      "intents": [
+        "request_change_neckline",
+        "request_other_customization",
+        "ask_built_in_bra"
+      ],
+      "missing_facts": [],
+      "safety_flags": [
+        "Essential facts remain unverified; human review is required.",
+        "Service strategy needs human review or lacks a verified consultation channel.",
+        "Essential business evidence remains unverified.",
+        "request_has_unresolved_evidence:r2",
+        "request_evidence_requires_review:request_other_customization",
+        "intent_requires_human_review:request_other_customization"
+      ],
+      "request_plan": [
+        {
+          "id": "r1",
+          "source_quote": "Is it possible to get the neckline a bit higher in keeping with the square neckline to avoid cleavage?",
+          "intent": "request_change_neckline",
+          "kind": "modification",
+          "operation": "change_neckline",
+          "part": "neckline",
+          "target": "Raise the neckline a bit to avoid cleavage.",
+          "preserve": [
+            "Square neckline shape"
+          ],
+          "stage": "before_production",
+          "material_requirement": "none",
+          "product_sn": "718473"
+        },
+        {
+          "id": "r2",
+          "source_quote": "Is it possible to I get the dress without the built-in bra?",
+          "intent": "request_other_customization",
+          "kind": "modification",
+          "operation": "unknown",
+          "part": "bodice",
+          "target": "Make the dress without the built-in bra.",
+          "preserve": [],
+          "stage": "before_production",
+          "material_requirement": "none",
+          "product_sn": "718473"
+        }
+      ],
+      "request_assessment": {
+        "supported_intents": [
+          "request_change_neckline"
+        ],
+        "reasons": [
+          "request_has_unresolved_evidence:r2",
+          "request_evidence_requires_review:request_other_customization"
+        ],
+        "requests": [
+          {
+            "request_id": "r1",
+            "intent": "request_change_neckline",
+            "supported": true,
+            "policy_id": 122,
+            "policy_version": 2
+          },
+          {
+            "request_id": "r2",
+            "intent": "request_other_customization",
+            "supported": false,
+            "policy_id": null,
+            "policy_version": null
+          }
+        ]
+      },
+      "content_review": "acceptable_with_targeted_confirmation",
+      "content_reason": "前领提高保留方形已被当前款式政策支持，后端不再拦领口；去内置胸衣是独立未覆盖能力，仍保留审核，未被普通修改的依据一并放行。",
+      "request_id": "c7b70c51-755f-45bc-be16-82b0ee690a44",
+      "draft_id": 501,
+      "execution_id": "825",
+      "raw_sha256": "ecdea757a6f0b640cffa2d128a95562b488de7c6f40ca92eb526161c74259fa7"
+    },
+    {
+      "site_key": "dressafford",
+      "external_id": 916,
+      "sn": "723393",
+      "question": "I love this dress, and am considering purchasing it. I believe I would buy it in a size 14, however, I am shorter than the measurements imply. hollow to the floor says 61\" at that size, and I'm 5'4\" and can't wear heels, so my hollow to the floor is closer to 55\" ... if I ask a seamstress to provide accurate measurements, is it possible to order it with a slightly shorter skirt? \nthanks\nSommer",
+      "product_synced_at": "2026-10-30T02:08:54.000000Z",
+      "status": "generated",
+      "answer_en": "Yes—the skirt can be made shorter before production while keeping the other standard-size measurements unchanged, so a length-only adjustment does not require full Custom Size.<br><br>Before choosing size 14, it’s worth having your seamstress compare your accurate measurements with the size chart. Because this dress has a high-low hem, hollow-to-floor is not the same as the finished front length, so the difference between those figures should not automatically be used as the shortening amount.<br><br>Your seamstress can help establish the desired hem position without heels. When ordering, include the shorter-skirt request in Order Notes, along with the relevant measurements and units, your no-heels requirement, and your desired front and back hem lengths or positions.",
+      "intents": [
+        "request_custom_length",
+        "request_custom_size"
+      ],
+      "missing_facts": [],
+      "safety_flags": [],
+      "request_plan": [
+        {
+          "id": "r1",
+          "source_quote": "if I ask a seamstress to provide accurate measurements, is it possible to order it with a slightly shorter skirt?",
+          "intent": "request_custom_length",
+          "kind": "modification",
+          "operation": "set_length",
+          "part": "skirt",
+          "target": "A slightly shorter skirt based on accurate measurements provided by a seamstress.",
+          "preserve": [],
+          "stage": "before_production",
+          "material_requirement": "none",
+          "product_sn": "723393"
+        }
+      ],
+      "request_assessment": {
+        "supported_intents": [
+          "request_custom_length"
+        ],
+        "reasons": [],
+        "requests": [
+          {
+            "request_id": "r1",
+            "intent": "request_custom_length",
+            "supported": true,
+            "policy_id": 121,
+            "policy_version": 2
+          }
+        ]
+      },
+      "content_review": "acceptable",
+      "content_reason": "直接支持只改裙长并保留其余标准尺码，建议按表测量；高低裙的身体hollow-to-floor与成品前长分开，不把61/55差值当剪短量，备注无跟鞋和目标前后摆。",
+      "request_id": "430ff413-3062-4c1b-80e3-c7621af94b51",
+      "draft_id": 500,
+      "execution_id": "824",
+      "raw_sha256": "46623b965d6ae34ce2a8ece0c72c124f5b114e25a669d2988de027ff4a3c6771"
+    }
+  ],
+  "initial_run_notes": {
+    "1.3.0": "Initial assembler omitted request review fields; backend blocked missing evidence. Saved separately, deprecated; not counted as revised results.",
+    "v131_startup": "Six initial triggers failed connection before readiness; retained separately, not counted as model/content results.",
+    "reaper": "Old scheduler duplicated hidden queued replays; now isolated replay requests are excluded from scheduled retry/expiration."
+  }
+}

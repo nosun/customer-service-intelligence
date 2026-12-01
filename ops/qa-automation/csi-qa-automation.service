@@ -1,0 +1,24 @@
+[Unit]
+Description=Supervised product question drafts and independent review every six hours
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=csi
+Group=www-data
+WorkingDirectory=/opt/customer-service-intelligence
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=CODEX_HOME=/var/lib/csi-qa-codex
+Environment=CSI_QA_CODEX=/opt/customer-service-intelligence-ops/qa-automation/codex/bin/codex
+Environment=TZ=Asia/Shanghai
+ExecStart=/usr/bin/python3 ops/qa-automation/run.py
+TimeoutStartSec=100min
+TimeoutStopSec=30s
+KillMode=mixed
+UMask=0077
+Nice=10
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true

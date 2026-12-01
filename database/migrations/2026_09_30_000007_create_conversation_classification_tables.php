@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -19,13 +20,13 @@ return new class extends Migration
             $table->unsignedInteger('analyzed_message_count')->default(0);
             $table->unsignedInteger('unknown_message_count')->default(0);
             $table->unsignedInteger('reply_candidate_count')->default(0);
-            $table->json('category_counts')->default('{}');
-            $table->json('problem_type_counts')->default('{}');
+            $table->json('category_counts')->default(new Expression("('{}')"));
+            $table->json('problem_type_counts')->default(new Expression("('{}')"));
             $table->boolean('needs_review')->default(false)->index();
             $table->string('analyzer_version');
             $table->dateTimeTz('analyzed_at');
             $table->timestamps();
-            $table->index(['primary_category', 'primary_problem_type']);
+            $table->index(['primary_category', 'primary_problem_type'], 'conversation_analyses_primary_category_primary_p_d4f87250d3');
         });
 
         Schema::create('conversation_labels', function (Blueprint $table): void {

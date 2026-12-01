@@ -4,6 +4,7 @@ namespace App\Services\Agents;
 
 use App\Models\Conversation;
 use App\Models\ConversationEvent;
+use App\Services\Logistics\Track17Client;
 use App\Services\TicketWork\N8nTicketDraftService;
 use App\Services\TicketWork\TicketDraftInput;
 use App\Services\TicketWork\TicketDraftPlanGuard;
@@ -33,6 +34,8 @@ class TicketAgentTools
     private array $documents = [];
 
     private array $documentResults = [];
+
+    private array $returnTracking = [];
 
     private string $expectedHash;
 
@@ -299,9 +302,19 @@ class TicketAgentTools
         $this->requirePlan();
         $numbers = collect($this->documentResults)->flatMap(fn ($d) => collect($d['pages'] ?? [])->flatMap(fn ($p) => $p['reference_numbers'] ?? []))->unique()->values()->all();
 
-        return ['reference_numbers_from_documents' => $numbers, 'carrier_status' => 'unavailable', 'warehouse_status' => 'unavailable',
-            'missing_facts' => ['return.carrier_tracking', 'return.warehouse_receipt', 'return.inspection'],
-            'limitations' => ['No return-carrier or warehouse query adapter is configured. This call did not verify receipt, inspection or delivery.'],
+        // Only look up numbers extracted from this Ticket's inspected documents, never outbound orders.
+        foreach (array_slice($numbers, 0, 3) as $number) {
+            $this->returnTracking[$number] ??= app(Track17Client::class)->lookup($number);
+        }
+        $tracking = array_values($this->returnTracking);
+        $complete = $numbers !== [] && count($numbers) === count($tracking)
+            && collect($tracking)->every(fn ($result) => $result['status'] === 'found');
+
+        return ['reference_numbers_from_documents' => $numbers, 'carrier_status' => $complete ? 'available' : 'unavailable',
+            'tracking' => $tracking, 'warehouse_status' => 'unavailable',
+            'missing_facts' => [...($complete ? [] : ['return.carrier_tracking']), 'return.warehouse_receipt', 'return.inspection'],
+            'limitations' => ['Only up to three document reference numbers are queried. Unregistered numbers require logistics:track --register; this tool does not consume registration quota.',
+                'OCR references need verification. Carrier delivery does not establish warehouse receipt, inspection or refund execution.'],
             'evidence_refs' => ['capability:return_status']];
     }
 

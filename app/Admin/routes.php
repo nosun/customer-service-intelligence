@@ -5,8 +5,11 @@ use App\Admin\Controllers\ChatBotChatController;
 use App\Admin\Controllers\CommerceSiteController;
 use App\Admin\Controllers\ConversationController;
 use App\Admin\Controllers\CustomerCaseController;
+use App\Admin\Controllers\DocumentationController;
+use App\Admin\Controllers\FollowUpController;
 use App\Admin\Controllers\HomeController;
 use App\Admin\Controllers\KnowledgeArticleController;
+use App\Admin\Controllers\MultiDressRoundController;
 use App\Admin\Controllers\ProductQuestionController;
 use App\Admin\Controllers\ProductQuestionPolicyController;
 use App\Admin\Controllers\TicketAssistanceController;
@@ -24,6 +27,18 @@ Route::group([
     'as' => config('admin.route.prefix').'.',
 ], function (Router $router): void {
     $router->get('/', [HomeController::class, 'index'])->name('home');
+    $router->get('docs', [DocumentationController::class, 'index'])->name('docs.index');
+    $router->get('docs/{path}', [DocumentationController::class, 'show'])->where('path', '.*')->name('docs.show');
+    $router->get('multi-dress-rounds', [MultiDressRoundController::class, 'index'])->name('multi-dress-rounds.index');
+    $router->get('multi-dress-rounds/{id}', [MultiDressRoundController::class, 'show'])->name('multi-dress-rounds.show');
+    $router->post('multi-dress-rounds/{id}/hold', [MultiDressRoundController::class, 'hold']);
+    $router->post('multi-dress-rounds/{id}/draft', [MultiDressRoundController::class, 'draft']);
+    $router->post('multi-dress-rounds/{id}/preview-note', [MultiDressRoundController::class, 'previewNote']);
+    $router->post('multi-dress-rounds/{id}/effects/{effectId}/confirm', [MultiDressRoundController::class, 'confirm']);
+    $router->get('follow-ups', [FollowUpController::class, 'index'])->name('follow-ups.index');
+    $router->post('follow-ups', [FollowUpController::class, 'store'])->name('follow-ups.store');
+    $router->get('follow-ups/{id}', [FollowUpController::class, 'show'])->name('follow-ups.show');
+    $router->post('follow-ups/{id}', [FollowUpController::class, 'update'])->name('follow-ups.update');
     $router->get('conversations', [ConversationController::class, 'index'])->name('conversations.index');
     $router->post('conversations/sync', [TicketWorkbenchController::class, 'sync'])->name('conversations.sync');
     $router->post('conversations/{id}/assistance-feedback', [TicketAssistanceController::class, 'feedback'])->name('conversations.assistance-feedback');
@@ -60,8 +75,11 @@ Route::group([
     $router->get('product-questions/{questionId}', [ProductQuestionController::class, 'show'])->name('product-questions.show');
     $router->post('product-questions/{questionId}/generate-draft', [ProductQuestionController::class, 'generateDraft'])->name('product-questions.generate-draft');
     $router->post('product-questions/{questionId}/guidance', [ProductQuestionController::class, 'saveGuidance'])->name('product-questions.guidance');
+    $router->post('product-questions/{questionId}/images', [ProductQuestionController::class, 'uploadImage'])->name('product-questions.images');
     $router->post('product-questions/{questionId}/preview-reply', [ProductQuestionController::class, 'previewReply'])->name('product-questions.preview-reply');
     $router->post('product-questions/{questionId}/confirm-reply', [ProductQuestionController::class, 'confirmReply'])->name('product-questions.confirm-reply');
+    $router->post('product-questions/{questionId}/preview-close', [ProductQuestionController::class, 'previewClose'])->name('product-questions.preview-close');
+    $router->post('product-questions/{questionId}/confirm-close', [ProductQuestionController::class, 'confirmClose'])->name('product-questions.confirm-close');
     $router->post('product-questions/{questionId}/review', [ProductQuestionController::class, 'review'])->name('product-questions.review');
     $router->post('product-questions/{questionId}/review-analysis', [ProductQuestionController::class, 'reviewAnalysis'])->name('product-questions.review-analysis');
     $router->get('product-question-policies', [ProductQuestionPolicyController::class, 'index'])->name('product-question-policies.index');

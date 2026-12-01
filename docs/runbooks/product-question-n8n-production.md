@@ -2,6 +2,8 @@
 
 当前 Draft 的服务策略、内容审核和排版职责见[流程说明](../architecture/product-question-draft-workflow.md)。本地已启用的候选流程不等于已通过生产发布门禁。
 
+2026-10-30：用户在明确知悉1.3.1完整固定回放验收尚未完成后要求「切换 1.3.1 吧」。当前部署按人工最终审核的试运行例外切换至1.3.1；此授权不扩展为自动回复或其他流程免验收。注册中的 `replay_metrics.supervised_trial` 保留授权、checksum及 `full_release_gate_passed=false`，没有伪造通过报告或修改正常发布门禁。默认版本由 `N8N_PRODUCT_QUESTION_WORKFLOW_VERSION` 配置；显式指定版本的旧请求仍使用原版本。详情及回滚见[切换记录](../research/2026-10-30-qa-131-supervised-switch.md)。
+
 ## 发布前
 
 1. 备份 Laravel 数据库与 n8n 数据卷；确认可以从备份恢复。
@@ -37,6 +39,8 @@ docker compose -f compose.yaml -f compose.production.yaml up -d
 3. 检查 Draft 事实来源、命中 Policy、可见性和安全提示。
 4. 人工修改后执行 Preview；仅在远端 Preview 差异正确时 Confirm。
 5. 确认 Draft feedback、Work Item 和远端回答均能回查。
+
+后台编辑自主选择商品问答回复的公开或隐藏状态。AI 的可见性建议及草稿安全或质量标记供人工审核参考，不再因草稿带标记而阻止公开回复 Preview，也不要求先重新生成草稿。涉及私密订单事实、客户邮箱或订单标识的隐私检查继续执行。编辑核对事实与客户隐私后，通过 Preview → Confirm 提交；最终正文、可见性及审核人写入 Draft feedback，原 AI 草稿及标记保留。该约定只适用于后台人工编辑，Draft 工作流的证据检查和状态判定继续执行。
 
 ## 监控
 

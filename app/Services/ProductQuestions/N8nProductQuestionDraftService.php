@@ -9,19 +9,25 @@ use App\Models\ProductQuestionDraftRequest;
 use App\Services\AI\DraftCompletionClient;
 use App\Services\Knowledge\KnowledgeResolver;
 use App\Services\N8n\WorkflowRegistry;
+use App\Support\JsonValue;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 class N8nProductQuestionDraftService
 {
-    public const REPLY_STYLE_VERSION = 'decision-v15-return-decision';
+    public const REPLY_STYLE_VERSION = 'decision-v17-verified-raised-neckline';
 
     public const WORKFLOW_KEY = 'work/qa-draft-agent-v1';
 
     public const WORKFLOW_VERSION = '1.1.0';
 
     public const PROMPT_VERSION = 'n8n-qa-draft-agent-v3';
+
+    public static function defaultWorkflowVersion(): string
+    {
+        return (string) config('services.n8n.product_question_workflow_version', self::WORKFLOW_VERSION);
+    }
 
     public function __construct(
         private readonly ProductQuestionFactResolver $facts,
@@ -91,6 +97,7 @@ class N8nProductQuestionDraftService
                 'secondary_categories' => $question->analysis->secondary_categories,
                 'risk_level' => $question->analysis->risk_level,
             ] : null,
+            'request_contract' => version_compare($request->workflow_version, ProductQuestionRequestAssessment::WORKFLOW_VERSION, '>=') ? ['version' => ProductQuestionRequestAssessment::VERSION, 'operations' => array_keys(ProductQuestionRequestAssessment::RULES)] : null,
             'available_policies' => $policies->map(fn (KnowledgeArticle $article): array => [
                 'id' => $article->id,
                 'intent' => $this->intent($article),
@@ -124,7 +131,12 @@ class N8nProductQuestionDraftService
     public function resolveFacts(ProductQuestionDraftRequest $request, array $plan): array
     {
         $this->assertGuidanceUnchanged($request, $request->question->fresh());
+        $rawRequestCount = is_array($plan['requests'] ?? null) ? count($plan['requests']) : 0;
         $plan = $this->validatedPlan($request->question, $plan);
+        if (version_compare($request->workflow_version, ProductQuestionRequestAssessment::WORKFLOW_VERSION, '>=')
+            && ($rawRequestCount === 0 || $rawRequestCount !== count($plan['requests']))) {
+            throw new RuntimeException('Request decomposition is missing or contains invalid source anchors.');
+        }
         $resolved = $this->facts->resolve($request->question, $plan);
         $workflow = $this->workflows->runnable($request->workflow_key, $request->workflow_version);
         $this->assertGuidanceUnchanged($request, $request->question->fresh());
@@ -134,7 +146,11 @@ class N8nProductQuestionDraftService
             $request->workflow_version,
             $workflow->prompt_version ?: self::PROMPT_VERSION,
         );
-        $request->update(['input_hash' => $currentInput['hash'], 'input_snapshot' => $currentInput['snapshot']]);
+        $executionSnapshot = $currentInput['snapshot'];
+        if (version_compare($request->workflow_version, ProductQuestionRequestAssessment::WORKFLOW_VERSION, '>=')) {
+            $executionSnapshot['execution_plan'] = $plan;
+        }
+        $request->update(['input_hash' => $currentInput['hash'], 'input_snapshot' => $executionSnapshot]);
 
         return ['plan' => $plan, 'input_hash' => $currentInput['hash'], ...$resolved];
     }
@@ -144,8 +160,10 @@ class N8nProductQuestionDraftService
     {
         $question = $request->question()->with('site')->firstOrFail();
         $allowed = $this->availablePolicies($question);
+        $relatedKeys = version_compare($request->workflow_version, ProductQuestionRequestAssessment::WORKFLOW_VERSION, '>=')
+            ? app(ProductQuestionRequestAssessment::class)->relatedKeys(data_get($request->input_snapshot, 'execution_plan.requests', [])) : [];
         $selected = $allowed->filter(fn (KnowledgeArticle $article): bool => $intents !== []
-            && ($article->bindings->contains('intent_key', '*')
+            && (in_array($article->key, $relatedKeys, true) || $article->bindings->contains('intent_key', '*')
                 || array_intersect($this->knowledge->intentKeys($article), $intents) !== []));
 
         return ['data' => $selected->map(fn (KnowledgeArticle $article): array => [
@@ -197,6 +215,14 @@ class N8nProductQuestionDraftService
             $this->markStale($request, 'Workflow completion did not match the leased input hash.');
         }
         $plan = $this->validatedPlan($question, (array) ($payload['plan'] ?? []));
+        $requestAssessment = null;
+        $requestAware = version_compare($request->workflow_version, ProductQuestionRequestAssessment::WORKFLOW_VERSION, '>=');
+        if ($requestAware) {
+            $leasedPlan = data_get($request->input_snapshot, 'execution_plan');
+            if (! is_array($leasedPlan) || ! JsonValue::equals($leasedPlan['requests'] ?? null, $plan['requests']) || ($leasedPlan['intents'] ?? null) !== $plan['intents']) {
+                throw new RuntimeException('Completion request decomposition differs from the leased plan.');
+            }
+        }
         $facts = (array) ($payload['facts'] ?? []);
         // The stored supplement is authoritative; completion payloads cannot replace it.
         unset($facts['operator_guidance']);
@@ -323,7 +349,7 @@ class N8nProductQuestionDraftService
             $status = 'blocked';
             $safetyFlags[] = 'The answer contains an unresolved template variable.';
         }
-        if ($recommendedVisible && $this->containsPrivateIdentifier($answerEn.' '.$answerLocalized, $question)) {
+        if ($recommendedVisible && $this->contract->containsPrivateIdentifier($answerEn.' '.$answerLocalized, $question->email)) {
             $status = 'blocked';
             $safetyFlags[] = 'A public answer contains a private customer or order identifier.';
         }
@@ -340,9 +366,19 @@ class N8nProductQuestionDraftService
             $safetyFlags[] = 'The answer promises a follow-up action that this workflow cannot execute.';
         }
         if ($usesDecisionPlan || version_compare($request->workflow_version, '1.2.0', '>=')) {
+            if ($requestAware) {
+                $usedIds = array_values(array_filter(array_column((array) ($payload['policies'] ?? []), 'id'), 'is_int'));
+                $requestAssessment = app(ProductQuestionRequestAssessment::class)->assess($plan['requests'], $plan['intents'], $facts, $decisionPlan, $review, $this->availablePolicies($question), $usedIds);
+                if ($requestAssessment['reasons'] !== []) {
+                    $status = 'blocked';
+                    $safetyFlags = [...$safetyFlags, ...$requestAssessment['reasons']];
+                }
+            }
             $blockingReasons = $this->planGuard->blockingReasons(
                 $plan['intents'], $facts, $missing, $verifiedPolicyIntents,
                 $usesDecisionPlan ? $this->reviewedGuidanceIntents($question, $decisionPlan, $review) : [],
+                $question->question,
+                $requestAssessment['supported_intents'] ?? [],
             );
             // A broad individual consultation can be routed without asserting alteration feasibility.
             // Specific unsupported alterations and other independent requests retain their guards.
@@ -362,6 +398,9 @@ class N8nProductQuestionDraftService
 
         $knowledgeArticleIds = collect((array) ($payload['policies'] ?? []))
             ->pluck('id')->filter(fn (mixed $id): bool => is_numeric($id))->map(fn ($id): int => (int) $id)->values()->all();
+        if ($requestAware) {
+            $payload['usage'] = [...(array) ($payload['usage'] ?? []), 'request_assessment' => $requestAssessment, 'request_plan' => $plan['requests']];
+        }
         $formatter = app(ProductQuestionReplyFormatter::class);
         $answerEn = $formatter->format($answerEn);
         $answerLocalized = $formatter->format($answerLocalized);
@@ -563,6 +602,7 @@ class N8nProductQuestionDraftService
 
         return [
             'intents' => $intents,
+            'requests' => app(ProductQuestionRequestAssessment::class)->normalize($questionText, $plan['requests'] ?? null, $intents),
             'customer_language' => $language,
             'country_code' => $country === null ? null : strtoupper($country),
             'event_date' => $this->eventDate($questionText, $plan['event_date'] ?? null),
@@ -593,15 +633,6 @@ class N8nProductQuestionDraftService
         $text = preg_replace('/\b(?:order\s*(?:number|no\.?|id|#)\s*[:#-]?\s*)?[A-Z]{2,8}\d{6,}(?:-\d+)?\b/i', '[ORDER_ID]', $text) ?? $text;
 
         return $text;
-    }
-
-    private function containsPrivateIdentifier(string $answer, ProductQuestion $question): bool
-    {
-        if (is_string($question->email) && $question->email !== '' && str_contains(strtolower($answer), strtolower($question->email))) {
-            return true;
-        }
-
-        return preg_match('/\b(?:order\s*(?:number|no\.?|#)?\s*)?[A-Z]{2,8}\d{6,}(?:-\d+)?\b/i', $answer) === 1;
     }
 
     /** @param list<array<string, mixed>> $policies */

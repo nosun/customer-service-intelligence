@@ -1,0 +1,18 @@
+[Unit]
+Description=Review CSI Gmail spam received in the last 24 hours using MiniMax
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=csi
+Group=www-data
+WorkingDirectory=/opt/customer-service-intelligence
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=HTTPS_PROXY=http://127.0.0.1:18080
+Environment=HTTP_PROXY=http://127.0.0.1:18080
+Environment=NO_PROXY=127.0.0.1,localhost
+ExecStart=/usr/bin/php artisan gmail:spam-review --scheduled --days=1
+TimeoutStartSec=5h
+UMask=0077
+Nice=10

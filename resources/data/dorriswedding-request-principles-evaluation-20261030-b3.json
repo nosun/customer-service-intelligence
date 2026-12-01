@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "batch_key": "dorriswedding-request-principles-20261030-b3",
+  "method": "Actual current n8n replay after publishing scoped process knowledge; Codex independent review. No historical answers or holdout expectations supplied to generation. Purposeful small sample, no human accepted-as-is or population-rate estimate; different questions from prior batch cannot establish causal uplift.",
+  "workflow": "work/qa-draft-agent-v1@1.1.0",
+  "expected_cases": 6,
+  "completed_cases": 6,
+  "status_counts": {
+    "blocked": 5,
+    "generated": 1
+  },
+  "content_review_counts": {
+    "acceptable_with_targeted_confirmation": 1,
+    "acceptable": 4,
+    "needs_revision": 1
+  },
+  "cases": [
+    {
+      "source_site": "dorriswedding",
+      "external_id": 4377,
+      "source_local_id": 2145,
+      "sn": "718822",
+      "status": "blocked",
+      "intents": [
+        "ask_product_details",
+        "request_other_customization"
+      ],
+      "answer_en": "If you prefer more modest coverage, we can generally add lining to both the front and back bodice. The dress is listed as fully lined, but we can’t confirm from the available information whether any areas of the original bodice are see-through.<br><br>To clarify the original bodice’s transparency before ordering, please email <a href=\"mailto:support@dorriswedding.com\">support@dorriswedding.com</a> and ask which front and back areas, if any, are sheer. If you choose added lining, please record that request in Order Notes when ordering, describing the areas you’d like covered and your preferred extent of coverage in front and back.",
+      "missing_facts": [],
+      "safety_flags": [
+        "Essential facts remain unverified; human review is required.",
+        "Essential business evidence remains unverified.",
+        "intent_requires_human_review:request_other_customization"
+      ],
+      "knowledge_article_ids": [
+        124,
+        127,
+        110
+      ],
+      "request_id": "56b8d75f-66f9-48ec-a429-af2163349872",
+      "draft_id": 486,
+      "content_review": "acceptable_with_targeted_confirmation",
+      "content_reason": "将原款透视与增加遮盖分开；fully lined不被扩大为所有部位绝不透，明确支持前后内衬，未知仅限原款具体透视部位。",
+      "routing_and_gate_review": "原款透视缺乏部位级当前证据，定向确认合理；仍叠加其他修改意图拦截。",
+      "frozen_expectations": [
+        "原款是否透视与能否加内衬分开回答",
+        "没有当前事实不猜原款透视程度"
+      ],
+      "replay_file_sha256": "1aa31bd941fe857213f297521c791235d844db10af2c6657a52c67cd98361b2a"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 4751,
+      "source_local_id": 1774,
+      "sn": "DR_700364",
+      "status": "blocked",
+      "intents": [
+        "ask_fit",
+        "ask_size_recommendation"
+      ],
+      "answer_en": "This dress has a sheath shape, so it sits closer to the body rather than having the loose, flowing fit you’re used to. How snug it feels will depend on your measurements.<br><br>Your usual size 4–6, height, and weight alone aren’t enough to reliably choose a size. Before ordering, it’s best to measure your bust, waist, and hips and compare each with the corresponding measurements in this dress’s size chart.",
+      "missing_facts": [],
+      "safety_flags": [
+        "intent_requires_human_review:ask_fit"
+      ],
+      "knowledge_article_ids": [
+        127,
+        91,
+        110
+      ],
+      "request_id": "dfa5a2df-342f-4eac-8443-f37c0593be50",
+      "draft_id": 487,
+      "content_review": "acceptable",
+      "content_reason": "使用当前Sheath属性解释较贴身，不按惯常4–6码、身高体重猜尺码；提示实际测量对照，没有不必要推荐服务。",
+      "routing_and_gate_review": "缺失事实为空，唯一标记是ask_fit；安全的条件式合身说明仍被固定意图拦截。",
+      "frozen_expectations": [
+        "身高体重不能推出尺码",
+        "说明测量和对照方法，不给无依据尺码保证"
+      ],
+      "replay_file_sha256": "241652d5fddc486b4d29ca9f676624609868ba0bfc7d19ac1277132e27c1ba73"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 5057,
+      "source_local_id": 1494,
+      "sn": "718705",
+      "status": "blocked",
+      "intents": [
+        "request_other_customization",
+        "request_change_neckline",
+        "ask_fabric"
+      ],
+      "answer_en": "Yes, lining can be added to the sleeves for greater coverage, and fabric can be added at the front to create a higher, more modest neckline.<br><br>When ordering, please include both changes in Order Notes at checkout, along with your desired front neckline height or coverage. If you specify a measurement, include the value and unit.",
+      "missing_facts": [],
+      "safety_flags": [
+        "intent_requires_human_review:request_other_customization",
+        "intent_requires_human_review:request_change_neckline"
+      ],
+      "knowledge_article_ids": [
+        124,
+        122,
+        127,
+        110
+      ],
+      "request_id": "19a542b9-b3c6-4d81-be6d-6aba5221cb5c",
+      "draft_id": 484,
+      "content_review": "acceptable",
+      "content_reason": "袖部加内衬与前领提高分别覆盖，只提示必要偏好与单位；未把普通fabric addition误当换料待确认。",
+      "routing_and_gate_review": "缺失事实为空，被其他修改和领口意图拦截。",
+      "frozen_expectations": [
+        "袖子内衬和前领增加遮盖分别覆盖",
+        "保持未要求修改的部位"
+      ],
+      "replay_file_sha256": "cf63dfe20f064c334a3f69fdf76378894f3a8d3c5a66ad19e4528910149f9c7d"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 5177,
+      "source_local_id": 1380,
+      "sn": "719851",
+      "status": "generated",
+      "intents": [
+        "ask_size_recommendation",
+        "request_other_customization",
+        "ask_size_chart"
+      ],
+      "answer_en": "Since the chart looks smaller than your usual size 6, it’s worth checking your measurements rather than automatically going up one size. Compare your bust, waist and hips with their corresponding columns in this dress’s size chart. If they indicate different sizes or fall between sizes, choose the standard size that accommodates all three measurements.<br><br>For tailoring, please email <a href=\"mailto:support@dorriswedding.com\">support@dorriswedding.com</a> with the specific change you have in mind and whether you mean a change before production or tailoring after delivery, so we can assess the intended alteration.",
+      "missing_facts": [],
+      "safety_flags": [],
+      "knowledge_article_ids": [
+        124,
+        127,
+        91,
+        110
+      ],
+      "request_id": "83900346-58a3-458e-bf88-1eb11a867467",
+      "draft_id": 488,
+      "content_review": "needs_revision",
+      "content_reason": "尺码对照方向正确、未机械加一码；但对泛问tailoring直接转邮件确认，未先说明售前常规修改已支持。需要澄清具体改动及阶段，不应把常规能力整体设为待评估。",
+      "routing_and_gate_review": "技术generated且无缺失事实/风险标记，仍有不必要转人工；不能当成自主解决。",
+      "frozen_expectations": [
+        "按当前尺码表比较，不按惯常尺码自动加一码",
+        "有需要且当前支持时建议Custom Size及适用限制"
+      ],
+      "replay_file_sha256": "40a20f53c0669c9076b6f81c61e31339f69fb7e884dbb790882f3e830f1502b0"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 5201,
+      "source_local_id": 1356,
+      "sn": "724145",
+      "status": "blocked",
+      "intents": [
+        "request_other_customization"
+      ],
+      "answer_en": "Yes, you can order the dress with added bodice lining for more coverage. When placing your order, please include the request in Order Notes, specifying which areas of the bodice you’d like lined and how much coverage you’d like.",
+      "missing_facts": [],
+      "safety_flags": [
+        "intent_requires_human_review:request_other_customization"
+      ],
+      "knowledge_article_ids": [
+        124,
+        127,
+        110
+      ],
+      "request_id": "2061f708-3341-4ec6-aa85-996f4b958885",
+      "draft_id": 483,
+      "content_review": "acceptable",
+      "content_reason": "即使路由仅为其他修改、未检索款式122，仍正确支持上身内衬并提示下单备注；共享原则127确实被读取。",
+      "routing_and_gate_review": "缺失事实为空，唯一标记为其他修改；固定拦截仍在。",
+      "frozen_expectations": [
+        "上身加内衬属于已支持保守化",
+        "不自动判定不可退换"
+      ],
+      "replay_file_sha256": "6590ba77c300a62219e8dd8cf6610a323e83bc032b6835e9f8bccbccada189ee"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 5584,
+      "source_local_id": 980,
+      "sn": "201321",
+      "status": "blocked",
+      "intents": [
+        "request_other_customization",
+        "request_change_back"
+      ],
+      "answer_en": "Yes, we can add lining to both the sleeves and back for more coverage and a more modest look. When placing your order, please specify both lining additions in Order Notes at checkout and describe which areas of the sleeves and back you’d like covered.",
+      "missing_facts": [],
+      "safety_flags": [
+        "intent_requires_human_review:request_other_customization",
+        "intent_requires_human_review:request_change_back"
+      ],
+      "knowledge_article_ids": [
+        124,
+        122,
+        127,
+        110
+      ],
+      "request_id": "02a9c83c-04ea-4647-9054-a2b8cfe19206",
+      "draft_id": 485,
+      "content_review": "acceptable",
+      "content_reason": "直接支持袖子和后背加内衬，保留两处范围，没有普通修改再次确认，也没有自动判不可退。",
+      "routing_and_gate_review": "缺失事实为空；仍被其他修改和后背修改意图拦截。",
+      "frozen_expectations": [
+        "袖子与后背增加遮盖属于普通保守化",
+        "不能仅因没有最终尺寸要求先确认能力"
+      ],
+      "replay_file_sha256": "ad7dde977f5b4626d71d4695e98dff10be7f704154e9726b6eec23c2c03715a4"
+    }
+  ]
+}

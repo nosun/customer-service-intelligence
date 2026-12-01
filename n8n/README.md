@@ -1,10 +1,18 @@
 # Customer Service n8n
 
+> 2026-11-23 更新：商品问答进入独立 Codex 调查试运行。`PRODUCT_QUESTION_DRAFT_ENGINE=codex` 时后台与定时问答不再调用 n8n，规范步骤与运行边界以 [Codex 试运行手册](../docs/runbooks/product-question-codex-trial.md) 为准；下文 n8n 流程保留为历史与回退说明。n8n 的 Ticket 等其他依赖保留。试运行只写草稿，人工最终发布。
+
+> 当前运行实例位于 Ubuntu `192.168.3.226`，入口为 `https://n8n.csi.test`，实际配置为
+> `/opt/customer-service-intelligence-ops/csi-n8n.yaml`。Mac 仅保留工作流项目文件，旧容器和数据卷已退役。
+> 下文的本地启动命令仅供开发资料参考；业务操作统一使用服务器主实例。
+
 本目录与 Laravel 代码位于同一 Git 仓库，运行产品问答工作流：
 
 - `analysis/qa-analysis-v1`：选择问答并调用与批量命令相同的 `ProductQuestionBatchAnalyzer`；单条重跑只是批量分析器的一条记录，不再维护第二套生产分析入口；
 - `work/qa-draft-agent-v1`：当前发布版本 `1.1.0`；候选版本 `1.2.0` 处于 `evaluating`。它由 Laravel 后台异步触发，执行 clause 拆分与分类、事实解析、Policy 检索、英文生成、目标语言翻译、Review、单次 Repair、Final Review，并把草稿回写 Laravel。
 - `work/ticket-draft-v1`：Ticket 在线运行中心候选版本 `1.0.0`。当前只处理订单/生产进度和物流进度，使用阶段截止上下文、console-new 只读事实和 verified Policy，完成 Draft、Review/Repair 后只保存本地草稿。
+
+多件确认新增候选 `work/multi-dress-first-round-v1@1.0.0`，导出文件默认 inactive。它只分析缺失意图、请求固定模板渲染、独立审核及最多一次修订，不调用 Gmail 或 Console。当前只有 PHP 隔离回放与节点静态检查，尚未导入或运行真实 n8n；该 key 尚未注册发布门禁，不能用 PHP 回放报告激活。环境变量、evaluating 注册和验收要求见 [多件确认运行手册](../docs/runbooks/seawave-multi-dress-first-round.md)。
 
 Ticket Workflow 的发布验证使用 `resources/data/ticket-draft-replay-v1.json` 和 `tickets:run-n8n-draft-replay`。回放仍走真实 n8n Webhook，但 Fact Gateway 只读取 checksum 绑定的冻结 Fixture，不访问实时订单状态；回放 Case/WorkItem 使用独立类型和队列，默认运行后清理。
 

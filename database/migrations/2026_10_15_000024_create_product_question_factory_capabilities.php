@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -18,8 +19,8 @@ return new class extends Migration
             $table->unsignedInteger('product_count')->default(0);
             $table->decimal('confidence', 5, 4);
             $table->json('evidence_question_ids');
-            $table->json('product_sns')->default('[]');
-            $table->json('representative_questions')->default('[]');
+            $table->json('product_sns')->default(new Expression("('[]')"));
+            $table->json('representative_questions')->default(new Expression("('[]')"));
             $table->text('factory_question');
             $table->string('review_status')->default('pending')->index();
             $table->text('applicability')->nullable();

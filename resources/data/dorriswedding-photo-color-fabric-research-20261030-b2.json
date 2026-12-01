@@ -1,0 +1,589 @@
+{
+  "schema_version": 1,
+  "batch_key": "dorriswedding-photo-color-fabric-20261030-b2",
+  "site_key": "dorriswedding",
+  "captured_date": "2026-10-30",
+  "scope": "Local synced non-replay answered Q&A snapshots from raw_payload.answer; original author and image attachments not independently verified. No fresh remote sync.",
+  "sampling": {
+    "selected": 30,
+    "prior_selected": 48,
+    "overlap_with_prior": 0,
+    "method": "Purposeful follow-up of component color, material substitutions, image provenance, swatch conflicts and part-specific properties. No random sampling; no held-out evaluation; not a frequency or accuracy estimate."
+  },
+  "analysis": {
+    "method": "Codex direct reading, exact answer quotes, source hashes, and cross-check against verified color/swatch policies 105/108. No MiniMax call.",
+    "authority": "Historical findings are observations; only evidence-handling principles are reusable. No new material availability, service, fee, timing or returns authorization."
+  },
+  "records": [
+    {
+      "id": 5645,
+      "external_id": 543,
+      "sn": "716679",
+      "question": "How do I order this dress in ivory overlay with blush lining?",
+      "answer": "If you'd like the liner color to be blushing pink, simply note your color choice in \"Order Notes\". We'll craft your dream dress. Please note that custom orders aren't returnable.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "component_colors",
+      "source_hash": "74858b0abbd255ae9eecaa072432ea757e608630c925a99a0ed1caa8e2343c0b",
+      "review": {
+        "historical_answer_assessment": "case_specific",
+        "finding": "接受粉色内衬配象牙色外层；用备注表达部位。",
+        "current_handling_boundary": "不可沿用改色即不可退的旧规则。",
+        "exact_quotes": [
+          "If you'd like the liner color to be blushing pink, simply note your color choice in \"Order Notes\". We'll craft your dream dress. Please note that custom orders aren't returnable."
+        ]
+      }
+    },
+    {
+      "id": 5203,
+      "external_id": 1097,
+      "sn": "334652",
+      "question": "Hi. Is the overlay material the same color as the under material on all of the color choices? For example if I chose this is papaya would the overlay material be papaya as well?",
+      "answer": "You're absolutely right—the overlay and the liner will be in the same color. So if you order the dress in Papaya, both the liner and the overlay will be in Papaya.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "component_colors",
+      "source_hash": "ba7bf0eb962dc4b48dc3e87191b737bd3dbd8d9124c3e8ddd8ff3747de7e729d",
+      "review": {
+        "historical_answer_assessment": "case_specific",
+        "finding": "该款外层和内衬均随所选 Papaya 变化。",
+        "current_handling_boundary": "不得外推所有款式都整件同色。",
+        "exact_quotes": [
+          "You're absolutely right—the overlay and the liner will be in the same color. So if you order the dress in Papaya, both the liner and the overlay will be in Papaya."
+        ]
+      }
+    },
+    {
+      "id": 4851,
+      "external_id": 1519,
+      "sn": "716332",
+      "question": "Is the top portion see-through? Or is there a nude underlay?",
+      "answer": "Rest assured, the bodice is not sheer. As seen in our website photos, it has a nude lining that's fully opaque and blends seamlessly with most skin tones, creating a 'second skin' effect. The exquisite ivory lace adds charm and texture, ensuring a comfortable and elegant finish you'll love.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "component_colors",
+      "source_hash": "88b8f97d7522084be63656fe8ba7055e4b0f10fbd9939ed244a2732709465c98",
+      "review": {
+        "historical_answer_assessment": "overclaim",
+        "finding": "解释上身裸色内衬造成视觉透肤。",
+        "current_handling_boundary": "完全不透、适合多数肤色等保证须有对应部位事实，不由裸色内衬推导。",
+        "exact_quotes": [
+          "Rest assured, the bodice is not sheer. As seen in our website photos, it has a nude lining that's fully opaque and blends seamlessly with most skin tones, creating a 'second skin' effect. The exquisite ivory lace adds charm and texture, ensuring a comfortable and elegant finish you'll love."
+        ]
+      }
+    },
+    {
+      "id": 4051,
+      "external_id": 2372,
+      "sn": "715742",
+      "question": "The question below was asked previously...\"Q:  Does the lace come in all five colors too or does it just come in one and what would that be?A:  The lace comes in all five colors.\"What are the 5 colors mentioned in this previously asked question?  And, are there examples of the these colors on the website? Thank you!  Heather",
+      "answer": "Our lace is available in a beautiful range of colors: white, ivory, cream, blushing pink, champagne, and black.We’ve attached additional photos showing the lace in white, ivory, champagne and cream to help you visualize these options. Please note that these are taken in a slightly different lighting setting than our main product images, but they accurately represent the lace’s delicate details and color tones.We’re confident you’ll love the luxurious look and feel of the lace in person!",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "component_colors",
+      "source_hash": "af2862c2254c0eb140a1c0771a0e9b6b0a13de20ec00087a864ea965ddc8d377",
+      "review": {
+        "historical_answer_assessment": "partial",
+        "finding": "客户引用旧五色回答，当前答复列出六色并提供部分颜色图。",
+        "current_handling_boundary": "颜色数量与旧描述不一致；应查当前选项，不能延续旧列表或保证精准还原。",
+        "exact_quotes": [
+          "Our lace is available in a beautiful range of colors: white, ivory, cream, blushing pink, champagne, and black.We’ve attached additional photos showing the lace in white, ivory, champagne and cream to help you visualize these options. Please note that these are taken in a slightly different lighting setting than our main product images, but they accurately represent the lace’s delicate details and color tones.We’re confident you’ll love the luxurious look and feel of the lace in person!"
+        ]
+      }
+    },
+    {
+      "id": 3150,
+      "external_id": 3336,
+      "sn": "718165",
+      "question": "Would it be possible to get a blue lining under the lace on this dress? Also, do you have any examples of dresses in sky blue vs mist?",
+      "answer": "We'd be delighted to make this dress with a blue liner for you! Just let us know your preferred shade in the \"Order Notes\" when you order.To give you an idea of our colors, I'm also sending photos of dresses in Sky Blue and Mist. (A gentle reminder that screen displays can affect how colors look.)Because we'll be crafting this specifically for you, custom dresses are final sale, but we're sure you'll adore your one-of-a-kind gown!",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "component_colors",
+      "source_hash": "4f46667d336724db3b1c8037de03781602771010fdd32220c92485fab686038c",
+      "review": {
+        "historical_answer_assessment": "case_specific",
+        "finding": "蓝色内衬与 Sky Blue/Mist 参考图分开回答。",
+        "current_handling_boundary": "其他款参考不是本款改色效果；历史不可退措辞不采用。",
+        "exact_quotes": [
+          "We'd be delighted to make this dress with a blue liner for you! Just let us know your preferred shade in the \"Order Notes\" when you order.To give you an idea of our colors, I'm also sending photos of dresses in Sky Blue and Mist. (A gentle reminder that screen displays can affect how colors look.)Because we'll be crafting this specifically for you, custom dresses are final sale, but we're sure you'll adore your one-of-a-kind gown!"
+        ]
+      }
+    },
+    {
+      "id": 2712,
+      "external_id": 3791,
+      "sn": "716850",
+      "question": "If I want to order a few fabric swatches to see different colors for the lining of this dress, which fabric should I choose? I do not want to change the color of the lace, only the lining, so I need to know what the lining is made of. Thank you",
+      "answer": "We're excited to tell you that the liner is mainly satin. If you'd like to see and feel the material for yourself before making a decision, you can order color samples here: https://www.dorriswedding.com/satin-fabric-sample-p311747.html",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "component_colors",
+      "source_hash": "2b264cfe49cf0571c32772fa4fca774613de405b54cd00e9f57d99ce909b6c65",
+      "review": {
+        "historical_answer_assessment": "usable_pattern",
+        "finding": "客户仅想确认内衬材料以选样卡，答复针对内衬 satin。",
+        "current_handling_boundary": "准确定位内衬，保留不改蕾丝要求；旧样卡链接不沿用。",
+        "exact_quotes": [
+          "We're excited to tell you that the liner is mainly satin. If you'd like to see and feel the material for yourself before making a decision, you can order color samples here: https://www.dorriswedding.com/satin-fabric-sample-p311747.html"
+        ]
+      }
+    },
+    {
+      "id": 1906,
+      "external_id": 4619,
+      "sn": "200275",
+      "question": "Do all of the colors have the floral jacket? I am only able to view the sage color.",
+      "answer": "Yes, this style comes with the floral jacket in all available colors. If you choose a color other than the shown color, the floral details on the jacket will be made to match the color of the outfit, so the overall look will coordinate with the color you select.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "component_colors",
+      "source_hash": "3de425910bd1c9d7655131e9af41d67d15df6e2bb3a4313de381b5ed18e9ce78",
+      "review": {
+        "historical_answer_assessment": "case_specific",
+        "finding": "答复称花卉外套随所有可选色附带，花饰跟随整体颜色。",
+        "current_handling_boundary": "外套包含及花饰改色是该款事实，不能推广。",
+        "exact_quotes": [
+          "Yes, this style comes with the floral jacket in all available colors. If you choose a color other than the shown color, the floral details on the jacket will be made to match the color of the outfit, so the overall look will coordinate with the color you select."
+        ]
+      }
+    },
+    {
+      "id": 1262,
+      "external_id": 5295,
+      "sn": "DR_700561",
+      "question": "Can you tell me what color is the one pictured? Looks like it has an underlay color and design?",
+      "answer": "The lace and tulle lining are off-white, and the second layer of printed tulle is champagne. Please select As Shown to order this color combination.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "component_colors",
+      "source_hash": "c0bfb39238b82bf5b8157138ba1c02bd0893eb88a949dde09696014434eacd86",
+      "review": {
+        "historical_answer_assessment": "case_specific",
+        "finding": "配色分为 off-white 蕾丝/薄纱及 Champagne 印花层。",
+        "current_handling_boundary": "层次与印花不能简化为整件同色；具体事实待本款当前资料核对。",
+        "exact_quotes": [
+          "The lace and tulle lining are off-white, and the second layer of printed tulle is champagne. Please select As Shown to order this color combination."
+        ]
+      }
+    },
+    {
+      "id": 6066,
+      "external_id": 15,
+      "sn": "716662",
+      "question": "I would love to see more photos like what does the back look like please??",
+      "answer": "We’re excited you love the dress! We’ve attached additional photos for a better view of the back. While these photos are helpful, remember they’re taken in a different setting than our professional shots. You’ll still be impressed by the dress’s quality and design.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "photo_evidence",
+      "source_hash": "835635053c64c8dbe658da61603299f6fa54ec9480f0f574c554de42ce63f505",
+      "review": {
+        "historical_answer_assessment": "usable_pattern",
+        "finding": "补背面图并说明拍摄条件。",
+        "current_handling_boundary": "文本称附图不证明当前有可访问的本款背面图；去掉质量满意保证。",
+        "exact_quotes": [
+          "We’re excited you love the dress! We’ve attached additional photos for a better view of the back. While these photos are helpful, remember they’re taken in a different setting than our professional shots. You’ll still be impressed by the dress’s quality and design."
+        ]
+      }
+    },
+    {
+      "id": 2693,
+      "external_id": 3810,
+      "sn": "DR_700475",
+      "question": "Hello, it this dress a mermaid shape? Do you have any photos of actual brides in the dress?",
+      "answer": "We're thrilled you love the dress! This dress is designed with a sheath silhouette, rather than a mermaid cut.To help you visualize it better, we've shared exclusive behind-the-scenes photos from our quality checks. These candid shots show authentic details in natural lighting—different from our studio images but equally stunning. Rest assured, the craftsmanship will exceed your expectations!",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "photo_evidence",
+      "source_hash": "915b3ffa9216c0b3c81288fbfd2acb24eafc2469ce686aee0800555d6a65662b",
+      "review": {
+        "historical_answer_assessment": "partial",
+        "finding": "将鱼尾猜测纠正为 sheath，并用质检照片帮助观察。",
+        "current_handling_boundary": "质检图不是实际新娘买家图，要明示替代来源；不能承诺超出期待。",
+        "exact_quotes": [
+          "We're thrilled you love the dress! This dress is designed with a sheath silhouette, rather than a mermaid cut.To help you visualize it better, we've shared exclusive behind-the-scenes photos from our quality checks. These candid shots show authentic details in natural lighting—different from our studio images but equally stunning. Rest assured, the craftsmanship will exceed your expectations!"
+        ]
+      }
+    },
+    {
+      "id": 1770,
+      "external_id": 4755,
+      "sn": "107826",
+      "question": "If I choose the color burgundy will the dress itself be white, with the outer shell and flowers being burgundy. Also do you have a picture of what that would look like?",
+      "answer": "Yes, if you choose Burgundy, the base will be Ivory, with the outer layer and floral details in Burgundy. Please select Burgundy and add this request in Order Notes so the color placement is clear. We don't currently have a Burgundy photo of this exact dress.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "photo_evidence",
+      "source_hash": "5cfdc880569a3304a80fe85f680fcb002e69cfb67f1007a1e7428ebee85de49a",
+      "review": {
+        "historical_answer_assessment": "case_specific",
+        "finding": "Burgundy 仅作用于外层与花饰，基底 Ivory；没有该款 Burgundy 图。",
+        "current_handling_boundary": "先纠正客户基底 White 的猜测；无图与配色可行性分开。",
+        "exact_quotes": [
+          "Yes, if you choose Burgundy, the base will be Ivory, with the outer layer and floral details in Burgundy. Please select Burgundy and add this request in Order Notes so the color placement is clear. We don't currently have a Burgundy photo of this exact dress."
+        ]
+      }
+    },
+    {
+      "id": 1451,
+      "external_id": 5102,
+      "sn": "726060",
+      "question": "Are there photos of the dress?",
+      "answer": "We're sorry, but we do not currently have any additional photos of this dress available.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "photo_evidence",
+      "source_hash": "8227a16d85aa33da94fd3601beea913968f6607332521be360a7881377a902ac",
+      "review": {
+        "historical_answer_assessment": "usable_pattern",
+        "finding": "直接说明目前无额外照片。",
+        "current_handling_boundary": "只有已确认无额外图时可这样回答；检索空结果不足以证明没有。",
+        "exact_quotes": [
+          "We're sorry, but we do not currently have any additional photos of this dress available."
+        ]
+      }
+    },
+    {
+      "id": 6956,
+      "external_id": 6118,
+      "sn": "716734",
+      "question": "Can you please provide a front/straight on facing photo of the dress",
+      "answer": "Thank you for your message.\n\nI've attached a front-facing photo of this dress, along with a back view, so you can see how it looks straight on.\n\nPlease note that lighting and screen settings can affect how colors appear in photos. If you'd like any other angle or have more questions, just let us know — we're happy to help.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "photo_evidence",
+      "source_hash": "44566ac204245060780ebe53a65165f962e7759c026e6927858a230481b39ee3",
+      "review": {
+        "historical_answer_assessment": "usable_pattern",
+        "finding": "针对正面视角请求补正面并附背面。",
+        "current_handling_boundary": "图片关联及实际附件能力必须验证，不自动许诺其他视角。",
+        "exact_quotes": [
+          "Thank you for your message.\n\nI've attached a front-facing photo of this dress, along with a back view, so you can see how it looks straight on.\n\nPlease note that lighting and screen settings can affect how colors appear in photos. If you'd like any other angle or have more questions, just let us know — we're happy to help."
+        ]
+      }
+    },
+    {
+      "id": 844,
+      "external_id": 5720,
+      "sn": "337629",
+      "question": "I really like ITEM CODE:#334027 in the dark green velvet, however, I am very concerned about the many bad/negative reviews your business receives about the quality, sewing and craftsmanship of your dresses. It is a lot of money to spend. \nAre you able to guarantee the dress will look just like the photo and be of good quality material and good sewing?\nThank you\nAJ",
+      "answer": "Hi AJ, I understand your concern, especially with such an important purchase. This dress is offered in Dark Green velvet and is made to the style shown in the product photos. We cannot promise it will look identical in every light or on every screen; color and finish can appear slightly different. Our guarantee describes the care we take in selecting materials and making our dresses, and our team can help if you have a problem with your order. You can read it here: https://www.dorriswedding.com/article/our-guarantee.html",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "photo_evidence",
+      "source_hash": "5918d11026582f7639533ef2198f4c63f7bdc3c86d18c5e15e72953899325e9c",
+      "review": {
+        "historical_answer_assessment": "usable_pattern",
+        "finding": "面对质量与还原担忧，说明屏幕和光线限制并引用保证政策。",
+        "current_handling_boundary": "不能用类似款图证明该款做工，也不能用质量承诺取代具体售后。",
+        "exact_quotes": [
+          "Hi AJ, I understand your concern, especially with such an important purchase. This dress is offered in Dark Green velvet and is made to the style shown in the product photos. We cannot promise it will look identical in every light or on every screen; color and finish can appear slightly different. Our guarantee describes the care we take in selecting materials and making our dresses, and our team can help if you have a problem with your order. You can read it here: https://www.dorriswedding.com/article/our-guarantee.html"
+        ]
+      }
+    },
+    {
+      "id": 6039,
+      "external_id": 55,
+      "sn": "107825",
+      "question": "Could you please send me a color swatch of the material in champagne, taupe, brown and chocolate?",
+      "answer": "This dress features a delightful satin skirt with a romantic lace bodice. While we don't currently offer lace swatches, that doesn't mean you can't get a feel for the color! We'd be happy to send you satin samples in the same shade as we custom-dye the lace to match the satin shade. You may order it here ",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "swatch_limits",
+      "source_hash": "818fb7e39c60845fa1c3b21092cf972010625801998e9707ae62ea693ea982a5",
+      "review": {
+        "historical_answer_assessment": "usable_pattern",
+        "finding": "没有蕾丝样卡时提供缎面颜色参考。",
+        "current_handling_boundary": "不能让客户据缎面样卡判断蕾丝触感或保证完全同色。",
+        "exact_quotes": [
+          "This dress features a delightful satin skirt with a romantic lace bodice. While we don't currently offer lace swatches, that doesn't mean you can't get a feel for the color! We'd be happy to send you satin samples in the same shade as we custom-dye the lace to match the satin shade. You may order it here "
+        ]
+      }
+    },
+    {
+      "id": 5729,
+      "external_id": 424,
+      "sn": "716657",
+      "question": "Is it possible to order a sample of the fabric in the ombre color as shown?",
+      "answer": "To order a fabric sample, please click here to order a random fabric sample and note that you need lace swatches for dress #460094.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "swatch_limits",
+      "source_hash": "dd7bcdb1bebae1d6f06e59a2ab3f1aa454fa115d8c2b0e80b32d5dd8ad29dc80",
+      "review": {
+        "historical_answer_assessment": "conflict",
+        "finding": "旧答复让客户买随机样卡并备注指定蕾丝。",
+        "current_handling_boundary": "与现行样卡面料范围冲突，不能用备注创造不支持的样卡服务。",
+        "exact_quotes": [
+          "To order a fabric sample, please click here to order a random fabric sample and note that you need lace swatches for dress #460094."
+        ]
+      }
+    },
+    {
+      "id": 5101,
+      "external_id": 1224,
+      "sn": "MK_703693",
+      "question": "Is it possible to get a sample of the Champagne color?",
+      "answer": "We're excited to tell you that the main fabric of this dress is taffeta. If you'd like to see and feel the material for yourself before making a decision, you can order samples here: https://www.dorriswedding.com/chiffon-fabric-sample-p311749.html",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "swatch_limits",
+      "source_hash": "8ac657b44e98fca31fb59f2202fd139123eba5076e554e9da5ab8594f9d1a6bd",
+      "review": {
+        "historical_answer_assessment": "mismatched",
+        "finding": "商品材料答为 taffeta，样卡链接却指向 chiffon 路径。",
+        "current_handling_boundary": "不能仅凭链接字样认定实物材料；核对目标样卡，异材质只作色彩参考。",
+        "exact_quotes": [
+          "We're excited to tell you that the main fabric of this dress is taffeta. If you'd like to see and feel the material for yourself before making a decision, you can order samples here: https://www.dorriswedding.com/chiffon-fabric-sample-p311749.html"
+        ]
+      }
+    },
+    {
+      "id": 3213,
+      "external_id": 3270,
+      "sn": "GC_313527",
+      "question": "Could I see the dress in Mauve? Can I order fabric samples?",
+      "answer": "While we don't have photos of it in mauve yet, I've attached photos of other dresses in that color to give you a good idea of our fabric and dye quality. Please be aware that lighting and screen settings can affect how the color appears.We're excited to tell you that this dress is crafted from beautiful chiffon fabric. If you'd like to see and feel the material for yourself before making a decision, you can order chiffon samples here ",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "swatch_limits",
+      "source_hash": "787bcc7030b631336613707fba4b8c9e09404c07419922baea20087779e5a3b7",
+      "review": {
+        "historical_answer_assessment": "usable_pattern",
+        "finding": "没有该款 Mauve 图时，提供他款图，并推荐本款 chiffon 样卡。",
+        "current_handling_boundary": "分别表达图片来源和实际样卡材料，旧链接需替换。",
+        "exact_quotes": [
+          "While we don't have photos of it in mauve yet, I've attached photos of other dresses in that color to give you a good idea of our fabric and dye quality. Please be aware that lighting and screen settings can affect how the color appears.We're excited to tell you that this dress is crafted from beautiful chiffon fabric. If you'd like to see and feel the material for yourself before making a decision, you can order chiffon samples here "
+        ]
+      }
+    },
+    {
+      "id": 2832,
+      "external_id": 3663,
+      "sn": "311747",
+      "question": "Can I get swatches in Dull Purple and Old Lavender?",
+      "answer": "Please note that we only provide color samples for the shades listed in our standard color chart. The colors you referenced are exclusive to specific dress styles and cannot be sampled for other designs.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "swatch_limits",
+      "source_hash": "af9aa1d4b01632597197f13d7758a7bb9a4420e21f54e8ca95d30a02e8cc1788",
+      "review": {
+        "historical_answer_assessment": "case_specific",
+        "finding": "对 Dull Purple/Old Lavender 提醒专款颜色与通用色卡区别。",
+        "current_handling_boundary": "色名只属于某款不证明所有其他款不可制作；查目标款与可用样卡。",
+        "exact_quotes": [
+          "Please note that we only provide color samples for the shades listed in our standard color chart. The colors you referenced are exclusive to specific dress styles and cannot be sampled for other designs."
+        ]
+      }
+    },
+    {
+      "id": 800,
+      "external_id": 5764,
+      "sn": "723500",
+      "question": "Can I get a color swatch of champagne and crème",
+      "answer": "We offer color swatches in satin, chiffon, and matte satin. You can check them out here: Color Swatches. Champagne and Cream are available for the satin swatch. Since this dress is made with lace and tulle, the satin swatches are for color reference only; the fabric texture and appearance may differ.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "swatch_limits",
+      "source_hash": "4d27bb5355833ebe27591177812de05fb5be46358422708ed7d66569e63552cc",
+      "review": {
+        "historical_answer_assessment": "usable_pattern",
+        "finding": "蕾丝/薄纱裙用 Champagne/Cream 缎面样卡，明确仅作颜色参考。",
+        "current_handling_boundary": "材料、触感和视觉效果仍有差别，不提供不存在的蕾丝/薄纱样卡。",
+        "exact_quotes": [
+          "We offer color swatches in satin, chiffon, and matte satin. You can check them out here: Color Swatches. Champagne and Cream are available for the satin swatch. Since this dress is made with lace and tulle, the satin swatches are for color reference only; the fabric texture and appearance may differ."
+        ]
+      }
+    },
+    {
+      "id": 6017,
+      "external_id": 79,
+      "sn": "334390",
+      "question": "is the fabric stretch satin?",
+      "answer": "This dress features a beautiful satin fabric has limited stretch, so please let us know if you have any concerns about sizing or if you'd prefer adjustments for optimal comfort.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "regional_properties",
+      "source_hash": "09f3a929fd8f5997b5b0df0803ee0d4ad020a15b893e2775bd78dc2a9c395800",
+      "review": {
+        "historical_answer_assessment": "case_specific",
+        "finding": "针对 stretch satin 回答该款 satin 弹性有限。",
+        "current_handling_boundary": "不能从 satin 名称本身推出具体弹性。",
+        "exact_quotes": [
+          "This dress features a beautiful satin fabric has limited stretch, so please let us know if you have any concerns about sizing or if you'd prefer adjustments for optimal comfort."
+        ]
+      }
+    },
+    {
+      "id": 4184,
+      "external_id": 2232,
+      "sn": "715305",
+      "question": "Is the top see through ?",
+      "answer": "This design features a delicate illusion back with sheer fabric for an ethereal touch, while the front bodice is lined with a nude-toned underlay that seamlessly blends with your skin. This creates beautiful contrast—airy elegance in back, modest coverage in front—all within one cohesive gown.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "regional_properties",
+      "source_hash": "ee7d1538240f2acc9be030c053614387ba9e2eb02e4225039436ef53c3b70bdd",
+      "review": {
+        "historical_answer_assessment": "usable_pattern",
+        "finding": "前胸有裸色内衬而背部透视，按部位解释。",
+        "current_handling_boundary": "不得把前胸有内衬概括为整件不透；肤色匹配保证不可外推。",
+        "exact_quotes": [
+          "This design features a delicate illusion back with sheer fabric for an ethereal touch, while the front bodice is lined with a nude-toned underlay that seamlessly blends with your skin. This creates beautiful contrast—airy elegance in back, modest coverage in front—all within one cohesive gown."
+        ]
+      }
+    },
+    {
+      "id": 2710,
+      "external_id": 3793,
+      "sn": "333908",
+      "question": "Is the materials satin stretchable and lace",
+      "answer": "The satin fabric has a nice stretch, giving you up to an extra inch of room. Just keep in mind that the lace sleeves don't stretch much, so selecting the correct size is key.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "regional_properties",
+      "source_hash": "cd738053c067ee0288c736f3719f89707da1578a41cb733dd603f00ec944970f",
+      "review": {
+        "historical_answer_assessment": "case_specific",
+        "finding": "缎面有弹性、蕾丝袖弹性小，分别回答。",
+        "current_handling_boundary": "旧答复额外一英寸空间不可当尺码余量规则。",
+        "exact_quotes": [
+          "The satin fabric has a nice stretch, giving you up to an extra inch of room. Just keep in mind that the lace sleeves don't stretch much, so selecting the correct size is key."
+        ]
+      }
+    },
+    {
+      "id": 2243,
+      "external_id": 4274,
+      "sn": "718174",
+      "question": "I have big arms. Is the arm stretching material? Or what's the measurement on the arms on a size 22",
+      "answer": "The sleeve are not stretchy, and here are the sleeve measurements for our size 22W:Armhole: 21 inches (53 cm)Arm Circumference: 16.7 inches (42.5 cm)",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "regional_properties",
+      "source_hash": "b36dec60d30805f5ae499acd1bb6b8f15a11cccdb186d83f41d73c42a1677ea1",
+      "review": {
+        "historical_answer_assessment": "case_specific",
+        "finding": "袖子不弹，并给出历史 size22W 袖窿和臂围。",
+        "current_handling_boundary": "不能跨商品或跨尺码使用旧数值，袖窿与臂围不能互换。",
+        "exact_quotes": [
+          "The sleeve are not stretchy, and here are the sleeve measurements for our size 22W:Armhole: 21 inches (53 cm)Arm Circumference: 16.7 inches (42.5 cm)"
+        ]
+      }
+    },
+    {
+      "id": 1491,
+      "external_id": 5060,
+      "sn": "718905",
+      "question": "Is there frabric in breast area and mid drift or is it see through",
+      "answer": "The bust is not see-through, but the waist area is sheer. If you prefer more coverage, choose \"Modest Look\" at checkout and describe your desired changes in your order notes. We'll handle the rest.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "regional_properties",
+      "source_hash": "d273d28e822f73e3533ab1646e1b762ce7de94e21c9744e16cc2ae376be4d449",
+      "review": {
+        "historical_answer_assessment": "usable_pattern",
+        "finding": "胸部不透而腰腹透视；另说明可加遮盖。",
+        "current_handling_boundary": "原款属性和支持修改分开，当前入口及能力仍需相应依据。",
+        "exact_quotes": [
+          "The bust is not see-through, but the waist area is sheer. If you prefer more coverage, choose \"Modest Look\" at checkout and describe your desired changes in your order notes. We'll handle the rest."
+        ]
+      }
+    },
+    {
+      "id": 1061,
+      "external_id": 5496,
+      "sn": "347590",
+      "question": "Is this bodice a bit see through?",
+      "answer": "Yes. The chest area is lined, but the bodice below the chest is sheer.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "regional_properties",
+      "source_hash": "e41dce5e7aa90d98dacce3371524c90f1ce7db15cbd18a0c99d8fc90fdbf939e",
+      "review": {
+        "historical_answer_assessment": "usable_pattern",
+        "finding": "胸部有内衬，但胸部以下上身透视。",
+        "current_handling_boundary": "有内衬不能覆盖其他部位不透结论。",
+        "exact_quotes": [
+          "Yes. The chest area is lined, but the bodice below the chest is sheer."
+        ]
+      }
+    },
+    {
+      "id": 5490,
+      "external_id": 744,
+      "sn": "717773",
+      "question": "Can the fabric be switched to liquid satin instead of chiffon?",
+      "answer": "While we don't have liquid satin fabrics, we have a similar acetate satin.We've attached a photo of this fabric for your reference.Let us know if this meets your expectations.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "material_and_options",
+      "source_hash": "da6a3442d1455c2697daaf8d0ea12adcf6cb5d2d410c122e7ff81b7de33483c0",
+      "review": {
+        "historical_answer_assessment": "conditional",
+        "finding": "没有 liquid satin，提供 acetate satin 替代并询问是否接受。",
+        "current_handling_boundary": "替代材料不是原要求已经满足，不能静默替换，也不能当作当前供应确认。",
+        "exact_quotes": [
+          "While we don't have liquid satin fabrics, we have a similar acetate satin.We've attached a photo of this fabric for your reference.Let us know if this meets your expectations."
+        ]
+      }
+    },
+    {
+      "id": 3332,
+      "external_id": 3148,
+      "sn": "334156",
+      "question": "What kind of lace is this dress #335690 made out of? Is it thin and light or rather thick and cotton like. Is it soft or stiff? I asked the chat if I could get a sample of the lace and they said no is there a way to get a sample of this lace? Thank you very much.",
+      "answer": "This beautiful dress is crafted with soft, thin polyester lace. While we don't have lace swatches available, we can send you a satin sample in your chosen color. The lace is expertly dyed to match the satin perfectly, so the sample will give you an excellent idea of the final, cohesive color.You can order it here: https://www.dorriswedding.com/satin-fabric-sample-p311747.html",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "material_and_options",
+      "source_hash": "e28aaab5c4ec41a75a8178ea546e83bbea406e56d4ca9dbf15556fdf41e4a0d3",
+      "review": {
+        "historical_answer_assessment": "usable_pattern",
+        "finding": "针对蕾丝软硬厚薄描述 soft thin polyester lace，再提供缎面颜色参考。",
+        "current_handling_boundary": "缎面不能证明蕾丝触感；不能保证两种材质颜色完全一致。",
+        "exact_quotes": [
+          "This beautiful dress is crafted with soft, thin polyester lace. While we don't have lace swatches available, we can send you a satin sample in your chosen color. The lace is expertly dyed to match the satin perfectly, so the sample will give you an excellent idea of the final, cohesive color.You can order it here: https://www.dorriswedding.com/satin-fabric-sample-p311747.html"
+        ]
+      }
+    },
+    {
+      "id": 1545,
+      "external_id": 5004,
+      "sn": "348813",
+      "question": "Can this dress be ordered in a different color polka dot fabric?",
+      "answer": "Yes. This polka-dot fabric is available in 13 color combinations. Please see the attached chart and choose your preferred option from 01 to 13. At checkout, enter the selected number in the Order Notes so our tailors can use that combination. Please note that customized items cannot be returned or exchanged.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "material_and_options",
+      "source_hash": "e858d2e14b2841a8894183ed354c6878c2e30ba0121763e719016aa28d9448af",
+      "review": {
+        "historical_answer_assessment": "case_specific",
+        "finding": "波点面料按专属图表01至13编号选择。",
+        "current_handling_boundary": "专属图案组合不是普通纯色色卡；图表与编号须当前且匹配，旧不可退不采用。",
+        "exact_quotes": [
+          "Yes. This polka-dot fabric is available in 13 color combinations. Please see the attached chart and choose your preferred option from 01 to 13. At checkout, enter the selected number in the Order Notes so our tailors can use that combination. Please note that customized items cannot be returned or exchanged."
+        ]
+      }
+    },
+    {
+      "id": 950,
+      "external_id": 5614,
+      "sn": "719431",
+      "question": "What is the difference between the dress showing color and  the white color or is that two different types of white and also the satin in the stretch satin? What’s the difference in which is best for the dress cause I need a little bit of stretch thank you",
+      "answer": "For this dress, the verified shown color is White, so “As Shown” and the White option refer to the same color rather than two different whites.This dress is made in regular Satin. Regular satin has a smooth sheen but limited stretch. Matte Stretch Satin has a more matte appearance and added stretch, but it is not the listed fabric for this dress. Since this dress has limited stretch, we recommend using our size chart carefully or choosing custom sizing for the best fit.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "material_and_options",
+      "source_hash": "66759b687aefa4751f426857393c229badb3e3206bf67857df0cd7483ff22519",
+      "review": {
+        "historical_answer_assessment": "usable_pattern",
+        "finding": "区分本款 regular Satin 与 Matte Stretch Satin，后者不是本款列出的材料。",
+        "current_handling_boundary": "介绍另一材料不等于本款可以更换；White/As Shown 映射必须当前核实。",
+        "exact_quotes": [
+          "For this dress, the verified shown color is White, so “As Shown” and the White option refer to the same color rather than two different whites.This dress is made in regular Satin. Regular satin has a smooth sheen but limited stretch. Matte Stretch Satin has a more matte appearance and added stretch, but it is not the listed fabric for this dress. Since this dress has limited stretch, we recommend using our size chart carefully or choosing custom sizing for the best fit."
+        ]
+      }
+    }
+  ]
+}

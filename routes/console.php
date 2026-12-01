@@ -11,13 +11,8 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('helpdesk:sync-incremental --silo=tickets')
-    ->everyTenMinutes()
-    ->timezone('Asia/Shanghai')
-    ->withoutOverlapping(10);
-
 Schedule::command('helpdesk:sync-incremental')
-    ->hourlyAt(5)
+    ->dailyAt('02:00')
     ->timezone('Asia/Shanghai')
     ->withoutOverlapping(30);
 
@@ -26,8 +21,8 @@ Schedule::command('helpdesk:analyze')
     ->timezone('Asia/Shanghai')
     ->withoutOverlapping(60);
 
-Schedule::command('chatbot:sync --chat-limit=80')
-    ->cron('17 */6 * * *')
+Schedule::command('chatbot:sync --chat-limit=320')
+    ->dailyAt('03:17')
     ->timezone('Asia/Shanghai')
     ->withoutOverlapping(30);
 
@@ -40,7 +35,8 @@ Schedule::command('product-questions:sync')
 Schedule::command('product-questions:reap-draft-requests')
     ->everyMinute()
     ->timezone('Asia/Shanghai')
-    ->withoutOverlapping(5);
+    ->withoutOverlapping(5)
+    ->when(fn () => config('qa_codex.engine') !== 'codex');
 
 Schedule::command('tickets:reap-draft-work-items')
     ->everyMinute()
@@ -57,12 +53,24 @@ Schedule::command('product-questions:draft-workflow-health --hours=1 --fail-on-u
     ->everyFiveMinutes()
     ->timezone('Asia/Shanghai')
     ->withoutOverlapping(5)
+    ->when(fn () => config('qa_codex.engine') !== 'codex')
     ->onFailure(fn () => Log::critical('Product question n8n Draft workflow health check failed.'));
 
 Schedule::command('tickets:assist')
     ->everyMinute()
     ->withoutOverlapping(5)
     ->onFailure(fn () => Log::error('Ticket assistance dispatch failed.'));
+
+// First-round scans are opt-in. Effect processing can reconcile old intents after sending is disabled.
+Schedule::command('contacts:multi-dress-scan --draft')
+    ->everyFiveMinutes()->withoutOverlapping(10)
+    ->when(fn () => config('customer_contacts.scan_enabled') && config('customer_contacts.mode') !== 'off');
+Schedule::command('contacts:multi-dress-process-effects')->everyMinute()->withoutOverlapping(10)
+    ->when(fn () => in_array(config('customer_contacts.mode'), ['shadow', 'live'], true));
+Schedule::command('contacts:multi-dress-check-waiting')->everyMinute()->withoutOverlapping(10)
+    ->when(fn () => in_array(config('customer_contacts.mode'), ['shadow', 'live'], true));
+Schedule::command('contacts:multi-dress-health --fail-on-unhealthy')->everyFiveMinutes()->withoutOverlapping(5)
+    ->onFailure(fn () => Log::warning('Multi-dress first-round workflow needs attention.'));
 
 Schedule::call(function (): void {
     if (! config('weknora.publish_enabled')) {

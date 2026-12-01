@@ -1,9 +1,12 @@
 @php
     $product = $question->product ?: [];
+    $availableImages = collect($question->images ?? [])->merge($uploadedImages)->unique('path')->values();
+    $selectedImagePaths = old('images_present') ? old('images', []) : ($preview['payload']['images'] ?? $availableImages->pluck('path')->all());
     $notification = $preview['notification']['status'] ?? null;
     $reviewLabels = ['unreviewed' => '未分析', 'reviewing' => '分析中', 'reviewed' => '已分析', 'ignored' => '已忽略'];
     $analysis = $question->analysis;
     $draftMatchesGuidance = data_get($draft?->facts, 'operator_guidance') === $question->draftGuidance();
+    $agentRun = $agentRun ?? null;
     $categories = \App\Models\ProductQuestionAnalysis::CATEGORIES;
     $scopes = \App\Models\ProductQuestionAnalysis::SCOPES;
     $answerability = \App\Models\ProductQuestionAnalysis::ANSWERABILITY;
@@ -54,7 +57,7 @@
         </div>
 
         @if($preview)
-            <div class="box box-warning">
+            <div id="qa-saved-preview" class="box box-warning">
                 <div class="box-header with-border"><h3 class="box-title">确认回复差异</h3></div>
                 <div class="box-body">
                     <p>确认令牌有效期至：{{ $preview['confirm_expires_at'] ?? '—' }} @if($notification) · 通知计划：<strong>{{ $notification }}</strong>@endif</p>
@@ -73,6 +76,16 @@
                     @empty
                         <p class="text-muted">没有字段变化。</p>
                     @endforelse
+                    @if(array_key_exists('images', $preview['payload']))
+                        <h4>本次回复的图片（{{ count($preview['payload']['images']) }} / 10）</h4>
+                        @foreach($preview['payload']['images'] as $path)
+                            @php($attachment = $availableImages->firstWhere('path', $path))
+                            @if($attachment)
+                                <a href="{{ $attachment['url'] }}" target="_blank" rel="noopener noreferrer"><img src="{{ $attachment['url'] }}" alt="本次回复的图片" style="max-width:150px;max-height:120px;margin:0 8px 8px 0"></a>
+                            @endif
+                        @endforeach
+                        @if(!$preview['payload']['images'])<p class="text-warning">本次回复不带图片；已有图片会被移除。</p>@endif
+                    @endif
                 </div>
                 <div class="box-footer">
                     <form method="post" action="{{ admin_url('product-questions/'.$question->external_id.'/confirm-reply') }}" style="display:inline">
@@ -87,6 +100,19 @@
         <div class="box box-{{ $draft?->status === 'generated' ? 'success' : ($draft ? 'warning' : 'default') }}">
             <div class="box-header with-border"><h3 class="box-title">AI Draft（仅草稿）</h3></div>
             <div class="box-body">
+                @if($agentRun)
+                    @php($agentLabels = ['queued' => '等待处理', 'running' => '正在查阅资料并拟回复', 'review_ready' => '草稿可审核', 'needs_confirmation' => '等待业务确认', 'failed' => '技术问题待处理', 'stale' => '依据变化，需重新处理', 'superseded' => '已回复、关闭或移除', 'published_by_human' => '已由人工确认发布'])
+                    <p><strong>Codex：{{ $agentLabels[$agentRun->status] ?? $agentRun->status }}</strong> · 试运行，人工最终发布</p>
+                    @if($agentRun->confirmation_questions)
+                        <div class="callout callout-warning"><strong>需要您确认</strong><ul>@foreach($agentRun->confirmation_questions as $confirmation)<li>{{ $confirmation }}</li>@endforeach</ul><p>请将确认结论填入下方「指导补充」，再生成草稿。结论仅用于本题。</p></div>
+                    @endif
+                    @if($agentRun->error_message)<div class="callout callout-danger">{{ $agentRun->error_message }}</div>@endif
+                    @if(data_get($agentRun->candidate, 'answer_zh'))<p><strong>中文对照</strong></p><div class="qa-content">{{ data_get($agentRun->candidate, 'answer_zh') }}</div>@endif
+                    @if(in_array($agentRun->status, ['queued', 'running'], true))
+                        <script>window.setTimeout(function () { var guidance = document.getElementById('qa-draft-guidance'); if (!guidance || guidance.value === guidance.defaultValue) window.location.reload(); }, 10000);</script>
+                    @endif
+                    <hr>
+                @endif
                 @if($draft)
                     @if(!$draftMatchesGuidance)
                         <div class="alert alert-warning">指导补充已变化，下方为旧草稿，请重新生成。</div>
@@ -94,7 +120,7 @@
                     <dl class="qa-kv">
                         <dt>状态</dt><dd>{{ $draft->status }}</dd>
                         <dt>意图</dt><dd>{{ implode('、', $draft->intents ?: []) ?: '—' }}</dd>
-                        <dt>建议可见性</dt><dd>{{ $draft->recommended_visible ? '公开' : '隐藏/私密' }}</dd>
+                        <dt>建议可见性</dt><dd>{{ $draft->recommended_visible ? '公开' : '隐藏' }}</dd>
                         @if($serviceStrategy = data_get($draft->usage, 'decision_review.plan.service_strategy'))
                             <dt>回复方向</dt><dd>{{ ['answer' => '本轮回答', 'email_handoff' => '邮件继续咨询', 'human_review' => '人工核实'][$serviceStrategy['response_mode'] ?? ''] ?? '—' }}</dd>
                             <dt>判断依据</dt><dd>{{ $serviceStrategy['reason'] ?? '—' }}</dd>
@@ -134,30 +160,89 @@
                         @if($question->draft_guidance_updated_at)<small class="text-muted">最近保存：{{ $question->draft_guidance_updated_at->format('Y-m-d H:i:s') }}</small>@endif
                     </div>
                     <button class="btn btn-default" type="submit" formaction="{{ admin_url('product-questions/'.$question->external_id.'/guidance') }}">保存指导补充</button>
-                    <button class="btn btn-success" type="submit" @if($draftRequest && in_array($draftRequest->status, ['queued', 'running'], true)) disabled @endif><i class="fa fa-magic"></i> {{ $draft ? '检查并复用 Draft' : '通过 n8n 生成 Draft' }}</button>
-                    @if($draft)<button class="btn btn-warning" type="submit" name="force" value="1" @if($draftRequest && in_array($draftRequest->status, ['queued', 'running'], true)) disabled @endif><i class="fa fa-refresh"></i> 强制重新生成</button>@endif
+                    <button class="btn btn-success" type="submit" @if((int)$question->status !== 1 || ($draftRequest && in_array($draftRequest->status, ['queued', 'running'], true))) disabled @endif><i class="fa fa-magic"></i> {{ config('qa_codex.engine') === 'codex' ? '通过 Codex 调查并生成草稿' : ($draft ? '检查并复用 Draft' : '通过 n8n 生成 Draft') }}</button>
+                    @if($draft)<button class="btn btn-warning" type="submit" name="force" value="1" @if((int)$question->status !== 1 || ($draftRequest && in_array($draftRequest->status, ['queued', 'running'], true))) disabled @endif><i class="fa fa-refresh"></i> 强制重新生成</button>@endif
                     <span class="text-muted" style="margin-left:8px">修改补充后需重新生成；生成后仍需人工核对，并继续走 Preview → Confirm。</span>
                 </form>
             </div>
         </div>
 
+        @if((int)$question->status === 1)
         <div class="box box-solid">
             <div class="box-header with-border"><h3 class="box-title">{{ $preview ? '重新 Preview' : '回复问答' }}</h3></div>
             <form method="post" action="{{ admin_url('product-questions/'.$question->external_id.'/preview-reply') }}">
                 @csrf<input type="hidden" name="site_id" value="{{ $site->id }}">
                 <div class="box-body">
                     @if($errors->any())<div class="alert alert-danger"><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
-                    <div class="form-group"><label>回答（HTML）</label><textarea id="qa-answer-source" class="form-control" name="answer" rows="8" required maxlength="100000">{{ old('answer', $draft?->status === 'generated' && $draftMatchesGuidance ? app(\App\Services\ProductQuestions\ProductQuestionReplyFormatter::class)->format($draft->answer() ?? '') : $question->answer) }}</textarea></div>
+                    <div class="form-group"><label>回答（HTML）</label><textarea id="qa-answer-source" class="form-control" name="answer" rows="8" required maxlength="100000">{{ old('answer', $preview['payload']['answer'] ?? ($draft?->status === 'generated' && $draftMatchesGuidance ? app(\App\Services\ProductQuestions\ProductQuestionReplyFormatter::class)->format($draft->answer() ?? '') : $question->answer)) }}</textarea></div>
                     <div class="form-group"><label>实时效果预览</label>
                         <iframe id="qa-answer-preview" title="回答实时效果预览" sandbox="" style="display:block;width:100%;height:260px;border:1px solid #ddd;background:#fff"></iframe>
                         <p class="help-block">上方编辑 HTML，下方实时显示链接、段落和换行；点击“生成 Preview”后再核对修改差异。</p>
                     </div>
-                    <div class="form-group"><label>前端展示</label><select class="form-control" name="visible" required><option value="1" @selected((string)old('visible', $draft ? ($draft->recommended_visible ? '1' : '0') : ($question->visible ? '1' : '0')) === '1')>展示</option><option value="0" @selected((string)old('visible', $draft ? ($draft->recommended_visible ? '1' : '0') : ($question->visible ? '1' : '0')) === '0')>隐藏</option></select></div>
-                    <div class="form-group"><label>操作原因 <span class="text-muted">（可选）</span></label><input class="form-control" name="reason" value="{{ old('reason') }}" maxlength="1000" placeholder="工单号或业务依据（如有）"></div>
-                    <p class="help-block">先 Preview，不会立即修改站点数据。当前阶段不修改图片和 helpful 数值。</p>
+                    <div class="form-group" id="qa-image-editor" data-upload-url="{{ admin_url('product-questions/'.$question->external_id.'/images') }}">
+                        <label>回复图片</label>
+                        <input type="hidden" name="images_present" value="1">
+                        <p class="help-block">JPG / JPEG，每张不超过 2 MB，每次回复最多 10 张。勾选的图片会随正文一起预览；取消勾选表示从本次回复移除。</p>
+                        <div id="qa-image-list">
+                            @foreach($availableImages as $image)
+                                <label style="display:inline-block;vertical-align:top;margin:0 12px 12px 0;font-weight:normal">
+                                    <a href="{{ $image['url'] }}" target="_blank" rel="noopener noreferrer"><img src="{{ $image['url'] }}" alt="回复图片" style="display:block;max-width:150px;max-height:120px;margin-bottom:6px"></a>
+                                    <input type="checkbox" name="images[]" value="{{ $image['path'] }}" @checked(in_array($image['path'], $selectedImagePaths, true))> 随回复发送
+                                </label>
+                            @endforeach
+                        </div>
+                        <input type="file" id="qa-image-file" accept="image/jpeg,.jpg,.jpeg" style="display:inline-block;max-width:280px">
+                        <button type="button" class="btn btn-default" id="qa-image-upload" @disabled(!$question->remote_present || $question->name === '__CSI_N8N_REPLAY__')>上传回复图片</button>
+                        <p id="qa-image-status" role="status" class="help-block"></p>
+                        <p class="help-block">上传只保存图片素材，不会修改问答或通知客户。待选图片保留在当前登录会话，请随后生成 Preview。设计示例图请在正文中注明仅用于确认设计，不能作为成衣实拍或最终效果保证。</p>
+                    </div>
+                    <div class="form-group"><label>是否公开</label><select class="form-control" name="visible" required><option value="1" @selected((string)old('visible', $preview['payload']['visible'] ?? ($draft ? ($draft->recommended_visible ? '1' : '0') : ($question->visible ? '1' : '0'))) === '1')>公开</option><option value="0" @selected((string)old('visible', $preview['payload']['visible'] ?? ($draft ? ($draft->recommended_visible ? '1' : '0') : ($question->visible ? '1' : '0'))) === '0')>隐藏</option></select>
+                        <p class="help-block">后台编辑可自主决定是否公开。AI 可见性建议和安全、质量标记供审核参考；请核对回复内容和客户隐私后提交。</p>
+                    </div>
+                    <div class="form-group"><label>操作原因 <span class="text-muted">（可选）</span></label><input class="form-control" name="reason" value="{{ old('reason', $preview['payload']['reason'] ?? '') }}" maxlength="1000" placeholder="工单号或业务依据（如有）"></div>
+                    <p class="help-block">先 Preview，核对正文、图片与展示设置，再由人工确认提交。</p>
                 </div>
                 <div class="box-footer"><button class="btn btn-primary" type="submit">生成 Preview</button></div>
             </form>
+        </div>
+        @endif
+
+        <div class="box box-warning">
+            <div class="box-header with-border"><h3 class="box-title">关闭问题</h3></div>
+            @if((int)$question->status !== 1)
+                <div class="box-body"><p>问题已关闭，不能继续回复。</p><p>关闭原因：{{ $question->close_reason ?: '—' }}</p></div>
+            @elseif($question->remote_present && $question->name !== '__CSI_N8N_REPLAY__')
+                <div class="box-body">
+                    <p class="help-block">关闭后保留问题记录，并移出待回复范围。先预览差异，再人工确认关闭。</p>
+                    @if($closePreview)
+                        <h4>确认关闭差异</h4>
+                        <p>确认令牌有效期至：{{ $closePreview['confirm_expires_at'] ?? '—' }}</p>
+                        @foreach(($closePreview['changes'] ?? []) as $field => $change)
+                            <div class="qa-change"><strong>{{ $field }}</strong>
+                                @foreach(['before' => '修改前', 'after' => '修改后'] as $side => $label)
+                                    <div><small>{{ $label }}</small><br>{{ is_scalar($change[$side] ?? null) || ($change[$side] ?? null) === null ? ($change[$side] ?? 'null') : json_encode($change[$side], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}</div>
+                                @endforeach
+                            </div>
+                        @endforeach
+                        <p>关闭原因：{{ $closePreview['payload']['reason'] }}</p>
+                        <form method="post" action="{{ admin_url('product-questions/'.$question->external_id.'/confirm-close') }}" style="margin-top:12px">
+                            @csrf<input type="hidden" name="site_id" value="{{ $site->id }}">
+                            <button class="btn btn-warning" type="submit">人工确认关闭问题</button>
+                        </form>
+                        <hr>
+                    @endif
+                    <form method="post" action="{{ admin_url('product-questions/'.$question->external_id.'/preview-close') }}">
+                        @csrf<input type="hidden" name="site_id" value="{{ $site->id }}">
+                        <div class="form-group"><label for="qa-close-reason">关闭原因（必填）</label>
+                            <textarea id="qa-close-reason" class="form-control" name="reason" rows="2" required maxlength="1000">{{ old('reason', $closePreview['payload']['reason'] ?? '') }}</textarea>
+                            @error('reason')<div class="text-danger">{{ $message }}</div>@enderror
+                        </div>
+                        <button class="btn btn-default" type="submit">生成关闭 Preview</button>
+                    </form>
+                </div>
+            @else
+                <div class="box-body"><p class="text-muted">当前记录不支持远端关闭。</p></div>
+            @endif
         </div>
 
         <div class="box box-info">
@@ -288,5 +373,73 @@
     }
     source.addEventListener('input', render);
     render();
+})();
+
+(function () {
+    var editor = document.getElementById('qa-image-editor');
+    if (!editor) return;
+    var form = editor.closest('form');
+    var list = document.getElementById('qa-image-list');
+    var file = document.getElementById('qa-image-file');
+    var button = document.getElementById('qa-image-upload');
+    var status = document.getElementById('qa-image-status');
+    var uploading = false;
+    function invalidatePreview() {
+        var saved = document.getElementById('qa-saved-preview');
+        if (saved) saved.style.display = 'none';
+    }
+    form.addEventListener('input', invalidatePreview);
+    form.addEventListener('change', invalidatePreview);
+    form.addEventListener('submit', function (event) {
+        if (uploading) { event.preventDefault(); status.textContent = '请等待图片上传完成，再生成 Preview。'; }
+        else if (file.files.length) { event.preventDefault(); status.textContent = '所选图片尚未上传，请先点击“上传回复图片”。'; }
+    });
+    button.addEventListener('click', async function () {
+        if (uploading) return;
+        if (!file.files.length) { status.textContent = '请先选择 JPG 图片。'; return; }
+        if (file.files[0].size > 2048 * 1024) { status.textContent = '图片不能超过 2 MB。'; return; }
+        if (list.querySelectorAll('input:checked').length >= 10) { status.textContent = '每次回复最多 10 张图片，请先取消勾选多余图片。'; return; }
+        uploading = true;
+        button.disabled = true;
+        status.textContent = '正在上传图片，请稍候…';
+        var data = new FormData();
+        data.append('_token', form.querySelector('input[name="_token"]').value);
+        data.append('site_id', form.querySelector('input[name="site_id"]').value);
+        data.append('reason', form.querySelector('input[name="reason"]').value);
+        data.append('image', file.files[0]);
+        try {
+            var response = await fetch(editor.dataset.uploadUrl, { method: 'POST', body: data,
+                credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+            var result = await response.json();
+            if (!response.ok || !result.image) {
+                var errors = result.errors ? Object.values(result.errors).flat().join(' ') : '';
+                throw new Error(errors || result.message || '图片上传失败，请检查连接。');
+            }
+            var image = result.image;
+            var existing = Array.from(list.querySelectorAll('input')).find(function (input) { return input.value === image.path; });
+            if (existing) { existing.checked = true; }
+            else {
+                var label = document.createElement('label');
+                label.style.cssText = 'display:inline-block;vertical-align:top;margin:0 12px 12px 0;font-weight:normal';
+                var link = document.createElement('a');
+                link.href = image.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+                var thumbnail = document.createElement('img');
+                thumbnail.src = image.url; thumbnail.alt = '回复图片';
+                thumbnail.style.cssText = 'display:block;max-width:150px;max-height:120px;margin-bottom:6px';
+                link.appendChild(thumbnail); label.appendChild(link);
+                var checkbox = document.createElement('input');
+                checkbox.type = 'checkbox'; checkbox.name = 'images[]'; checkbox.value = image.path; checkbox.checked = true;
+                label.appendChild(checkbox); label.appendChild(document.createTextNode(' 随回复发送')); list.appendChild(label);
+            }
+            file.value = '';
+            invalidatePreview();
+            status.textContent = result.message;
+        } catch (error) {
+            status.textContent = error.message || '图片上传失败，请检查连接。';
+        } finally {
+            uploading = false;
+            button.disabled = false;
+        }
+    });
 })();
 </script>

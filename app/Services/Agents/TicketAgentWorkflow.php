@@ -7,6 +7,7 @@ use App\Models\ConversationDraft;
 use App\Models\WorkItem;
 use App\Services\TicketWork\TicketOrderWorkbench;
 use App\Services\TicketWork\TicketRuntimeCaseManager;
+use App\Support\JsonValue;
 use Encore\Admin\Auth\Database\Administrator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -55,7 +56,7 @@ class TicketAgentWorkflow
         try {
             $ticket = Conversation::findOrFail(data_get($item->input_snapshot, 'conversation_id'));
             $tools = new TicketAgentTools($ticket, (string) data_get($item->input_snapshot, 'provider'));
-            if ($item->workflow_version !== self::VERSION || data_get($item->input_snapshot, 'runtime') !== $tools->runtime() || ! hash_equals($item->input_hash, $tools->hash()) || $item->deadline_at?->isPast()) {
+            if ($item->workflow_version !== self::VERSION || ! JsonValue::equals(data_get($item->input_snapshot, 'runtime'), $tools->runtime()) || ! hash_equals($item->input_hash, $tools->hash()) || $item->deadline_at?->isPast()) {
                 WorkItem::whereKey($item->id)->where('status', 'running')->update(['status' => 'stale', 'error_message' => 'Ticket input, policy or Agent runtime changed, or the queued task expired.', 'finished_at' => now()]);
 
                 return $item->fresh();
@@ -161,7 +162,7 @@ class TicketAgentWorkflow
             $tools->assertCurrent();
 
             return $item->workflow_version === self::VERSION
-                && data_get($item->input_snapshot, 'runtime') === $tools->runtime()
+                && JsonValue::equals(data_get($item->input_snapshot, 'runtime'), $tools->runtime())
                 && hash_equals((string) $item->input_hash, $tools->hash());
         } catch (Throwable) {
             return false;

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -16,11 +17,11 @@ return new class extends Migration
             $table->string('status')->default('observed');
             $table->string('site_key')->nullable();
             $table->text('applicability')->nullable();
-            $table->json('required_facts')->default('[]');
-            $table->json('policy_rules')->default('[]');
-            $table->json('action_steps')->default('[]');
-            $table->json('prohibited_claims')->default('[]');
-            $table->json('escalation_rules')->default('[]');
+            $table->json('required_facts')->default(new Expression("('[]')"));
+            $table->json('policy_rules')->default(new Expression("('[]')"));
+            $table->json('action_steps')->default(new Expression("('[]')"));
+            $table->json('prohibited_claims')->default(new Expression("('[]')"));
+            $table->json('escalation_rules')->default(new Expression("('[]')"));
             $table->text('source_notes')->nullable();
             $table->unsignedInteger('version')->default(1);
             $table->unsignedBigInteger('reviewed_by')->nullable();
@@ -32,12 +33,12 @@ return new class extends Migration
 
         Schema::table('decision_nodes', function (Blueprint $table): void {
             $table->string('lifecycle_stage')->nullable()->after('scenario_key')->index();
-            $table->json('intents')->default('[]')->after('request_summary');
-            $table->json('required_facts')->default('[]')->after('missing_facts');
-            $table->json('required_actions')->default('[]')->after('required_facts');
+            $table->json('intents')->default(new Expression("('[]')"))->after('request_summary');
+            $table->json('required_facts')->default(new Expression("('[]')"))->after('missing_facts');
+            $table->json('required_actions')->default(new Expression("('[]')"))->after('required_facts');
             $table->text('response_strategy')->nullable()->after('required_actions');
-            $table->json('knowledge_gaps')->default('[]')->after('response_strategy');
-            $table->json('prohibited_claims')->default('[]')->after('knowledge_gaps');
+            $table->json('knowledge_gaps')->default(new Expression("('[]')"))->after('response_strategy');
+            $table->json('prohibited_claims')->default(new Expression("('[]')"))->after('knowledge_gaps');
         });
 
         Schema::create('knowledge_research_batches', function (Blueprint $table): void {
@@ -66,7 +67,7 @@ return new class extends Migration
 
         Schema::create('knowledge_research_batch_items', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('knowledge_research_batch_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('knowledge_research_batch_id')->constrained(indexName: 'knowledge_research_batch_items_knowledge_researc_a380ed28a7')->cascadeOnDelete();
             $table->foreignId('conversation_id')->constrained()->cascadeOnDelete();
             $table->foreignId('decision_case_id')->nullable()->constrained()->nullOnDelete();
             $table->string('status')->default('selected')->index();
@@ -86,16 +87,16 @@ return new class extends Migration
             $table->string('problem_type')->nullable()->index();
             $table->string('title');
             $table->text('definition');
-            $table->json('inclusion_rules')->default('[]');
-            $table->json('exclusion_rules')->default('[]');
-            $table->json('required_facts')->default('[]');
-            $table->json('decision_tree')->default('[]');
-            $table->json('reply_strategy')->default('[]');
-            $table->json('reply_templates')->default('[]');
-            $table->json('required_actions')->default('[]');
-            $table->json('prohibited_claims')->default('[]');
-            $table->json('uncertainties')->default('[]');
-            $table->json('evidence_decision_node_ids')->default('[]');
+            $table->json('inclusion_rules')->default(new Expression("('[]')"));
+            $table->json('exclusion_rules')->default(new Expression("('[]')"));
+            $table->json('required_facts')->default(new Expression("('[]')"));
+            $table->json('decision_tree')->default(new Expression("('[]')"));
+            $table->json('reply_strategy')->default(new Expression("('[]')"));
+            $table->json('reply_templates')->default(new Expression("('[]')"));
+            $table->json('required_actions')->default(new Expression("('[]')"));
+            $table->json('prohibited_claims')->default(new Expression("('[]')"));
+            $table->json('uncertainties')->default(new Expression("('[]')"));
+            $table->json('evidence_decision_node_ids')->default(new Expression("('[]')"));
             $table->string('knowledge_status')->default('observed')->index();
             $table->string('review_status')->default('candidate')->index();
             $table->string('source_hash', 64);
@@ -114,10 +115,10 @@ return new class extends Migration
             $table->string('question_key')->index();
             $table->text('question');
             $table->text('why_it_matters');
-            $table->json('options')->default('[]');
+            $table->json('options')->default(new Expression("('[]')"));
             $table->text('provisional_safe_handling');
-            $table->json('affected_scenario_keys')->default('[]');
-            $table->json('evidence_decision_node_ids')->default('[]');
+            $table->json('affected_scenario_keys')->default(new Expression("('[]')"));
+            $table->json('evidence_decision_node_ids')->default(new Expression("('[]')"));
             $table->string('status')->default('open')->index();
             $table->text('resolution')->nullable();
             $table->unsignedBigInteger('resolved_by')->nullable();

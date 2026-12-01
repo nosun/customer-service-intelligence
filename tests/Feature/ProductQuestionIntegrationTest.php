@@ -14,6 +14,7 @@ use Encore\Admin\Auth\Database\Administrator;
 use Encore\Admin\Auth\Database\Role;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
@@ -131,11 +132,144 @@ class ProductQuestionIntegrationTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_safe_individual_case_can_be_previewed_publicly_despite_hidden_recommendation(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question([
+            'id' => 908,
+            'question' => 'Can you use my daughter’s measurements and add an adjustable back?',
+        ]));
+        $question = ProductQuestion::where('external_id', 908)->firstOrFail();
+        $draft = $question->drafts()->create([
+            'status' => 'generated',
+            'model' => 'test',
+            'prompt_version' => 'test',
+            'input_hash' => hash('sha256', '908'),
+            'intents' => ['request_custom_size', 'request_change_back'],
+            'recommended_visible' => false,
+            'safety_flags' => [],
+            'answer_en' => 'Yes, please select Custom Size and describe the adjustable back in Order Notes.',
+            'usage' => ['decision_review' => ['plan' => ['service_strategy' => [
+                'public_value' => 'individual_case',
+                'recommended_visible' => false,
+            ]]]],
+        ]);
+        Http::fake(['*' => Http::response([
+            'success' => true,
+            'code' => 'OK',
+            'data' => ['operation' => ['confirm_token' => 'public-preview-token']],
+        ])]);
+
+        $this->post('/admin/product-questions/908/preview-reply', [
+            'site_id' => $site->id,
+            'answer' => $draft->answer_en,
+            'visible' => '1',
+        ])->assertSessionHasNoErrors()
+            ->assertRedirect("/admin/product-questions/908?site_id={$site->id}");
+
+        $this->assertSame(1, session("product_question_preview.{$site->id}.908.payload.visible"));
+        $this->assertFalse($draft->fresh()->recommended_visible);
+        Http::assertSentCount(1);
+    }
+
+    public function test_backend_editor_controls_visibility_despite_ai_review_flags(): void
+    {
+        $administrator = $this->administrator();
+        $this->actingAs($administrator, 'admin');
+        $site = $this->site();
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        $question = ProductQuestion::where('external_id', 120)->firstOrFail();
+        $draft = $question->drafts()->create([
+            'status' => 'generated',
+            'model' => 'test',
+            'prompt_version' => 'test',
+            'input_hash' => hash('sha256', 'private'),
+            'recommended_visible' => true,
+        ]);
+
+        Http::fake(['*' => Http::response([
+            'success' => true,
+            'code' => 'OK',
+            'data' => ['operation' => ['confirm_token' => 'editor-preview-token']],
+        ])]);
+        $draft->update([
+            'status' => 'blocked',
+            'recommended_visible' => false,
+            'safety_flags' => ['missing_essential_product_construction_evidence', 'human_verification_required'],
+        ]);
+        $draftBefore = $draft->fresh()->getAttributes();
+        foreach (['1', '0'] as $visible) {
+            $this->post('/admin/product-questions/120/preview-reply', [
+                'site_id' => $site->id,
+                'answer' => 'The blouse is shown in the product images.',
+                'visible' => $visible,
+            ])->assertSessionHasNoErrors()
+                ->assertRedirect("/admin/product-questions/120?site_id={$site->id}");
+
+            $this->assertSame((int) $visible, session("product_question_preview.{$site->id}.120.payload.visible"));
+            $this->assertDatabaseHas('product_question_draft_feedback', [
+                'id' => session("product_question_preview.{$site->id}.120.draft_feedback_id"),
+                'product_question_draft_id' => $draft->id,
+                'final_visible' => (int) $visible,
+                'reviewed_by' => $administrator->id,
+            ]);
+            $this->assertSame($draftBefore, $draft->fresh()->getAttributes());
+        }
+
+        Http::assertSentCount(2);
+    }
+
+    public function test_public_preview_still_blocks_private_intents_and_identifiers(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        $question = ProductQuestion::where('external_id', 120)->firstOrFail();
+        $draft = $question->drafts()->create([
+            'status' => 'generated',
+            'model' => 'test',
+            'prompt_version' => 'test',
+            'input_hash' => hash('sha256', 'private'),
+            'recommended_visible' => true,
+        ]);
+
+        Http::fake();
+        foreach ([
+            ['intents' => ['ask_order_status']],
+            ['intents' => ['ask_tracking']],
+            ['intents' => ['ask_refund']],
+            ['missing_facts' => ['private_order_lookup']],
+            ['answer' => 'We will email customer@example.com.'],
+            ['answer' => 'Your order DA12345678 is being made.'],
+        ] as $case) {
+            $answer = $case['answer'] ?? 'We can help with your request.';
+            unset($case['answer']);
+            $draft->update(array_merge(['intents' => [], 'missing_facts' => [], 'safety_flags' => []], $case));
+            $this->post('/admin/product-questions/120/preview-reply', [
+                'site_id' => $site->id,
+                'answer' => $answer,
+                'visible' => '1',
+            ])->assertSessionHasErrors('visible');
+        }
+
+        Http::assertNothingSent();
+    }
+
     public function test_reply_requires_preview_and_confirm_reuses_the_saved_payload_and_idempotency_key(): void
     {
         $this->actingAs($this->administrator(), 'admin');
         $site = $this->site();
         app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        $draft = ProductQuestion::where('external_id', 120)->firstOrFail()->drafts()->create([
+            'status' => 'blocked',
+            'model' => 'test',
+            'prompt_version' => 'test',
+            'input_hash' => hash('sha256', 'flagged-draft'),
+            'recommended_visible' => false,
+            'safety_flags' => ['human_verification_required'],
+            'answer_en' => 'We need to verify the shipping estimate.',
+        ]);
         $previewCalls = 0;
         Http::fake(function (Request $request) use (&$previewCalls) {
             if ($request->method() === 'PATCH' && ($request->data()['preview'] ?? false)) {
@@ -186,6 +320,7 @@ class ProductQuestionIntegrationTest extends TestCase
         $this->assertDatabaseHas('product_question_draft_feedback', [
             'id' => $saved['draft_feedback_id'],
             'product_question_id' => ProductQuestion::where('external_id', 120)->value('id'),
+            'product_question_draft_id' => $draft->id,
             'status' => 'previewed',
             'final_answer' => '<p>Ships in 48 hours.</p>',
             'review_reason' => 'Ticket CS-300 reviewed',
@@ -197,6 +332,8 @@ class ProductQuestionIntegrationTest extends TestCase
             ->assertSee('id="qa-answer-preview"', false)
             ->assertSee('<div class="qa-content">Ships in 48 hours.</div>', false)
             ->assertSee('Ships in 48 hours.')
+            ->assertSee('后台编辑可自主决定是否公开。')
+            ->assertSee('human_verification_required')
             ->assertSee('will_queue');
 
         $this->post('/admin/product-questions/120/confirm-reply', ['site_id' => $site->id])
@@ -211,6 +348,9 @@ class ProductQuestionIntegrationTest extends TestCase
             'external_id' => 120,
             'reply_status' => 'answered',
         ]);
+        $this->assertSame('blocked', $draft->fresh()->status);
+        $this->assertSame(['human_verification_required'], $draft->fresh()->safety_flags);
+        $this->assertFalse($draft->fresh()->recommended_visible);
 
         Http::assertSent(function (Request $request) use ($saved): bool {
             return $request->method() === 'PATCH'
@@ -835,6 +975,274 @@ class ProductQuestionIntegrationTest extends TestCase
         $this->assertSame('error', session('toastr')->first('type'));
         $this->post($url, ['site_id' => $site->id])->assertRedirect($redirect);
         $this->assertSame('success', session('toastr')->first('type'));
+    }
+
+    public function test_question_close_requires_preview_then_confirms_with_the_same_reason_and_syncs_state(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        $question = app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        $key = "product_question_close_preview.{$site->id}.120";
+        Http::preventStrayRequests();
+        Http::fake(['dressafford.test/api/admin/product-questions/120/close' => Http::sequence()
+            ->push(['success' => true, 'data' => ['operation' => [
+                'confirm_token' => 'close-token', 'confirm_expires_at' => now()->addMinutes(10)->toIso8601String(),
+                'changes' => ['status' => ['before' => 1, 'after' => 0], 'close_reason' => ['before' => null, 'after' => 'No reply needed']],
+            ]]])
+            ->push(['success' => true, 'data' => ['question' => $this->question([
+                'status' => 0, 'status_text' => '已关闭', 'needs_reply' => false, 'close_reason' => 'No reply needed',
+                'close_operator' => ['source' => 'api', 'closed_at' => now()->toDateTimeString()],
+            ])]])]);
+        $this->post('/admin/product-questions/120/confirm-close', ['site_id' => $site->id])->assertUnprocessable();
+        Http::assertNothingSent();
+        $this->get('/admin/product-questions/120?site_id='.$site->id)->assertOk()->assertSee('关闭问题');
+        $this->post('/admin/product-questions/120/preview-close', [
+            'site_id' => $site->id, 'reason' => 'No reply needed',
+        ])->assertRedirect('/admin/product-questions/120?site_id='.$site->id);
+        $saved = session($key);
+        $this->assertSame('close-token', $saved['confirm_token']);
+        $this->assertNotEmpty($saved['idempotency_key']);
+        $this->assertSame(1, $question->fresh()->status);
+        $this->get('/admin/product-questions/120?site_id='.$site->id)
+            ->assertOk()->assertSee('确认关闭差异')->assertSee('No reply needed');
+        $this->post('/admin/product-questions/120/confirm-close', [
+            'site_id' => $site->id, 'reason' => 'Tampered reason',
+        ])->assertRedirect('/admin/product-questions/120?site_id='.$site->id);
+        $this->assertNull(session($key));
+        $this->assertSame(0, $question->fresh()->status);
+        $this->assertFalse($question->fresh()->needs_reply);
+        $this->assertSame('No reply needed', $question->fresh()->close_reason);
+        Http::assertSentCount(2);
+        Http::assertSent(fn (Request $request): bool => $request->method() === 'PATCH'
+            && ($request->data()['preview'] ?? false) === true && $request['reason'] === 'No reply needed');
+        Http::assertSent(fn (Request $request): bool => $request->method() === 'PATCH'
+            && ($request->data()['confirm_token'] ?? null) === 'close-token' && $request['reason'] === 'No reply needed'
+            && $request->hasHeader('Idempotency-Key', $saved['idempotency_key']));
+        $this->get('/admin/product-questions/120?site_id='.$site->id)
+            ->assertOk()->assertSee('已关闭')->assertDontSee('生成关闭 Preview');
+        $this->get('/admin/product-questions?site_id='.$site->id.'&reply_status=unanswered')
+            ->assertOk()->assertDontSee('When will this ship?');
+        $this->get('/admin/product-questions?site_id='.$site->id.'&reply_status=closed')
+            ->assertOk()->assertSee('When will this ship?')->assertSee('已关闭');
+    }
+
+    public function test_close_rejects_invalid_reason_disabled_sites_and_non_business_questions(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        $question = app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        foreach ([null, '', '   ', str_repeat('x', 1001)] as $reason) {
+            $this->postJson('/admin/product-questions/120/preview-close', ['site_id' => $site->id, 'reason' => $reason])
+                ->assertUnprocessable();
+        }
+        foreach (['preview-close', 'confirm-close'] as $action) {
+            $this->postJson('/admin/product-questions/120/'.$action, ['reason' => 'Duplicate'])->assertUnprocessable();
+            $this->postJson('/admin/product-questions/999/'.$action, ['site_id' => $site->id, 'reason' => 'Duplicate'])->assertNotFound();
+            foreach ([['status' => 0], ['remote_present' => false], ['name' => '__CSI_N8N_REPLAY__']] as $changes) {
+                $question->update(['status' => 1, 'remote_present' => true, 'name' => 'Customer', ...$changes]);
+                $this->postJson('/admin/product-questions/120/'.$action, ['site_id' => $site->id, 'reason' => 'Duplicate'])->assertNotFound();
+            }
+        }
+        $site->update(['enabled' => false]);
+        $this->postJson('/admin/product-questions/120/preview-close', ['site_id' => $site->id, 'reason' => 'Duplicate'])->assertNotFound();
+        Http::assertNothingSent();
+    }
+
+    public function test_failed_close_keeps_confirmation_and_idempotency_for_retry(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        $key = "product_question_close_preview.{$site->id}.120";
+        $preview = ['payload' => ['reason' => 'Duplicate'], 'confirm_token' => 'close-token', 'idempotency_key' => 'close-retry'];
+        session()->put($key, $preview);
+        Http::fake(['*' => Http::response(['success' => false, 'code' => 'CONFIRMATION_INVALID', 'message' => 'Target changed'], 409)]);
+        $this->from('/admin/product-questions/120?site_id='.$site->id)
+            ->post('/admin/product-questions/120/confirm-close', ['site_id' => $site->id])
+            ->assertRedirect('/admin/product-questions/120?site_id='.$site->id);
+        $this->assertSame($preview, session($key));
+        $this->assertSame(1, ProductQuestion::where('external_id', 120)->value('status'));
+        Http::assertSent(fn (Request $request): bool => $request->hasHeader('Idempotency-Key', 'close-retry'));
+    }
+
+    public function test_close_cannot_use_a_reply_or_another_sites_confirmation(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        session()->put("product_question_preview.{$site->id}.120", ['payload' => ['reason' => 'Reply'], 'confirm_token' => 'reply-token', 'idempotency_key' => 'reply']);
+        session()->put('product_question_close_preview.999.120', ['payload' => ['reason' => 'Other site'], 'confirm_token' => 'other-token', 'idempotency_key' => 'other']);
+        $this->post('/admin/product-questions/120/confirm-close', ['site_id' => $site->id])->assertUnprocessable();
+        Http::assertNothingSent();
+    }
+
+    public function test_qa_image_upload_stages_a_jpeg_without_replying_and_invalidates_old_preview(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        $key = "product_question_uploaded_images.{$site->id}.120";
+        session()->put("product_question_preview.{$site->id}.120", ['confirm_token' => 'old']);
+        Http::fake(['*' => Http::response(['success' => true, 'data' => ['image' => [
+            'id' => 99, 'path' => 'upload/questions/example.jpg', 'url' => 'https://cdn.example.com/example.jpg',
+            'mime' => 'image/jpeg', 'width' => 100, 'height' => 100, 'size' => 1000, 'deduplicated' => false,
+        ]]], 201)]);
+
+        $this->postJson('/admin/product-questions/120/images', [
+            'site_id' => $site->id,
+            'image' => UploadedFile::fake()->image('design.jpg', 100, 100),
+            'reason' => 'Design illustration for customer confirmation',
+        ])->assertCreated()->assertJsonPath('image.path', 'upload/questions/example.jpg');
+
+        $this->assertSame('upload/questions/example.jpg', session($key)[0]['path']);
+        $this->assertNull(session("product_question_preview.{$site->id}.120"));
+        $this->assertDatabaseHas('product_questions', ['external_id' => 120, 'answer' => null, 'reply_status' => 'unanswered']);
+        $this->assertSame([], ProductQuestion::where('external_id', 120)->firstOrFail()->images);
+        Http::assertSentCount(1);
+        Http::assertSent(fn (Request $request): bool => $request->url() === 'https://dressafford.test/api/admin/product-questions/images'
+            && $request->method() === 'POST' && $request->hasFile('image')
+            && collect($request->data())->contains(fn (array $part): bool => $part['name'] === 'reason' && $part['contents'] === 'Design illustration for customer confirmation')
+            && $request->hasHeader('Authorization', 'Bearer adm_site_token'));
+        $this->get("/admin/product-questions/120?site_id={$site->id}")->assertOk()
+            ->assertSee('回复图片')->assertSee('upload/questions/example.jpg')->assertSee('qa-image-upload', false);
+    }
+
+    public function test_qa_image_upload_rejects_invalid_files_before_calling_site(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        Http::fake();
+        foreach ([UploadedFile::fake()->image('image.png'), UploadedFile::fake()->create('large.jpg', 2049, 'image/jpeg'),
+            UploadedFile::fake()->createWithContent('pretend.jpg', 'not an image')] as $image) {
+            $this->postJson('/admin/product-questions/120/images', ['site_id' => $site->id, 'image' => $image])
+                ->assertUnprocessable()->assertJsonValidationErrors('image');
+        }
+        Http::assertNothingSent();
+    }
+
+    public function test_qa_image_upload_checks_question_scope_and_status(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        $question = ProductQuestion::where('external_id', 120)->firstOrFail();
+        Http::fake();
+        foreach ([['remote_present' => false], ['status' => 0], ['name' => '__CSI_N8N_REPLAY__']] as $change) {
+            $question->update(array_merge(['remote_present' => true, 'status' => 1, 'name' => 'Customer'], $change));
+            $this->postJson('/admin/product-questions/120/images', ['site_id' => $site->id,
+                'image' => UploadedFile::fake()->image('design.jpg')])->assertNotFound();
+        }
+        $this->postJson('/admin/product-questions/999/images', ['site_id' => $site->id,
+            'image' => UploadedFile::fake()->image('design.jpg')])->assertNotFound();
+        Http::assertNothingSent();
+    }
+
+    public function test_qa_image_upload_failure_preserves_existing_preview_and_does_not_stage_an_image(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        session()->put("product_question_preview.{$site->id}.120", ['confirm_token' => 'keep']);
+        Http::fake(['*' => Http::response(['success' => false, 'code' => 'UPLOAD_DISABLED', 'message' => 'Upload unavailable.',
+            'request_id' => 'upload-error-1'], 503)]);
+        $this->postJson('/admin/product-questions/120/images', ['site_id' => $site->id,
+            'image' => UploadedFile::fake()->image('design.jpg')])->assertStatus(502)
+            ->assertJsonFragment(['message' => 'UPLOAD_DISABLED: Upload unavailable.（request_id: upload-error-1）']);
+        $this->assertNull(session("product_question_uploaded_images.{$site->id}.120"));
+        $this->assertSame('keep', session("product_question_preview.{$site->id}.120")['confirm_token']);
+        Http::assertSentCount(1);
+    }
+
+    public function test_reply_images_are_bound_to_preview_and_confirm_uses_exact_saved_selection(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        $legacy = ['path' => 'questions/legacy.jpg', 'url' => 'https://cdn.example.com/legacy.jpg'];
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question(['images' => [$legacy]]));
+        session()->put("product_question_uploaded_images.{$site->id}.120", [
+            ['path' => 'upload/questions/design.jpg', 'url' => 'https://cdn.example.com/design.jpg'],
+        ]);
+        Http::fake(['*' => Http::response(['success' => true, 'data' => ['operation' => ['confirm_token' => 'images-token']]])]);
+        $selection = ['questions/legacy.jpg', 'upload/questions/design.jpg'];
+        $this->post('/admin/product-questions/120/preview-reply', ['site_id' => $site->id,
+            'answer' => 'Please confirm this design illustration.', 'visible' => 0, 'images_present' => 1, 'images' => $selection])
+            ->assertSessionHasNoErrors()->assertRedirect();
+        $saved = session("product_question_preview.{$site->id}.120");
+        $this->assertSame($selection, $saved['payload']['images']);
+        $this->assertArrayNotHasKey('images_present', $saved['payload']);
+        $this->get("/admin/product-questions/120?site_id={$site->id}")->assertOk()->assertSee('本次回复的图片')
+            ->assertSee('https://cdn.example.com/design.jpg');
+        $this->post('/admin/product-questions/120/confirm-reply', ['site_id' => $site->id, 'images' => ['tampered.jpg']])->assertRedirect();
+        Http::assertSent(fn (Request $request): bool => ($request['confirm_token'] ?? null) === 'images-token'
+            && $request['images'] === $selection && $request->hasHeader('Idempotency-Key', $saved['idempotency_key']));
+        $this->assertNull(session("product_question_uploaded_images.{$site->id}.120"));
+    }
+
+    public function test_reply_rejects_cross_question_and_cross_site_image_paths(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        session()->put("product_question_uploaded_images.{$site->id}.999", [['path' => 'other-question.jpg']]);
+        session()->put('product_question_uploaded_images.999.120', [['path' => 'other-site.jpg']]);
+        Http::fake();
+        foreach ([['other-question.jpg'], ['other-site.jpg'], ['arbitrary.jpg'], array_fill(0, 11, 'too-many.jpg')] as $images) {
+            $this->post('/admin/product-questions/120/preview-reply', ['site_id' => $site->id,
+                'answer' => 'Reviewed answer', 'visible' => 0, 'images_present' => 1, 'images' => $images])
+                ->assertSessionHasErrors('images');
+        }
+        Http::assertNothingSent();
+    }
+
+    public function test_reply_images_omitted_are_preserved_and_explicit_empty_selection_removes_all(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question(['images' => [
+            ['path' => 'questions/keep.jpg', 'url' => 'https://cdn.example.com/keep.jpg'],
+        ]]));
+        Http::fake(['*' => Http::response(['success' => true, 'data' => ['operation' => ['confirm_token' => 'token']]])]);
+        $payload = ['site_id' => $site->id, 'answer' => 'Reviewed answer', 'visible' => 0];
+        $this->post('/admin/product-questions/120/preview-reply', $payload)->assertSessionHasNoErrors();
+        $this->assertArrayNotHasKey('images', session("product_question_preview.{$site->id}.120")['payload']);
+        $this->post('/admin/product-questions/120/preview-reply', $payload + ['images_present' => 1])->assertSessionHasNoErrors();
+        $this->assertSame([], session("product_question_preview.{$site->id}.120")['payload']['images']);
+    }
+
+    public function test_qa_image_upload_deduplicates_staging_and_rejects_malformed_upstream_response(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        $key = "product_question_uploaded_images.{$site->id}.120";
+        $image = ['path' => 'upload/questions/same.jpg', 'url' => 'https://cdn.example.com/same.jpg', 'deduplicated' => true];
+        session()->put($key, [$image]);
+        Http::fakeSequence()->push(['success' => true, 'data' => ['image' => $image]])
+            ->push(['success' => true, 'data' => ['image' => ['path' => 'bad.jpg', 'url' => 'javascript:alert(1)']]]);
+        $this->postJson('/admin/product-questions/120/images', ['site_id' => $site->id,
+            'image' => UploadedFile::fake()->image('design.jpeg')])->assertCreated();
+        $this->assertCount(1, session($key));
+        $this->postJson('/admin/product-questions/120/images', ['site_id' => $site->id,
+            'image' => UploadedFile::fake()->image('other.jpg')])->assertStatus(502);
+        $this->assertSame([$image], session($key));
+    }
+
+    public function test_qa_image_upload_enforces_session_limit_and_disabled_sites(): void
+    {
+        $this->actingAs($this->administrator(), 'admin');
+        $site = $this->site();
+        app(ProductQuestionSyncService::class)->storeQuestion($site, $this->question());
+        session()->put("product_question_uploaded_images.{$site->id}.120", array_map(fn (int $i): array => [
+            'path' => "upload/questions/{$i}.jpg", 'url' => "https://cdn.example.com/{$i}.jpg",
+        ], range(1, 10)));
+        Http::fake();
+        $this->postJson('/admin/product-questions/120/images', ['site_id' => $site->id,
+            'image' => UploadedFile::fake()->image('design.jpg')])->assertUnprocessable();
+        $site->update(['enabled' => false]);
+        $this->postJson('/admin/product-questions/120/images', ['site_id' => $site->id,
+            'image' => UploadedFile::fake()->image('design.jpg')])->assertNotFound();
+        Http::assertNothingSent();
     }
 
     private function administrator(): Administrator

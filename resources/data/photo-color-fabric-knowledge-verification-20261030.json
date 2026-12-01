@@ -1,0 +1,61 @@
+{
+    "captured_at": "2026-10-30T06:57:47+00:00",
+    "article": {
+        "id": 128,
+        "key": "qa_shared_photo_color_fabric_principles",
+        "status": "verified",
+        "version": 1,
+        "site_keys": [
+            "dorriswedding",
+            "dressafford",
+            "ellenbridals"
+        ],
+        "rules": 15,
+        "versions": 1,
+        "evidence_count": 30
+    },
+    "sites": {
+        "dorriswedding": {
+            "process_present": true,
+            "specific_rules": [
+                "qa_dorriswedding_material_customization_boundary",
+                "qa_global_ask_swatch"
+            ]
+        },
+        "dressafford": {
+            "process_present": true,
+            "specific_rules": [
+                "qa_dorriswedding_material_customization_boundary",
+                "qa_global_ask_swatch"
+            ]
+        },
+        "ellenbridals": {
+            "process_present": true,
+            "specific_rules": [
+                "qa_dorriswedding_material_customization_boundary",
+                "qa_global_ask_swatch"
+            ]
+        },
+        "unrelated-shop": {
+            "process_present": false,
+            "specific_rules": [
+                "qa_global_ask_swatch",
+                "qa_global_request_custom_color"
+            ]
+        }
+    },
+    "ticket_present": false,
+    "checks": {
+        "full_suite": {
+            "tests": 436,
+            "assertions": 3367,
+            "passed": true
+        },
+        "pint": "passed",
+        "unique_second_batch": 30,
+        "overlap_with_first_batch": 0,
+        "customer_answers_changed": false,
+        "n8n_workflow_changed": false,
+        "model_accuracy_evaluated": false
+    }
+}

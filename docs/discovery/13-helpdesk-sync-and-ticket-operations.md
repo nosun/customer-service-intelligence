@@ -90,9 +90,10 @@ Ticket 从 `open` 变为 `pending`，或者从 `tickets` 移入 `archive` 时，
 
 | 时间 | 命令 | 范围 |
 | --- | --- | --- |
-| 每 10 分钟 | `helpdesk:sync-incremental --silo=tickets` | 正常工作区的五种状态 |
-| 每小时第 5 分钟 | `helpdesk:sync-incremental` | 四个目录、五种状态 |
+| 每天 02:00 | `helpdesk:sync-incremental` | 四个目录、五种状态 |
 | 每天 02:30 | `helpdesk:analyze` | 本地问题分类和回复候选分析 |
+
+以上时间均为北京时间（Asia/Shanghai）。每日同步从各组合已保存的游标继续分页读取，不限定为最近一天；失败后下次运行从已保存的进度继续。本地新消息和状态可能延迟约 24 小时，同步失败时延迟会进一步增加。02:30 分类分析是独立定时任务，不代表当天同步已经成功完成。
 
 当前 Mac 使用仓库内的 LaunchAgent 持续执行 `php artisan schedule:work`。如果迁移到服务器，应由服务器进程管理器或 Cron 持续触发 Laravel Scheduler。
 

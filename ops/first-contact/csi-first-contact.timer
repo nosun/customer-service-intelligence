@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Seawave multi-dress and event-before-ETA contacts every hour
+
+[Timer]
+OnCalendar=*-*-* *:00:00 Asia/Shanghai
+Persistent=true
+Unit=csi-first-contact.service
+
+[Install]
+WantedBy=timers.target

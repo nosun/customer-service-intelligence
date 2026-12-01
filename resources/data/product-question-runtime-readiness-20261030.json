@@ -1,0 +1,233 @@
+{
+  "captured_at": "2026-10-30T07:07:27+00:00",
+  "default_version": "1.1.0",
+  "workflows": [
+    {
+      "workflow_version": "1.0.0",
+      "status": "deprecated",
+      "definition_checksum": "01b6c4ab7be44e2118c16d6440fb010e10fb1f1f95c1a9d192aae12c43057709",
+      "n8n_workflow_id": "HMj4IB3pA7uhmZFW"
+    },
+    {
+      "workflow_version": "1.1.0",
+      "status": "active",
+      "definition_checksum": "336e628120b191fa7e4f469af4fa66919cc54c880e6923f80f2bd4c01835fa73",
+      "n8n_workflow_id": "HMj4IB3pA7uhmZFW"
+    },
+    {
+      "workflow_version": "1.2.0",
+      "status": "evaluating",
+      "definition_checksum": "9451fb71527ff2d29d9792a097399a600587ca9b024a43f5b38da4b9092712de",
+      "n8n_workflow_id": "HMj4IB3pA7uhmZFW"
+    },
+    {
+      "workflow_version": "1.3.0",
+      "status": "deprecated",
+      "definition_checksum": "c921d79f0381cf00b930851a2286b0ac760668b0aa7ff47eeea3aba10781f14c",
+      "n8n_workflow_id": "csiQaRequests130"
+    },
+    {
+      "workflow_version": "1.3.1",
+      "status": "evaluating",
+      "definition_checksum": "2e71968f61e44b8e618410fc7674cc21d1fbc96bf00b72f5cbdfc5199072a95b",
+      "n8n_workflow_id": "csiQaRequests131"
+    }
+  ],
+  "client_configured": true,
+  "n8n_readiness_status": 200,
+  "knowledge": {
+    "dorriswedding": [
+      {
+        "id": 124,
+        "key": "qa_dorriswedding_material_customization_boundary",
+        "version": 2,
+        "status": "verified"
+      },
+      {
+        "id": 123,
+        "key": "qa_dorriswedding_mix_existing_designs",
+        "version": 2,
+        "status": "verified"
+      },
+      {
+        "id": 121,
+        "key": "qa_dorriswedding_routine_length_adjustments",
+        "version": 2,
+        "status": "verified"
+      },
+      {
+        "id": 122,
+        "key": "qa_dorriswedding_routine_style_adjustments",
+        "version": 2,
+        "status": "verified"
+      },
+      {
+        "id": 128,
+        "key": "qa_shared_photo_color_fabric_principles",
+        "version": 1,
+        "status": "verified"
+      },
+      {
+        "id": 127,
+        "key": "qa_shared_request_interpretation_principles",
+        "version": 1,
+        "status": "verified"
+      }
+    ],
+    "dressafford": [
+      {
+        "id": 124,
+        "key": "qa_dorriswedding_material_customization_boundary",
+        "version": 2,
+        "status": "verified"
+      },
+      {
+        "id": 123,
+        "key": "qa_dorriswedding_mix_existing_designs",
+        "version": 2,
+        "status": "verified"
+      },
+      {
+        "id": 121,
+        "key": "qa_dorriswedding_routine_length_adjustments",
+        "version": 2,
+        "status": "verified"
+      },
+      {
+        "id": 122,
+        "key": "qa_dorriswedding_routine_style_adjustments",
+        "version": 2,
+        "status": "verified"
+      },
+      {
+        "id": 128,
+        "key": "qa_shared_photo_color_fabric_principles",
+        "version": 1,
+        "status": "verified"
+      },
+      {
+        "id": 127,
+        "key": "qa_shared_request_interpretation_principles",
+        "version": 1,
+        "status": "verified"
+      }
+    ],
+    "ellenbridals": [
+      {
+        "id": 124,
+        "key": "qa_dorriswedding_material_customization_boundary",
+        "version": 2,
+        "status": "verified"
+      },
+      {
+        "id": 123,
+        "key": "qa_dorriswedding_mix_existing_designs",
+        "version": 2,
+        "status": "verified"
+      },
+      {
+        "id": 121,
+        "key": "qa_dorriswedding_routine_length_adjustments",
+        "version": 2,
+        "status": "verified"
+      },
+      {
+        "id": 122,
+        "key": "qa_dorriswedding_routine_style_adjustments",
+        "version": 2,
+        "status": "verified"
+      },
+      {
+        "id": 128,
+        "key": "qa_shared_photo_color_fabric_principles",
+        "version": 1,
+        "status": "verified"
+      },
+      {
+        "id": 127,
+        "key": "qa_shared_request_interpretation_principles",
+        "version": 1,
+        "status": "verified"
+      }
+    ]
+  },
+  "trial_scope": {
+    "mode": "new_only",
+    "new_questions_since": "2026-10-27T11:16:56Z",
+    "timezone": "Asia/Shanghai",
+    "basis": "original_automation_activation",
+    "corrected_at": "2026-10-28T10:51:43.197301+08:00",
+    "exclude_historical_unanswered": true
+  },
+  "trial_last_run": "2026-10-30T10:39:48.713252+08:00",
+  "active_smoke": {
+    "source_site": "dressafford",
+    "source_external_id": 916,
+    "workflow_version": "1.1.0",
+    "request_uuid": "82a385b2-8dd0-4398-8f60-3c19c34826ea",
+    "execution_id": "827",
+    "draft_id": 503,
+    "status": "blocked",
+    "missing_facts": [],
+    "safety_flags": [
+      "intent_requires_human_review:request_custom_length"
+    ],
+    "knowledge_article_ids": [
+      121,
+      128,
+      127,
+      102,
+      110
+    ],
+    "loaded_policy_versions": [
+      {
+        "id": 121,
+        "version": 2
+      },
+      {
+        "id": 128,
+        "version": 1
+      },
+      {
+        "id": 127,
+        "version": 1
+      },
+      {
+        "id": 102,
+        "version": 5
+      },
+      {
+        "id": 110,
+        "version": 1
+      }
+    ],
+    "scope": "Hidden replay only, original question unchanged; not a production new-question sample, human acceptance or release gate.",
+    "started_at": "2026-10-30T07:07:55+00:00",
+    "finished_at": "2026-10-30T07:09:42+00:00"
+  },
+  "operations": {
+    "scheduler_timer": "active",
+    "queue_worker": "active",
+    "health_24h": {
+      "real_requests": 5,
+      "completed": 5,
+      "failed": 0,
+      "queued": 0,
+      "running": 0,
+      "generated": 3,
+      "blocked": 2,
+      "replay_requests_excluded": 36
+    },
+    "scheduled_codex_trial": "Runbook and deployment notes specify Mac Codex 10:00/16:00 Asia/Shanghai; current remote scheduler activation not independently verified from this server.",
+    "workflow_activated_this_turn": false,
+    "customer_reply_sent": false
+  },
+  "interpretation": {
+    "knowledge_runtime_confirmed": true,
+    "new_request_contract_active_by_default": false,
+    "candidate_version": "1.3.1",
+    "candidate_status": "evaluating",
+    "candidate_release_gate_complete": false,
+    "automatic_publication_enabled_by_this_work": false
+  }
+}

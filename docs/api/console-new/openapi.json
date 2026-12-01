@@ -1,0 +1,6405 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "console-new 后台 Admin API",
+    "version": "2026-11-10",
+    "description": "console-new 后台 Admin API。公开文档入口 GET /api/admin/openapi.json 无需认证，返回当前部署版本的标准 Swagger JSON。业务接口使用 Bearer Token；业务写操作使用 Preview/Confirm；产品图片上传使用 SHA-256、幂等键和确定性存储路径安全重试。"
+  },
+  "host": "console-new.mydorris.com",
+  "basePath": "/api/admin",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "tags": [
+    {
+      "name": "接口文档",
+      "description": "公开读取当前部署版本的 Swagger 文档"
+    },
+    {
+      "name": "订单",
+      "description": "订单列表、详情和订单字段修改"
+    },
+    {
+      "name": "订单商品",
+      "description": "订单商品颜色、尺码和备注修改"
+    },
+    {
+      "name": "合并发货",
+      "description": "Console 合并包裹创建、查询、发货和状态跟踪"
+    },
+    {
+      "name": "退款",
+      "description": "退款查询、选项、创建和内部状态登记"
+    },
+    {
+      "name": "投诉",
+      "description": "订单投诉创建"
+    },
+    {
+      "name": "工单",
+      "description": "工单和工单图片查询"
+    },
+    {
+      "name": "产品图片",
+      "description": "产品图片上传、覆盖和断点续传客户端支持"
+    },
+    {
+      "name": "客服沟通单",
+      "description": "独立沟通事项、顾客制作要求、参考图、发布和分配阻断"
+    },
+    {
+      "name": "订单修改事项",
+      "description": "订单修改事项登记、跟进、附件与历史；不执行订单或生产变更"
+    }
+  ],
+  "securityDefinitions": {
+    "BearerToken": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header",
+      "description": "格式：Bearer <token>"
+    }
+  },
+  "security": [
+    {
+      "BearerToken": []
+    }
+  ],
+  "parameters": {
+    "XRequestId": {
+      "name": "X-Request-Id",
+      "in": "header",
+      "required": false,
+      "type": "string",
+      "description": "调用方生成的唯一请求 ID；省略时由服务端生成。"
+    },
+    "IdempotencyKey": {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "type": "string",
+      "maxLength": 120,
+      "description": "写请求的唯一幂等键，最长 120 个字符；JSON 写接口也可放在 idempotency_key 字段中。"
+    },
+    "RequiredIdempotencyKey": {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "type": "string",
+      "maxLength": 120,
+      "description": "图片上传必填的唯一幂等键；超时重试必须复用原值。"
+    }
+  },
+  "responses": {
+    "Unauthorized": {
+      "description": "Token 缺失、无效、禁用、过期，或请求 IP 不允许。",
+      "schema": {
+        "$ref": "#/definitions/ErrorEnvelope"
+      }
+    },
+    "Forbidden": {
+      "description": "Token 缺少接口要求的权限。",
+      "schema": {
+        "$ref": "#/definitions/ErrorEnvelope"
+      }
+    },
+    "NotFound": {
+      "description": "订单或目标资源不存在。",
+      "schema": {
+        "$ref": "#/definitions/ErrorEnvelope"
+      }
+    },
+    "Conflict": {
+      "description": "Preview 后旧值已变化，或幂等键被用于不同请求正文。",
+      "schema": {
+        "$ref": "#/definitions/ErrorEnvelope"
+      }
+    },
+    "ValidationError": {
+      "description": "字段、业务规则或确认令牌校验失败。",
+      "schema": {
+        "$ref": "#/definitions/ErrorEnvelope"
+      }
+    },
+    "TooManyRequests": {
+      "description": "超过 Admin API 限流。",
+      "schema": {
+        "$ref": "#/definitions/ErrorEnvelope"
+      }
+    },
+    "InternalError": {
+      "description": "服务内部错误。",
+      "schema": {
+        "$ref": "#/definitions/ErrorEnvelope"
+      }
+    },
+    "RemoteSyncError": {
+      "description": "远程商城同步失败，本地事务已回滚。",
+      "schema": {
+        "$ref": "#/definitions/ErrorEnvelope"
+      }
+    }
+  },
+  "paths": {
+    "/openapi.json": {
+      "get": {
+        "tags": [
+          "接口文档"
+        ],
+        "summary": "获取当前部署版本的接口文档",
+        "description": "无需登录或 Bearer Token。直接返回当前部署的 Swagger 2.0 JSON，不使用 success/data 包装。每次读取部署文件，响应 Cache-Control: no-store, private；每个调用 IP 每分钟最多 60 次。文档定义仍需随业务代码维护。",
+        "operationId": "getAdminApiDocumentation",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "标准 Swagger 2.0 文档。",
+            "schema": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "429": {
+            "description": "超过请求频率限制。"
+          },
+          "503": {
+            "description": "文档文件缺失或 JSON 损坏。",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "example": "API documentation is unavailable."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders": {
+      "get": {
+        "tags": [
+          "订单"
+        ],
+        "summary": "查询已支付订单列表",
+        "operationId": "listAdminOrders",
+        "description": "权限：order.read。固定只返回 status != -2 且 status_payment = 1 的订单，支持订单号、客户邮箱、原始交易单号、状态、送货状态、支付方式、支付时间范围、供应商和分页筛选。",
+        "x-permission": "order.read",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "order_no",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "订单号，精确匹配"
+          },
+          {
+            "name": "customer_email",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "客户邮箱，精确匹配"
+          },
+          {
+            "name": "transaction_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "原始支付交易单号，精确匹配"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "enum": [
+              -1,
+              0,
+              1,
+              2,
+              125,
+              126
+            ],
+            "description": "订单状态"
+          },
+          {
+            "name": "status_shipping",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "是否送货：0 未送货，1 已送货"
+          },
+          {
+            "name": "payment_method",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "支付方式，精确匹配"
+          },
+          {
+            "name": "payment_time_from",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date",
+            "description": "支付开始日期，YYYY-MM-DD，包含当天"
+          },
+          {
+            "name": "payment_time_to",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date",
+            "description": "支付结束日期，YYYY-MM-DD，包含当天"
+          },
+          {
+            "name": "supplier",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "订单商品供应商名称，精确匹配"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "default": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查询成功",
+            "schema": {
+              "$ref": "#/definitions/OrderListEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/orders/{order_no}": {
+      "get": {
+        "tags": [
+          "订单"
+        ],
+        "summary": "查询订单详情",
+        "operationId": "getAdminOrder",
+        "description": "权限：order.read。返回订单、客户、地址、状态、支付方式、支付渠道、原始交易单号、金额、时间、物流、备注、商品行和退款记录。",
+        "x-permission": "order.read",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "order_no",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "订单号"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查询成功",
+            "schema": {
+              "$ref": "#/definitions/OrderEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "订单"
+        ],
+        "summary": "Preview 或修改订单",
+        "operationId": "updateAdminOrder",
+        "description": "权限：order.update。先以 preview=true 获取 confirm_token；Confirm 保持业务字段不变并携带 confirm_token 与 idempotency_key。修改邮箱或地址时必须显式提供 send_email。",
+        "x-permission": "order.update",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "order_no",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "订单号"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OrderUpdateRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview 或 Confirm 成功。Preview 时 data 为 PreviewResult，Confirm 时 data 为 Order。",
+            "schema": {
+              "$ref": "#/definitions/GenericSuccessEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "502": {
+            "$ref": "#/responses/RemoteSyncError"
+          }
+        }
+      }
+    },
+    "/orders/{order_no}/items/{item_id}": {
+      "patch": {
+        "tags": [
+          "订单商品"
+        ],
+        "summary": "Preview 或修改订单商品",
+        "operationId": "updateAdminOrderItem",
+        "description": "权限：order.update。支持 color、size、item_note；Preview 和 Confirm 都必须显式提供相同的 send_email。调用方负责确保颜色和尺码符合当前商品配置。",
+        "x-permission": "order.update",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "order_no",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "订单号"
+          },
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "description": "orders_items.oiid"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OrderItemUpdateRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview 或 Confirm 成功",
+            "schema": {
+              "$ref": "#/definitions/GenericSuccessEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "502": {
+            "$ref": "#/responses/RemoteSyncError"
+          }
+        }
+      }
+    },
+    "/orders/{order_no}/items/{item_id}/cancel": {
+      "post": {
+        "tags": [
+          "订单商品"
+        ],
+        "summary": "Preview 或取消部分订单商品",
+        "operationId": "cancelAdminOrderItem",
+        "description": "权限：order.update。确认后取消目标商品及关联工单并同步远程商城；不能取消最后一件有效商品，不创建退款记录或执行支付渠道退款。",
+        "x-permission": "order.update",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "order_no",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "订单号"
+          },
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "description": "orders_items.oiid"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OrderItemCancelRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview 或 Confirm 成功",
+            "schema": {
+              "$ref": "#/definitions/GenericSuccessEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "502": {
+            "$ref": "#/responses/RemoteSyncError"
+          }
+        }
+      }
+    },
+    "/orders/{order_no}/items/{item_id}/split": {
+      "post": {
+        "tags": [
+          "订单商品"
+        ],
+        "summary": "异步拆分一件订单商品",
+        "operationId": "splitAdminOrderItem",
+        "description": "权限：order.update。仅适用于 qty > 1 的订单商品；先拆分远程商城订单商品，再创建本地订单商品并把指定工单改绑到新商品。拆分不会取消商品，完成后使用原取消接口取消返回的 split_item_id。",
+        "x-permission": "order.update",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "order_no",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OrderItemSplitRequest"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "拆分任务已进入队列",
+            "schema": {
+              "$ref": "#/definitions/OrderItemSplitEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/order-item-splits/{uuid}": {
+      "get": {
+        "tags": [
+          "订单商品"
+        ],
+        "summary": "查询订单商品拆分进度",
+        "operationId": "getAdminOrderItemSplit",
+        "x-permission": "order.update",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "uuid",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "拆分任务状态",
+            "schema": {
+              "$ref": "#/definitions/OrderItemSplitEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/orders/{order_no}/refunds": {
+      "post": {
+        "tags": [
+          "退款"
+        ],
+        "summary": "Preview 或创建退款记录",
+        "operationId": "createAdminRefund",
+        "description": "权限：order.refund.create。只创建 pending 内部退款记录，不执行真实支付渠道退款。Preview 返回 200，Confirm 创建成功返回 201。",
+        "x-permission": "order.refund.create",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "order_no",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "订单号"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RefundCreateRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview 成功",
+            "schema": {
+              "$ref": "#/definitions/PreviewEnvelope"
+            }
+          },
+          "201": {
+            "description": "退款记录创建成功",
+            "schema": {
+              "$ref": "#/definitions/RefundEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/orders/{order_no}/complaints": {
+      "post": {
+        "tags": [
+          "投诉"
+        ],
+        "summary": "Preview 或创建订单投诉",
+        "operationId": "createAdminComplaint",
+        "description": "权限：order.complaint.create。保存独立投诉历史，并同步现有后台订单的当前投诉字段。Preview 返回 200，Confirm 创建成功返回 201。",
+        "x-permission": "order.complaint.create",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "order_no",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "订单号"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ComplaintCreateRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview 成功",
+            "schema": {
+              "$ref": "#/definitions/PreviewEnvelope"
+            }
+          },
+          "201": {
+            "description": "投诉创建成功",
+            "schema": {
+              "$ref": "#/definitions/ComplaintEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/refunds": {
+      "get": {
+        "tags": [
+          "退款"
+        ],
+        "summary": "查询退款列表",
+        "operationId": "listAdminRefunds",
+        "description": "权限：refund.read。refund_status=0 表示待退款，1 表示已退款。",
+        "x-permission": "refund.read",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "order_no",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "订单号"
+          },
+          {
+            "name": "refund_status",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "退款状态"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": 1,
+            "minimum": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 100
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查询成功",
+            "schema": {
+              "$ref": "#/definitions/RefundListEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/refund-options": {
+      "get": {
+        "tags": [
+          "退款"
+        ],
+        "summary": "查询退款选项",
+        "operationId": "getAdminRefundOptions",
+        "description": "权限：order.refund.create。创建退款前动态获取退款类型、币种、状态和标签。",
+        "x-permission": "order.refund.create",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查询成功",
+            "schema": {
+              "$ref": "#/definitions/RefundOptionsEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/refunds/{refund_id}": {
+      "patch": {
+        "tags": [
+          "退款"
+        ],
+        "summary": "Preview 或修改内部退款状态",
+        "operationId": "updateAdminRefund",
+        "description": "权限：refund.update。只维护内部记录和订单退款汇总，不执行真实支付渠道退款，也不向远程商城发送退款动作。",
+        "x-permission": "refund.update",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "refund_id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "description": "退款记录 ID"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RefundUpdateRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview 或 Confirm 成功",
+            "schema": {
+              "$ref": "#/definitions/GenericSuccessEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/shipping-merges/preview": {
+      "post": {
+        "tags": [
+          "合并发货"
+        ],
+        "summary": "预览合并发货",
+        "operationId": "previewShippingMerge",
+        "description": "权限：order.shipping.merge。校验代表订单和成员订单尚未抛送 Express，返回生产进度、商品及地址差异警告。预览不会调用 Express。",
+        "x-permission": "order.shipping.merge",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ShippingMergeRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "预览成功",
+            "schema": {
+              "$ref": "#/definitions/ShippingMergePreviewEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/shipping-merges": {
+      "get": {
+        "tags": [
+          "合并发货"
+        ],
+        "summary": "查询合并包裹列表",
+        "operationId": "listShippingMerges",
+        "description": "权限：order.shipping.merge。可按状态或任一成员订单号筛选。",
+        "x-permission": "order.shipping.merge",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "order_number",
+            "in": "query",
+            "type": "string",
+            "maxLength": 40
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查询成功"
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "合并发货"
+        ],
+        "summary": "创建合并包裹",
+        "operationId": "createShippingMerge",
+        "description": "权限：order.shipping.merge。在 Console 建立幂等包裹关系并返回 201；不会调用 Express。",
+        "x-permission": "order.shipping.merge",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/parameters/RequiredIdempotencyKey"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ShippingMergeRequest"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "合并包裹已创建",
+            "schema": {
+              "$ref": "#/definitions/ShippingMergeEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          }
+        }
+      }
+    },
+    "/shipping-merges/{operation_id}": {
+      "get": {
+        "tags": [
+          "合并发货"
+        ],
+        "summary": "查询合并包裹详情",
+        "operationId": "showShippingMerge",
+        "description": "权限：order.shipping.merge。返回生产进度、全部成员、商品快照、唯一物流及下游同步状态。",
+        "x-permission": "order.shipping.merge",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "operation_id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "maxLength": 120
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查询成功",
+            "schema": {
+              "$ref": "#/definitions/ShippingMergeEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/shipping-merges/{operation_id}/ship": {
+      "post": {
+        "tags": [
+          "合并发货"
+        ],
+        "summary": "发出合并包裹",
+        "operationId": "shipShippingMerge",
+        "description": "权限：order.shipping.merge。全部成员生产完成后，聚合商品并仅向 Express 创建一条普通运单。重复调用不会重复创建运单。",
+        "x-permission": "order.shipping.merge",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "operation_id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "maxLength": 120
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Express 运单已创建"
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "502": {
+            "$ref": "#/responses/RemoteSyncError"
+          }
+        }
+      }
+    },
+    "/work-orders": {
+      "get": {
+        "tags": [
+          "工单"
+        ],
+        "summary": "查询工单列表",
+        "operationId": "listAdminWorkOrders",
+        "description": "权限：ticket.read。sn 是兼容字段，会同时匹配产品 SN 和工单号；新客户端优先使用 product_sn 或 work_order_no。",
+        "x-permission": "ticket.read",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "order_no",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "订单号"
+          },
+          {
+            "name": "sn",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "兼容字段：产品 SN 或工单号"
+          },
+          {
+            "name": "product_sn",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "产品 SN"
+          },
+          {
+            "name": "work_order_no",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "工单号"
+          },
+          {
+            "name": "item_code",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "color",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "description": "工单流程状态"
+          },
+          {
+            "name": "date_from",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "date_to",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": 1,
+            "minimum": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 100
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查询成功",
+            "schema": {
+              "$ref": "#/definitions/WorkOrderListEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/work-orders/{work_order}/images/{image_id}/download": {
+      "get": {
+        "tags": [
+          "工单"
+        ],
+        "summary": "获取工单图片下载地址",
+        "operationId": "getAdminWorkOrderImageDownload",
+        "description": "权限：ticket.image.download。image_id 可为 work_order_flow_images.id，也兼容质检图片 JSON 中的文件名；每次调用都会写入审计。",
+        "x-permission": "ticket.image.download",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "work_order",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "description": "工单主键"
+          },
+          {
+            "name": "image_id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "图片记录 ID 或质检图片文件名"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查询成功",
+            "schema": {
+              "$ref": "#/definitions/ImageDownloadEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/product-images": {
+      "post": {
+        "tags": [
+          "产品图片"
+        ],
+        "summary": "上传或覆盖单张产品图片",
+        "operationId": "uploadAdminProductImage",
+        "description": "权限：product-image.upload。必须提供原文件 SHA-256 和幂等键；同名不同内容默认覆盖。",
+        "x-permission": "product-image.upload",
+        "consumes": [
+          "multipart/form-data"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/parameters/RequiredIdempotencyKey"
+          },
+          {
+            "name": "file",
+            "in": "formData",
+            "required": true,
+            "type": "file",
+            "description": "JPG 或 PNG，最大 10 MiB，文件名遵循产品图片命名规范"
+          },
+          {
+            "name": "source_sha256",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$",
+            "description": "上传前原始文件的 SHA-256"
+          },
+          {
+            "name": "remove_exif",
+            "in": "formData",
+            "required": false,
+            "type": "boolean",
+            "default": true
+          },
+          {
+            "name": "overwrite",
+            "in": "formData",
+            "required": false,
+            "type": "boolean",
+            "default": true,
+            "description": "同名不同内容时是否覆盖"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "相同图片已存在，或同名图片覆盖成功",
+            "schema": {
+              "$ref": "#/definitions/ProductImageUploadEnvelope"
+            }
+          },
+          "201": {
+            "description": "新图片上传成功",
+            "schema": {
+              "$ref": "#/definitions/ProductImageUploadEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/priority-orders": {
+      "get": {
+        "tags": [
+          "订单"
+        ],
+        "summary": "查询高优先级订单",
+        "operationId": "listAdminPriorityOrders",
+        "description": "权限：order.read。范围和默认排序与 /admin/priority-orders 页面一致：正常站点，近90天支付、已付款、未发货且未结束，满足特急、有效速发、逾期或今天至后天交付任一条件。交期升序，未设置交期最后，再按支付时间和订单ID升序。筛选不能扩大基础范围。",
+        "x-permission": "order.read",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "order_no",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "订单号，精确匹配",
+            "maxLength": 100
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "未结束订单状态",
+            "enum": [
+              0,
+              1,
+              125,
+              126
+            ]
+          },
+          {
+            "name": "urgency",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "加急类型",
+            "enum": [
+              "urgent",
+              "normal"
+            ]
+          },
+          {
+            "name": "overdue",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "交期筛选；not_overdue 包含今天及以后，与 due_soon 存在交集",
+            "enum": [
+              "overdue",
+              "due_soon",
+              "not_overdue",
+              "unset"
+            ]
+          },
+          {
+            "name": "estimated_delivery_date_from",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "预定交期起始日期，包含当天",
+            "format": "date"
+          },
+          {
+            "name": "estimated_delivery_date_to",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "预定交期结束日期，包含当天；不得早于起始日期",
+            "format": "date"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "页码",
+            "minimum": 1,
+            "default": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "description": "每页条数",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查询成功",
+            "schema": {
+              "$ref": "#/definitions/PriorityOrderListEnvelope"
+            }
+          },
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          }
+        }
+      }
+    },
+    "/customer-contacts": {
+      "get": {
+        "tags": [
+          "客服沟通单"
+        ],
+        "summary": "list 查询沟通单",
+        "operationId": "customerContactList",
+        "description": "权限：customer-contacts.view。Token与绑定内部账号均需对应权限；需开启contact_customer.enabled。items包含完整customer_requirement。archive=true包含软删除记录。",
+        "x-permission": "customer-contacts.view",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          },
+          {
+            "name": "number",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "sid",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1
+          },
+          {
+            "name": "states[]",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "factory",
+                "service",
+                "contact",
+                "customer",
+                "production",
+                "done"
+              ]
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "archive",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "default": false
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "default": "desc"
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/CustomerContactListEnvelope"
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "客服沟通单"
+        ],
+        "summary": "create 创建沟通单",
+        "operationId": "customerContactCreate",
+        "description": "权限：customer-contacts.edit。Token与绑定内部账号均需对应权限；需开启contact_customer.enabled。手动创建不新增分配或生产阻断。 默认Preview，返回diff.before/after且回滚业务写入；Confirm需preview=false、原业务内容、confirm_token及幂等键。预览后状态变化返回CONFIRM_TOKEN_STALE。",
+        "x-permission": "customer-contacts.edit",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CustomerContactCreateRequest"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "Preview成功；非创建动作Confirm成功",
+            "schema": {
+              "$ref": "#/definitions/CustomerContactPreviewEnvelope"
+            }
+          },
+          "201": {
+            "description": "创建Confirm成功",
+            "schema": {
+              "$ref": "#/definitions/CustomerContactEnvelope"
+            }
+          }
+        }
+      }
+    },
+    "/customer-contacts/lookup": {
+      "get": {
+        "tags": [
+          "客服沟通单"
+        ],
+        "summary": "lookup 核对订单商品",
+        "operationId": "customerContactLookup",
+        "description": "权限：customer-contacts.view。Token与绑定内部账号均需对应权限；需开启contact_customer.enabled。同号订单需sid，不猜测站点。",
+        "x-permission": "customer-contacts.view",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "number",
+            "in": "query",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "sid",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/CustomerContactLookupEnvelope"
+            }
+          }
+        }
+      }
+    },
+    "/customer-contacts/{id}": {
+      "get": {
+        "tags": [
+          "客服沟通单"
+        ],
+        "summary": "show 查询详情",
+        "operationId": "customerContactShow",
+        "description": "权限：customer-contacts.view。Token与绑定内部账号均需对应权限；需开启contact_customer.enabled。包含软删除记录。",
+        "x-permission": "customer-contacts.view",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/CustomerContactEnvelope"
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "客服沟通单"
+        ],
+        "summary": "edit 编辑沟通单",
+        "operationId": "customerContactEdit",
+        "description": "权限：customer-contacts.edit。Token与绑定内部账号均需对应权限；需开启contact_customer.enabled。version沿用字段级并发合并，同字段冲突返回CONTACT_CONFLICT。 默认Preview，返回diff.before/after且回滚业务写入；Confirm需preview=false、原业务内容、confirm_token及幂等键。预览后状态变化返回CONFIRM_TOKEN_STALE。",
+        "x-permission": "customer-contacts.edit",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CustomerContactEditRequest"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "Preview成功；非创建动作Confirm成功",
+            "schema": {
+              "$ref": "#/definitions/GenericSuccessEnvelope"
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "客服沟通单"
+        ],
+        "summary": "delete 删除沟通单",
+        "operationId": "customerContactDelete",
+        "description": "权限：customer-contacts.delete。Token与绑定内部账号均需对应权限；需开启contact_customer.enabled。软删除不解除阻断，撤回发布受岗位限制。 默认Preview，返回diff.before/after且回滚业务写入；Confirm需preview=false、原业务内容、confirm_token及幂等键。预览后状态变化返回CONFIRM_TOKEN_STALE。",
+        "x-permission": "customer-contacts.delete",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CustomerContactDeleteRequest"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "Preview成功；非创建动作Confirm成功",
+            "schema": {
+              "$ref": "#/definitions/GenericSuccessEnvelope"
+            }
+          }
+        }
+      }
+    },
+    "/customer-contacts/{id}/histories": {
+      "get": {
+        "tags": [
+          "客服沟通单"
+        ],
+        "summary": "histories 查询操作历史",
+        "operationId": "customerContactHistories",
+        "description": "权限：customer-contacts.view。Token与绑定内部账号均需对应权限；需开启contact_customer.enabled。包含真实actor、前后快照及结果。",
+        "x-permission": "customer-contacts.view",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/CustomerContactHistoryEnvelope"
+            }
+          }
+        }
+      }
+    },
+    "/customer-contacts/{id}/publish": {
+      "post": {
+        "tags": [
+          "客服沟通单"
+        ],
+        "summary": "publish 刷新制作要求",
+        "operationId": "customerContactPublish",
+        "description": "权限：customer-contacts.publish。Token与绑定内部账号均需对应权限；需开启contact_customer.enabled。仅一张有效工单可发布；生产中受跟单岗位限制。内部内容不发布。 默认Preview，返回diff.before/after且回滚业务写入；Confirm需preview=false、原业务内容、confirm_token及幂等键。预览后状态变化返回CONFIRM_TOKEN_STALE。",
+        "x-permission": "customer-contacts.publish",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CustomerContactActionRequest"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "Preview成功；非创建动作Confirm成功",
+            "schema": {
+              "$ref": "#/definitions/GenericSuccessEnvelope"
+            }
+          }
+        }
+      }
+    },
+    "/customer-contacts/{id}/release": {
+      "post": {
+        "tags": [
+          "客服沟通单"
+        ],
+        "summary": "release 解除分配阻断",
+        "operationId": "customerContactRelease",
+        "description": "权限：customer-contacts.release。Token与绑定内部账号均需对应权限；需开启contact_customer.enabled。仅跟单/主管/管理员；可处理已删除记录；不改订单状态、不自动分配。 默认Preview，返回diff.before/after且回滚业务写入；Confirm需preview=false、原业务内容、confirm_token及幂等键。预览后状态变化返回CONFIRM_TOKEN_STALE。",
+        "x-permission": "customer-contacts.release",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CustomerContactActionRequest"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "Preview成功；非创建动作Confirm成功",
+            "schema": {
+              "$ref": "#/definitions/GenericSuccessEnvelope"
+            }
+          }
+        }
+      }
+    },
+    "/customer-contacts/attachments": {
+      "post": {
+        "tags": [
+          "客服沟通单"
+        ],
+        "summary": "upload 上传附件分片",
+        "operationId": "customerContactUpload",
+        "description": "权限：customer-contacts.edit。Token与绑定内部账号均需对应权限；需开启contact_customer.enabled。无需Preview。文件8MB内JPEG/PNG，每片500000字节。最大宽800px，输出2MB内。未完成返回done=false，完成返回id。相同账号/订单/用途/UUID的最后一片可重试。",
+        "x-permission": "customer-contacts.edit",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "image",
+            "in": "formData",
+            "required": true,
+            "type": "file"
+          },
+          {
+            "name": "oid",
+            "in": "formData",
+            "required": true,
+            "type": "integer",
+            "minimum": 1
+          },
+          {
+            "name": "purpose",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "customer_images",
+              "note_images"
+            ]
+          },
+          {
+            "name": "dzuuid",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "dzchunkindex",
+            "in": "formData",
+            "required": true,
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "name": "dztotalfilesize",
+            "in": "formData",
+            "required": true,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8388608
+          },
+          {
+            "name": "dzchunksize",
+            "in": "formData",
+            "required": true,
+            "type": "integer",
+            "enum": [
+              500000
+            ]
+          },
+          {
+            "name": "dztotalchunkcount",
+            "in": "formData",
+            "required": true,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 17
+          },
+          {
+            "name": "dzchunkbyteoffset",
+            "in": "formData",
+            "required": true,
+            "type": "integer",
+            "minimum": 0
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/CustomerContactUploadEnvelope"
+            }
+          }
+        },
+        "consumes": [
+          "multipart/form-data"
+        ]
+      }
+    },
+    "/customer-contacts/images/{id}": {
+      "get": {
+        "tags": [
+          "客服沟通单"
+        ],
+        "summary": "image 读取私有图片",
+        "operationId": "customerContactImage",
+        "description": "权限：customer-contacts.view。Token与绑定内部账号均需对应权限；需开启contact_customer.enabled。未认领图片仅上传账号可读；已认领图片需查看权限。",
+        "x-permission": "customer-contacts.view",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "私有图片二进制内容，Cache-Control: private, no-store",
+            "schema": {
+              "type": "file"
+            }
+          }
+        },
+        "produces": [
+          "image/jpeg",
+          "image/png",
+          "application/json"
+        ]
+      }
+    },
+    "/order-modifications": {
+      "get": {
+        "tags": [
+          "订单修改事项"
+        ],
+        "summary": "查询订单修改事项",
+        "operationId": "orderModificationIndex",
+        "description": "权限：order-modifications.view。Token与绑定内部账号均需对应权限；供应商不可调用；需开启order_modification.enabled。按保存时间及ID排序，默认升序；完整订单号匹配。",
+        "x-permission": "order-modifications.view",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "number",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "maxLength": 100
+          },
+          {
+            "name": "sid",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "factory",
+              "service",
+              "customer",
+              "production",
+              "overdue",
+              "done"
+            ]
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "color",
+              "size",
+              "defer",
+              "cutting",
+              "ship_date",
+              "ready",
+              "pause",
+              "cancel",
+              "partial_cancel",
+              "resume",
+              "tracking",
+              "overdue",
+              "special",
+              "new_size",
+              "question"
+            ]
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "default": "asc"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/OrderModificationListEnvelope"
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "订单修改事项"
+        ],
+        "summary": "创建修改事项",
+        "operationId": "orderModificationCreate",
+        "description": "权限：order-modifications.edit。Token与绑定内部账号均需对应权限；供应商不可调用；需开启order_modification.enabled。默认preview=true，回滚保存点校验业务并返回diff.before/after；Confirm必须preview=false、原业务内容、confirm_token及幂等键。每订单唯一，不改变订单、工单或生产状态。重复创建返回MODIFICATION_CONFLICT。",
+        "x-permission": "order-modifications.edit",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OrderModificationCreateRequest"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "Preview成功",
+            "schema": {
+              "$ref": "#/definitions/OrderModificationPreviewEnvelope"
+            }
+          },
+          "201": {
+            "description": "Confirm创建成功",
+            "schema": {
+              "$ref": "#/definitions/OrderModificationEnvelope"
+            }
+          }
+        }
+      }
+    },
+    "/order-modifications/{id}": {
+      "patch": {
+        "tags": [
+          "订单修改事项"
+        ],
+        "summary": "编辑修改事项",
+        "operationId": "orderModificationEdit",
+        "description": "权限：order-modifications.edit。Token与绑定内部账号均需对应权限；供应商不可调用；需开启order_modification.enabled。默认preview=true，回滚保存点校验业务并返回diff.before/after；Confirm必须preview=false、原业务内容、confirm_token及幂等键。每订单唯一，不改变订单、工单或生产状态。PATCH仅替换明确提供字段；省略字段及原记录人保持原值。版本冲突MODIFICATION_CONFLICT；预览状态变化CONFIRM_TOKEN_STALE。",
+        "x-permission": "order-modifications.edit",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          {
+            "$ref": "#/parameters/IdempotencyKey"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/OrderModificationEditRequest"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "Preview返回OrderModificationPreview；Confirm返回OrderModification",
+            "schema": {
+              "$ref": "#/definitions/GenericSuccessEnvelope"
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "订单修改事项"
+        ],
+        "summary": "修改事项详情及全部订单商品",
+        "operationId": "orderModificationShow",
+        "description": "权限：order-modifications.view。Token与绑定内部账号均需对应权限；供应商不可调用；需开启order_modification.enabled。",
+        "x-permission": "order-modifications.view",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/OrderModificationDetailEnvelope"
+            }
+          }
+        }
+      }
+    },
+    "/order-modifications/lookup": {
+      "get": {
+        "tags": [
+          "订单修改事项"
+        ],
+        "summary": "按完整订单号查找订单及已有条目",
+        "operationId": "orderModificationLookup",
+        "description": "权限：order-modifications.view。Token与绑定内部账号均需对应权限；供应商不可调用；需开启order_modification.enabled。跨站同号需明确sid，否则422；existing可能为null。",
+        "x-permission": "order-modifications.view",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "number",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "maxLength": 100
+          },
+          {
+            "name": "sid",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/OrderModificationLookupEnvelope"
+            }
+          }
+        }
+      }
+    },
+    "/order-modifications/{id}/histories": {
+      "get": {
+        "tags": [
+          "订单修改事项"
+        ],
+        "summary": "查询保存历史",
+        "operationId": "orderModificationHistories",
+        "description": "权限：order-modifications.view。Token与绑定内部账号均需对应权限；供应商不可调用；需开启order_modification.enabled。历史ID倒序；包含真实actor和完整快照。",
+        "x-permission": "order-modifications.view",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 20
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/OrderModificationHistoryEnvelope"
+            }
+          }
+        }
+      }
+    },
+    "/order-modifications/attachments": {
+      "post": {
+        "tags": [
+          "订单修改事项"
+        ],
+        "summary": "upload 上传附件分片",
+        "operationId": "orderModificationUpload",
+        "description": "权限：order-modifications.edit。Token与绑定内部账号均需对应权限；需开启order_modification.enabled。无需Preview。文件8MB内JPEG/PNG，每片500000字节。最大宽800px，输出2MB内。未完成返回done=false，完成返回id。相同账号/订单/用途/UUID的最后一片可重试。同一上传正在处理中时返回409 UPLOAD_CONFLICT，可保持原分片稍后重试。",
+        "x-permission": "order-modifications.edit",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "image",
+            "in": "formData",
+            "required": true,
+            "type": "file"
+          },
+          {
+            "name": "oid",
+            "in": "formData",
+            "required": true,
+            "type": "integer",
+            "minimum": 1
+          },
+          {
+            "name": "purpose",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "enum": [
+              "instruction_images",
+              "note_images"
+            ]
+          },
+          {
+            "name": "dzuuid",
+            "in": "formData",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "dzchunkindex",
+            "in": "formData",
+            "required": true,
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "name": "dztotalfilesize",
+            "in": "formData",
+            "required": true,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8388608
+          },
+          {
+            "name": "dzchunksize",
+            "in": "formData",
+            "required": true,
+            "type": "integer",
+            "enum": [
+              500000
+            ]
+          },
+          {
+            "name": "dztotalchunkcount",
+            "in": "formData",
+            "required": true,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 17
+          },
+          {
+            "name": "dzchunkbyteoffset",
+            "in": "formData",
+            "required": true,
+            "type": "integer",
+            "minimum": 0
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "成功",
+            "schema": {
+              "$ref": "#/definitions/OrderModificationUploadEnvelope"
+            }
+          }
+        },
+        "consumes": [
+          "multipart/form-data"
+        ]
+      }
+    },
+    "/order-modifications/images/{id}": {
+      "get": {
+        "tags": [
+          "订单修改事项"
+        ],
+        "summary": "image 读取私有图片",
+        "operationId": "orderModificationImage",
+        "description": "权限：order-modifications.view。Token与绑定内部账号均需对应权限；需开启order_modification.enabled。未认领图片仅上传账号可读；已认领图片需查看权限。",
+        "x-permission": "order-modifications.view",
+        "parameters": [
+          {
+            "$ref": "#/parameters/XRequestId"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          }
+        ],
+        "responses": {
+          "401": {
+            "$ref": "#/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/responses/Conflict"
+          },
+          "422": {
+            "$ref": "#/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/responses/TooManyRequests"
+          },
+          "500": {
+            "$ref": "#/responses/InternalError"
+          },
+          "200": {
+            "description": "私有图片二进制内容，Cache-Control: private, no-store",
+            "schema": {
+              "type": "file"
+            }
+          }
+        },
+        "produces": [
+          "image/jpeg",
+          "image/png",
+          "application/json"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "ErrorItem": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "example": "VALIDATION_ERROR"
+        },
+        "message": {
+          "type": "string",
+          "example": "reason is required."
+        },
+        "field": {
+          "type": "string",
+          "x-nullable": true,
+          "example": "reason"
+        }
+      }
+    },
+    "ErrorEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": false
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "type": "object",
+          "x-nullable": true
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          }
+        }
+      }
+    },
+    "GenericSuccessEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "type": "object",
+          "description": "Preview 时为 PreviewResult，Confirm 时为相应业务资源。"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "PreviewResult": {
+      "type": "object",
+      "required": [
+        "allowed",
+        "confirm_token",
+        "expires_at",
+        "diff"
+      ],
+      "properties": {
+        "allowed": {
+          "type": "boolean",
+          "example": true
+        },
+        "blocked_reason": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "confirm_token": {
+          "type": "string",
+          "example": "ct_xxx"
+        },
+        "expires_at": {
+          "type": "string",
+          "example": "2026-07-22 12:10:00"
+        },
+        "diff": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/DiffItem"
+          }
+        }
+      }
+    },
+    "DiffItem": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "old": {},
+        "new": {}
+      }
+    },
+    "PreviewEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/PreviewResult"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "Pagination": {
+      "type": "object",
+      "properties": {
+        "current_page": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "page_size": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "total": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "last_page": {
+          "type": "integer",
+          "format": "int32"
+        }
+      }
+    },
+    "ShippingAddress": {
+      "type": "object",
+      "properties": {
+        "first_name": {
+          "type": "string"
+        },
+        "last_name": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "mobile": {
+          "type": "string"
+        },
+        "tax_number": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "country": {
+          "type": "string"
+        },
+        "country_id": {
+          "type": "integer",
+          "description": "订单所属站点的国家 ID；与名称同时传入时必须一致。"
+        },
+        "province": {
+          "type": "string"
+        },
+        "province_id": {
+          "type": "integer",
+          "description": "订单所属站点的省份 ID；与名称同时传入时必须一致。"
+        },
+        "province_code": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "站点地区字典中的标准编码，由服务端解析；传入时必须一致。"
+        },
+        "city": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "postcode": {
+          "type": "string"
+        }
+      }
+    },
+    "OrderChanges": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "internal_note": {
+          "type": "string"
+        },
+        "customer_note": {
+          "type": "string"
+        },
+        "customer_email": {
+          "type": "string",
+          "format": "email"
+        },
+        "order_status": {
+          "type": "integer",
+          "format": "int32",
+          "description": "必须是当前系统已定义的订单状态。"
+        },
+        "shipping_address": {
+          "$ref": "#/definitions/ShippingAddress"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OrderUpdateRequest": {
+      "type": "object",
+      "required": [
+        "reason",
+        "changes"
+      ],
+      "properties": {
+        "preview": {
+          "type": "boolean",
+          "default": false,
+          "description": "Preview 阶段必须为 true；Confirm 阶段省略或为 false。"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        },
+        "send_email": {
+          "type": "boolean",
+          "description": "修改 customer_email 或 shipping_address 时，Preview 和 Confirm 均必填且值相同。"
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": "Confirm 阶段必填。"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Confirm 阶段必填，最长 120 个字符；也可改用 Idempotency-Key 请求头。"
+        },
+        "changes": {
+          "$ref": "#/definitions/OrderChanges"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OrderItemChanges": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "color": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size": {
+          "type": "string",
+          "minLength": 1
+        },
+        "item_note": {
+          "type": "string",
+          "maxLength": 5000
+        }
+      },
+      "additionalProperties": false
+    },
+    "OrderItemUpdateRequest": {
+      "type": "object",
+      "required": [
+        "reason",
+        "send_email",
+        "changes"
+      ],
+      "properties": {
+        "preview": {
+          "type": "boolean",
+          "default": false
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        },
+        "send_email": {
+          "type": "boolean"
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": "Confirm 阶段必填。"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Confirm 阶段必填，最长 120 个字符；也可改用 Idempotency-Key 请求头。"
+        },
+        "changes": {
+          "$ref": "#/definitions/OrderItemChanges"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OrderItemCancelRequest": {
+      "type": "object",
+      "required": [
+        "reason"
+      ],
+      "properties": {
+        "preview": {
+          "type": "boolean",
+          "default": false
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": "Confirm 阶段必填。"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Confirm 阶段必填，最长 120 个字符；也可改用 Idempotency-Key 请求头。"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OrderItemSplitRequest": {
+      "type": "object",
+      "required": [
+        "work_order_id",
+        "reason"
+      ],
+      "properties": {
+        "work_order_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "idempotency_key": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "必填；也可改用 Idempotency-Key 请求头。"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OrderItemSplit": {
+      "type": "object",
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "processing",
+            "completed",
+            "failed"
+          ]
+        },
+        "step": {
+          "type": "string"
+        },
+        "source_item_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "split_item_id": {
+          "type": "integer",
+          "format": "int64",
+          "x-nullable": true
+        },
+        "work_order_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "error": {
+          "type": "string",
+          "x-nullable": true
+        }
+      }
+    },
+    "OrderItemSplitEnvelope": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/OrderItemSplit"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "Attachment": {
+      "type": "object",
+      "description": "附件引用元数据；接口不负责上传文件。",
+      "additionalProperties": true
+    },
+    "RefundCreateRequest": {
+      "type": "object",
+      "required": [
+        "amount",
+        "refund_type",
+        "reason",
+        "reason_tag_ids",
+        "ratio_tag_ids",
+        "refund_products"
+      ],
+      "properties": {
+        "preview": {
+          "type": "boolean",
+          "default": false
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": "Confirm 阶段必填。"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Confirm 阶段必填，最长 120 个字符；也可改用 Idempotency-Key 请求头。"
+        },
+        "amount": {
+          "type": "number",
+          "format": "double",
+          "minimum": 0,
+          "exclusiveMinimum": true,
+          "example": 25.5
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "USD"
+          ],
+          "default": "USD"
+        },
+        "refund_type": {
+          "type": "string",
+          "enum": [
+            "full",
+            "partial",
+            "shipping_fee",
+            "compensation"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason_tag_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "ratio_tag_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "refund_products": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
+          "description": "订单工单号数组，或仅包含 all。"
+        },
+        "payment_gateway": {
+          "type": "string"
+        },
+        "notice_status": {
+          "type": "integer",
+          "format": "int32",
+          "enum": [
+            0,
+            1
+          ],
+          "default": 1
+        },
+        "note": {
+          "type": "string"
+        },
+        "attachments": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/definitions/Attachment"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "RefundUpdateChanges": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "refund_status": {
+          "description": "pending、complete、completed、0 或 1。"
+        },
+        "transaction_id": {
+          "type": "string",
+          "maxLength": 191
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "notice_status": {
+          "type": "integer",
+          "format": "int32",
+          "enum": [
+            0,
+            1
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RefundUpdateRequest": {
+      "type": "object",
+      "required": [
+        "reason",
+        "changes"
+      ],
+      "properties": {
+        "preview": {
+          "type": "boolean",
+          "default": false
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": "Confirm 阶段必填。"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Confirm 阶段必填，最长 120 个字符；也可改用 Idempotency-Key 请求头。"
+        },
+        "changes": {
+          "$ref": "#/definitions/RefundUpdateChanges"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ComplaintCreateRequest": {
+      "type": "object",
+      "required": [
+        "reason",
+        "category",
+        "description"
+      ],
+      "properties": {
+        "preview": {
+          "type": "boolean",
+          "default": false
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": "Confirm 阶段必填。"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Confirm 阶段必填，最长 120 个字符；也可改用 Idempotency-Key 请求头。"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "size",
+            "color",
+            "shipping",
+            "refund",
+            "quality",
+            "service",
+            "other"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "customer_email": {
+          "type": "string",
+          "format": "email"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "normal",
+            "high",
+            "urgent"
+          ],
+          "default": "normal"
+        },
+        "attachments": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/definitions/Attachment"
+          }
+        },
+        "related_message_id": {
+          "type": "string"
+        },
+        "reason_tag_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "work_order_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          },
+          "description": "订单内工单主键数组，或仅包含 all。"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "OrderItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "order_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "order_no": {
+          "type": "string"
+        },
+        "product_sn": {
+          "type": "string"
+        },
+        "item_code": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "status_text": {
+          "type": "string"
+        },
+        "product_name": {
+          "type": "string"
+        },
+        "product_url": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "unit_price": {
+          "type": "number",
+          "format": "double"
+        },
+        "total_amount": {
+          "type": "number",
+          "format": "double"
+        },
+        "custom_measurements": {
+          "type": "object"
+        },
+        "additional_service": {},
+        "item_note": {
+          "type": "string"
+        },
+        "supplier": {
+          "type": "string"
+        },
+        "supplier_price": {
+          "type": "number",
+          "format": "double"
+        }
+      }
+    },
+    "Refund": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "order_no": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number",
+          "format": "double"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "refund_type": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "reason_tags": {
+          "type": "string"
+        },
+        "refund_status": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "refund_status_text": {
+          "type": "string"
+        },
+        "payment_gateway": {
+          "type": "string"
+        },
+        "transaction_id": {
+          "type": "string"
+        },
+        "refund_products": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Attachment"
+          }
+        },
+        "notice_status": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "notice_status_text": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "example": "2026-07-22 12:00:00"
+        },
+        "updated_at": {
+          "type": "string",
+          "example": "2026-07-22 12:00:00"
+        },
+        "refund_at": {
+          "type": "string",
+          "example": "2026-07-22 12:00:00",
+          "x-nullable": true
+        },
+        "created_by_admin_user_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "updated_by_admin_user_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "OrderSummary": {
+      "type": "object",
+      "properties": {
+        "order_no": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "site": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        },
+        "customer": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "email": {
+              "type": "string"
+            }
+          }
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "order_status": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "order_status_text": {
+              "type": "string"
+            },
+            "payment_status": {
+              "type": "integer",
+              "format": "int32",
+              "example": 1
+            },
+            "payment_status_text": {
+              "type": "string",
+              "example": "已付款"
+            },
+            "shipping_status": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "shipping_status_text": {
+              "type": "string"
+            }
+          }
+        },
+        "payment_method": {
+          "type": "string"
+        },
+        "payment_method_text": {
+          "type": "string"
+        },
+        "transaction_id": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "pay_amount": {
+          "type": "number",
+          "format": "float"
+        },
+        "payment_time": {
+          "type": "string",
+          "example": "2026-07-20 12:00:00"
+        },
+        "created_at": {
+          "type": "string",
+          "example": "2026-07-20 11:55:00"
+        },
+        "suppliers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "work_order_nos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Order": {
+      "type": "object",
+      "properties": {
+        "order_no": {
+          "type": "string"
+        },
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "site": {
+          "type": "object"
+        },
+        "customer": {
+          "type": "object"
+        },
+        "payment_method": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "payment_channel": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "transaction_id": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "shipping_address": {
+          "$ref": "#/definitions/ShippingAddress"
+        },
+        "status": {
+          "type": "object"
+        },
+        "amounts": {
+          "type": "object"
+        },
+        "time": {
+          "type": "object"
+        },
+        "shipping": {
+          "type": "object"
+        },
+        "shipping_package": {
+          "$ref": "#/definitions/ShippingMerge",
+          "x-nullable": true
+        },
+        "notes": {
+          "type": "object"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/OrderItem"
+          }
+        },
+        "refunds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Refund"
+          }
+        }
+      }
+    },
+    "WorkOrderImage": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "original_url": {
+          "type": "string"
+        }
+      }
+    },
+    "WorkOrder": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "work_order_no": {
+          "type": "string"
+        },
+        "order_no": {
+          "type": "string"
+        },
+        "product_sn": {
+          "type": "string"
+        },
+        "item_code": {
+          "type": "string"
+        },
+        "product_name": {
+          "type": "string"
+        },
+        "product_url": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "work_process": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "work_process_text": {
+          "type": "string"
+        },
+        "product_status": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "product_status_text": {
+          "type": "string"
+        },
+        "production_note": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "example": "2026-07-22 12:00:00"
+        },
+        "updated_at": {
+          "type": "string",
+          "example": "2026-07-22 12:00:00"
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/WorkOrderImage"
+          }
+        }
+      }
+    },
+    "Complaint": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "order_no": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "customer_email": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Attachment"
+          }
+        },
+        "related_message_id": {
+          "type": "string"
+        },
+        "reason_tag_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "work_order_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "created_by_admin_user_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "created_at": {
+          "type": "string",
+          "example": "2026-07-22 12:00:00"
+        },
+        "updated_at": {
+          "type": "string",
+          "example": "2026-07-22 12:00:00"
+        }
+      }
+    },
+    "RefundTagOption": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "parent_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "RefundOptions": {
+      "type": "object",
+      "properties": {
+        "refund_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "currencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "refund_statuses": {
+          "type": "object"
+        },
+        "notice_statuses": {
+          "type": "object"
+        },
+        "reason_tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RefundTagOption"
+          }
+        },
+        "ratio_tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/RefundTagOption"
+          }
+        }
+      }
+    },
+    "ImageDownload": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "download_url": {
+          "type": "string"
+        },
+        "expires_at": {
+          "type": "string",
+          "x-nullable": true
+        }
+      }
+    },
+    "OrderListEnvelope": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/OrderSummary"
+              }
+            },
+            "pagination": {
+              "$ref": "#/definitions/Pagination"
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "OrderEnvelope": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/Order"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "RefundEnvelope": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/Refund"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "ComplaintEnvelope": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/Complaint"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "RefundListEnvelope": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Refund"
+              }
+            },
+            "pagination": {
+              "$ref": "#/definitions/Pagination"
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "WorkOrderListEnvelope": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/WorkOrder"
+              }
+            },
+            "pagination": {
+              "$ref": "#/definitions/Pagination"
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "RefundOptionsEnvelope": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/RefundOptions"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "ProductImageUpload": {
+      "type": "object",
+      "required": [
+        "result",
+        "fid",
+        "name",
+        "origin_name",
+        "storage_key",
+        "url",
+        "mime_type",
+        "source_sha256",
+        "metadata_removed"
+      ],
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": [
+            "uploaded",
+            "already_exists",
+            "replaced"
+          ]
+        },
+        "fid": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "name": {
+          "type": "string"
+        },
+        "origin_name": {
+          "type": "string"
+        },
+        "storage_key": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "mime_type": {
+          "type": "string",
+          "example": "image-png"
+        },
+        "source_sha256": {
+          "type": "string"
+        },
+        "metadata_removed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ProductImageUploadEnvelope": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/ProductImageUpload"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "ShippingMergeRequest": {
+      "type": "object",
+      "required": [
+        "primary_order_number",
+        "merged_order_numbers",
+        "reason"
+      ],
+      "properties": {
+        "primary_order_number": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "merged_order_numbers": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "ShippingMergeMember": {
+      "type": "object",
+      "properties": {
+        "order_number": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "merged"
+          ]
+        },
+        "sync_status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "success",
+            "failed"
+          ]
+        },
+        "ready": {
+          "type": "boolean"
+        },
+        "order_status": {
+          "type": "integer"
+        },
+        "order_status_text": {
+          "type": "string"
+        },
+        "last_error": {
+          "type": "string",
+          "x-nullable": true
+        }
+      }
+    },
+    "ShippingMerge": {
+      "type": "object",
+      "properties": {
+        "operation_id": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "pre_push_package",
+            "legacy_post_push"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "waiting",
+            "pushing",
+            "express_created",
+            "push_failed",
+            "completed",
+            "sync_failed"
+          ]
+        },
+        "primary_order_number": {
+          "type": "string"
+        },
+        "progress": {
+          "type": "object",
+          "properties": {
+            "ready": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            },
+            "all_ready": {
+              "type": "boolean"
+            }
+          }
+        },
+        "shipment": {
+          "type": "object",
+          "x-nullable": true
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ShippingMergeMember"
+          }
+        },
+        "last_error": {
+          "type": "string",
+          "x-nullable": true
+        }
+      }
+    },
+    "ShippingMergePreviewEnvelope": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "allowed": {
+              "type": "boolean"
+            },
+            "primary_order_number": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "example": "waiting"
+            },
+            "progress": {
+              "type": "object"
+            },
+            "members": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "ShippingMergeEnvelope": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/ShippingMerge"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "ImageDownloadEnvelope": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/ImageDownload"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "PriorityOrder": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "order_no": {
+          "type": "string"
+        },
+        "site": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "order_status": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "order_status_text": {
+              "type": "string"
+            },
+            "payment_status": {
+              "type": "integer",
+              "format": "int32",
+              "example": 1
+            },
+            "payment_status_text": {
+              "type": "string",
+              "example": "已付款"
+            },
+            "shipping_status": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "shipping_status_text": {
+              "type": "string"
+            }
+          }
+        },
+        "payment_time": {
+          "type": "string",
+          "example": "2026-07-20 12:00:00"
+        },
+        "urgency_labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "example": [
+            "特急",
+            "48小时发货"
+          ]
+        },
+        "delivery_status": {
+          "type": "string",
+          "enum": [
+            "overdue",
+            "due_soon",
+            "not_overdue",
+            "unset"
+          ],
+          "description": "单一状态；先判断未设置/已逾期，再判断即将到期"
+        },
+        "overdue_days": {
+          "type": "integer",
+          "x-nullable": true,
+          "description": "今天及以后为0；未设置交期为null"
+        },
+        "estimated_delivery_date": {
+          "type": "string",
+          "format": "date",
+          "x-nullable": true,
+          "description": "预定交期；未提供为null"
+        },
+        "eta_date": {
+          "type": "string",
+          "format": "date",
+          "x-nullable": true,
+          "description": "预计送达，兼容历史ETA字段；未提供为null"
+        },
+        "customer_event_date": {
+          "type": "string",
+          "format": "date",
+          "x-nullable": true,
+          "description": "客户使用日期，与交期和ETA独立；未提供为null"
+        },
+        "processing_date": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "派单时间 YYYY-MM-DD HH:mm:ss"
+        },
+        "internal_note": {
+          "type": "string",
+          "x-nullable": true,
+          "description": "完整订单备注"
+        }
+      }
+    },
+    "PriorityOrderListEnvelope": {
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/PriorityOrder"
+              }
+            },
+            "pagination": {
+              "$ref": "#/definitions/Pagination"
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "CustomerContactChanges": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "problem": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "customer_requirement": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "factory_reply": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "internal_note": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "factory",
+            "service",
+            "contact",
+            "customer",
+            "production",
+            "done"
+          ]
+        },
+        "recorder": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "省略时为绑定账号姓名；不改变审计 actor"
+        },
+        "customer_images": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "note_images": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      }
+    },
+    "CustomerContactCreateChanges": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "oid",
+        "item_ids",
+        "problem",
+        "status"
+      ],
+      "properties": {
+        "problem": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "customer_requirement": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "factory_reply": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "internal_note": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "factory",
+            "service",
+            "contact",
+            "customer",
+            "production",
+            "done"
+          ]
+        },
+        "recorder": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "省略时为绑定账号姓名；不改变审计 actor"
+        },
+        "customer_images": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "note_images": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "oid": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "item_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      }
+    },
+    "CustomerContactCreateRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "changes"
+      ],
+      "properties": {
+        "preview": {
+          "type": "boolean",
+          "default": true
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": "Confirm必填；绑定Token、账号、权限、目标及预览状态"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Confirm必填，与Idempotency-Key请求头二选一"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "changes": {
+          "$ref": "#/definitions/CustomerContactCreateChanges"
+        }
+      }
+    },
+    "CustomerContactEditRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "changes",
+        "version"
+      ],
+      "properties": {
+        "preview": {
+          "type": "boolean",
+          "default": true
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": "Confirm必填；绑定Token、账号、权限、目标及预览状态"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Confirm必填，与Idempotency-Key请求头二选一"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "changes": {
+          "$ref": "#/definitions/CustomerContactChanges"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "CustomerContactActionRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason"
+      ],
+      "properties": {
+        "preview": {
+          "type": "boolean",
+          "default": true
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": "Confirm必填；绑定Token、账号、权限、目标及预览状态"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Confirm必填，与Idempotency-Key请求头二选一"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      }
+    },
+    "CustomerContactDeleteRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "withdraw"
+      ],
+      "properties": {
+        "preview": {
+          "type": "boolean",
+          "default": true
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": "Confirm必填；绑定Token、账号、权限、目标及预览状态"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Confirm必填，与Idempotency-Key请求头二选一"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "withdraw": {
+          "type": "boolean",
+          "description": "true撤回发布，false保留；均不解除分配阻断"
+        }
+      }
+    },
+    "CustomerContact": {
+      "type": "object",
+      "properties": {
+        "problem": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "customer_requirement": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "factory_reply": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "internal_note": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "factory",
+            "service",
+            "contact",
+            "customer",
+            "production",
+            "done"
+          ]
+        },
+        "recorder": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "省略时为绑定账号姓名；不改变审计 actor"
+        },
+        "customer_images": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "note_images": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "oid": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "number": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "label": {
+          "type": "string",
+          "description": "C01"
+        },
+        "version": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "customer_revision": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "request_key": {
+          "type": "string",
+          "description": "服务端生成的不可写重试标识"
+        },
+        "source": {
+          "type": "string",
+          "description": ""
+        },
+        "source_comment": {
+          "type": "string",
+          "description": ""
+        },
+        "item_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "work_order_ids": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "order": {
+          "type": "object",
+          "properties": {
+            "oid": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "number": {
+              "type": "string",
+              "description": ""
+            },
+            "sid": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "status": {
+              "type": "integer"
+            },
+            "blocked": {
+              "type": "boolean"
+            }
+          }
+        },
+        "has_publication": {
+          "type": "boolean"
+        },
+        "dirty": {
+          "type": "boolean"
+        },
+        "blocks_assignment": {
+          "type": "boolean"
+        },
+        "blocks_production": {
+          "type": "boolean"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "x-nullable": true
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "x-nullable": true
+        },
+        "deleted_at": {
+          "type": "string",
+          "format": "date-time",
+          "x-nullable": true
+        },
+        "released_at": {
+          "type": "string",
+          "format": "date-time",
+          "x-nullable": true
+        },
+        "production_released_at": {
+          "type": "string",
+          "format": "date-time",
+          "x-nullable": true
+        },
+        "last_published_at": {
+          "type": "string",
+          "format": "date-time",
+          "x-nullable": true
+        }
+      }
+    },
+    "CustomerContactHistory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "case_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "operation": {
+          "type": "string",
+          "description": ""
+        },
+        "actor_id": {
+          "type": "string",
+          "description": ""
+        },
+        "actor_name": {
+          "type": "string",
+          "description": ""
+        },
+        "before": {
+          "type": "object"
+        },
+        "after": {
+          "type": "object"
+        },
+        "result": {
+          "type": "object"
+        },
+        "created_at": {
+          "type": "string",
+          "description": ""
+        }
+      }
+    },
+    "CustomerContactPreview": {
+      "type": "object",
+      "properties": {
+        "allowed": {
+          "type": "boolean"
+        },
+        "blocked_reason": {
+          "type": "string",
+          "description": "",
+          "x-nullable": true
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": ""
+        },
+        "expires_at": {
+          "type": "string",
+          "description": ""
+        },
+        "diff": {
+          "type": "object",
+          "properties": {
+            "before": {
+              "type": "object"
+            },
+            "after": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "CustomerContactEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "$ref": "#/definitions/CustomerContact"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "CustomerContactPreviewEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "$ref": "#/definitions/CustomerContactPreview"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "CustomerContactListEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CustomerContact"
+              }
+            },
+            "pagination": {
+              "$ref": "#/definitions/Pagination"
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "CustomerContactHistoryEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/CustomerContactHistory"
+              }
+            },
+            "pagination": {
+              "$ref": "#/definitions/Pagination"
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "CustomerContactUploadEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "done": {
+              "type": "boolean",
+              "description": "分片尚未完成时为false"
+            },
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "完成后返回附件UUID"
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "CustomerContactLookupEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "order": {
+              "type": "object",
+              "properties": {
+                "oid": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "number": {
+                  "type": "string",
+                  "description": ""
+                },
+                "sid": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              }
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "oiid": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "p_sn": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "qty": {
+                    "type": "integer"
+                  },
+                  "data": {
+                    "type": "string",
+                    "description": "原商品JSON文本"
+                  }
+                }
+              }
+            },
+            "existing": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "number": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "problem": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "factory",
+                      "service",
+                      "contact",
+                      "customer",
+                      "production",
+                      "done"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "OrderModificationChanges": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "color",
+            "size",
+            "defer",
+            "cutting",
+            "ship_date",
+            "ready",
+            "pause",
+            "cancel",
+            "partial_cancel",
+            "resume",
+            "tracking",
+            "overdue",
+            "special",
+            "new_size",
+            "question"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "factory",
+            "service",
+            "customer",
+            "production",
+            "overdue",
+            "done"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "all",
+            "items"
+          ]
+        },
+        "item_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "problem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "reply": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "recorder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "创建省略时默认绑定账号姓名；编辑省略保留原值；不改变真实actor"
+        },
+        "instruction_images": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "note_images": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      }
+    },
+    "OrderModificationCreateChanges": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "oid",
+        "type",
+        "status",
+        "scope",
+        "item_ids",
+        "problem"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "color",
+            "size",
+            "defer",
+            "cutting",
+            "ship_date",
+            "ready",
+            "pause",
+            "cancel",
+            "partial_cancel",
+            "resume",
+            "tracking",
+            "overdue",
+            "special",
+            "new_size",
+            "question"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "factory",
+            "service",
+            "customer",
+            "production",
+            "overdue",
+            "done"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "all",
+            "items"
+          ]
+        },
+        "item_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "problem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "reply": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "recorder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "创建省略时默认绑定账号姓名；编辑省略保留原值；不改变真实actor"
+        },
+        "instruction_images": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "note_images": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "oid": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "OrderModificationCreateRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "changes"
+      ],
+      "properties": {
+        "preview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Confirm必须显式传false"
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": "Confirm必填；绑定Token、账号、权限、动作、目标及预览状态"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Confirm必填，与Idempotency-Key请求头二选一"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "changes": {
+          "$ref": "#/definitions/OrderModificationCreateChanges"
+        }
+      }
+    },
+    "OrderModificationEditRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "changes",
+        "version"
+      ],
+      "properties": {
+        "preview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Confirm必须显式传false"
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": "Confirm必填；绑定Token、账号、权限、动作、目标及预览状态"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Confirm必填，与Idempotency-Key请求头二选一"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "changes": {
+          "$ref": "#/definitions/OrderModificationChanges"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "读取时的版本；过期版本不自动合并"
+        }
+      }
+    },
+    "OrderModificationOrder": {
+      "type": "object",
+      "properties": {
+        "oid": {
+          "type": "integer"
+        },
+        "sid": {
+          "type": "integer"
+        },
+        "number": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string",
+          "x-nullable": true
+        },
+        "status_text": {
+          "type": "string",
+          "description": "真实订单状态文案"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "OrderModificationItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "orders_items.oiid"
+        },
+        "sn": {
+          "type": "string"
+        },
+        "item_code": {
+          "type": "string"
+        },
+        "qty": {
+          "type": "integer"
+        },
+        "color": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "comment": {
+          "type": "string"
+        },
+        "measurements": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {}
+        },
+        "image": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "work_orders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "number": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "OrderModification": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "color",
+            "size",
+            "defer",
+            "cutting",
+            "ship_date",
+            "ready",
+            "pause",
+            "cancel",
+            "partial_cancel",
+            "resume",
+            "tracking",
+            "overdue",
+            "special",
+            "new_size",
+            "question"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "factory",
+            "service",
+            "customer",
+            "production",
+            "overdue",
+            "done"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "all",
+            "items"
+          ]
+        },
+        "item_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "problem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "reply": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "recorder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "创建省略时默认绑定账号姓名；编辑省略保留原值；不改变真实actor"
+        },
+        "instruction_images": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "note_images": {
+          "type": "array",
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "oid": {
+          "type": "integer"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "order": {
+          "$ref": "#/definitions/OrderModificationOrder"
+        },
+        "edit_date": {
+          "type": "string",
+          "description": "北京时间 Y-m-d H:i:s"
+        }
+      }
+    },
+    "OrderModificationHistory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "modification_id": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "actor_id": {
+          "type": "string"
+        },
+        "actor_name": {
+          "type": "string"
+        },
+        "before": {
+          "description": "上次保存的完整快照对象；首次新增时为空数组 []"
+        },
+        "after": {
+          "type": "object",
+          "description": "本次保存的字段、订单及关联商品快照",
+          "properties": {}
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "date": {
+          "type": "string",
+          "description": "北京时间 Y-m-d H:i:s"
+        }
+      }
+    },
+    "OrderModificationEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "$ref": "#/definitions/OrderModification"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "OrderModificationDetailEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "record": {
+              "$ref": "#/definitions/OrderModification"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/OrderModificationItem"
+              }
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "OrderModificationListEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/OrderModification"
+              }
+            },
+            "pagination": {
+              "$ref": "#/definitions/Pagination"
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "OrderModificationHistoryEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/OrderModificationHistory"
+              }
+            },
+            "pagination": {
+              "$ref": "#/definitions/Pagination"
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "OrderModificationLookupEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "order": {
+              "$ref": "#/definitions/OrderModificationOrder"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/OrderModificationItem"
+              }
+            },
+            "existing": {
+              "type": "object",
+              "x-nullable": true,
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "factory",
+                    "service",
+                    "customer",
+                    "production",
+                    "overdue",
+                    "done"
+                  ]
+                },
+                "version": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "OrderModificationPreview": {
+      "type": "object",
+      "properties": {
+        "allowed": {
+          "type": "boolean"
+        },
+        "blocked_reason": {
+          "type": "string",
+          "description": "",
+          "x-nullable": true
+        },
+        "confirm_token": {
+          "type": "string",
+          "description": ""
+        },
+        "expires_at": {
+          "type": "string",
+          "description": ""
+        },
+        "diff": {
+          "type": "object",
+          "properties": {
+            "before": {
+              "description": "编辑时为原记录快照对象；首次创建时为空数组 []"
+            },
+            "after": {
+              "type": "object"
+            }
+          },
+          "description": "before/after为当前记录快照；创建before=[]，after无正式id"
+        }
+      }
+    },
+    "OrderModificationPreviewEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "$ref": "#/definitions/OrderModificationPreview"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    },
+    "OrderModificationUploadEnvelope": {
+      "type": "object",
+      "required": [
+        "success",
+        "request_id",
+        "data",
+        "errors"
+      ],
+      "properties": {
+        "success": {
+          "type": "boolean",
+          "example": true
+        },
+        "request_id": {
+          "type": "string",
+          "example": "req_123"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "done": {
+              "type": "boolean",
+              "description": "分片尚未完成时为false"
+            },
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "完成后返回附件UUID"
+            }
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ErrorItem"
+          },
+          "maxItems": 0
+        }
+      }
+    }
+  }
+}

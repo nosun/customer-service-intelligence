@@ -1,0 +1,23 @@
+[Unit]
+Description=Codex product Q&A investigation trial worker (drafts only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=csi
+Group=www-data
+WorkingDirectory=/opt/customer-service-intelligence
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=CODEX_HOME=/var/lib/csi-qa-codex
+Environment=TZ=Asia/Shanghai
+ExecStart=/usr/bin/php artisan product-questions:codex-process --limit=3
+TimeoutStartSec=100min
+TimeoutStopSec=30s
+KillMode=control-group
+UMask=0077
+Nice=10
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
@@ -32,14 +33,14 @@ return new class extends Migration
             $table->id();
             $table->foreignId('product_question_id')->unique()->constrained()->cascadeOnDelete();
             $table->string('primary_category')->index();
-            $table->json('secondary_categories')->default('[]');
+            $table->json('secondary_categories')->default(new Expression("('[]')"));
             $table->text('customer_intent');
             $table->string('question_scope')->index();
             $table->string('answerability')->index();
             $table->string('risk_level')->index();
-            $table->json('required_facts')->default('[]');
-            $table->json('missing_facts')->default('[]');
-            $table->json('response_moves')->default('[]');
+            $table->json('required_facts')->default(new Expression("('[]')"));
+            $table->json('missing_facts')->default(new Expression("('[]')"));
+            $table->json('response_moves')->default(new Expression("('[]')"));
             $table->string('reply_pattern')->index();
             $table->text('answer_summary')->nullable();
             $table->json('answer_assessment');
@@ -59,7 +60,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('knowledge_article_id')->constrained()->cascadeOnDelete();
             $table->foreignId('product_question_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('product_question_analysis_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignId('product_question_analysis_id')->nullable()->constrained(indexName: 'product_question_strategy_evidence_product_quest_4b6f2f0fee')->nullOnDelete();
             $table->string('evidence_role')->default('example');
             $table->timestamps();
 

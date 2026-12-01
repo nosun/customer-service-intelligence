@@ -35,6 +35,7 @@ class KnowledgeArticle extends Model
     protected function casts(): array
     {
         return [
+            'site_keys' => 'array',
             'required_facts' => 'array',
             'policy_rules' => 'array',
             'decision_tree' => 'array',

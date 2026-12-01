@@ -1,0 +1,512 @@
+{
+  "captured_date": "2026-10-30",
+  "site_key": "dorriswedding",
+  "scope": "Local synced non-replay Q&A snapshot. Answers use raw_payload.answer; not independently verified original human authorship or current product facts. No fresh remote sync.",
+  "scan": {
+    "keyword_candidates": 2644,
+    "group_match_counts_overlapping": {
+      "exact_photo": 223,
+      "reference_photo": 275,
+      "no_photo": 257,
+      "pictured_color": 220,
+      "color_parts": 210,
+      "swatches": 97,
+      "fabric_properties": 244,
+      "material_color_change": 221
+    },
+    "selected": 48,
+    "sampling": "Purposeful coverage sample: six unique records per eight retrieval groups, spread over external IDs initially, then manually supplemented for component-color rules, fabric properties and positive/negative customization cases. Groups are retrieval aids, not semantic labels. Not random; not prevalence or accuracy."
+  },
+  "records": [
+    {
+      "id": 6072,
+      "external_id": 7,
+      "sn": "716679",
+      "question": "Can I have a photo of this dress in champagne?",
+      "answer": "We're excited you love the dress! We've attached additional photos of it in champagne. While these photos are helpful, remember they're taken in a different setting than our professional shots. You'll still be impressed by the dress's quality and design.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "exact_photo"
+    },
+    {
+      "id": 5809,
+      "external_id": 317,
+      "sn": "716517",
+      "question": "Do you have images of this dress in the pink  and ivory",
+      "answer": "We're excited you love the dress! We've attached additional photos of it in ivory. While we don't have photos of it in blushing pink yet, I've attached photos of another dress in that color to give you a good idea of our fabric and dye quality.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "exact_photo"
+    },
+    {
+      "id": 5172,
+      "external_id": 1135,
+      "sn": "716679",
+      "question": "Hey, do you have pictures of this in Black please?",
+      "answer": "We're excited you love the dress! We've attached additional photos of it in black. While these photos are helpful, remember they're taken in a different setting than our professional shots. You'll still be impressed by the dress's quality and design.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "exact_photo"
+    },
+    {
+      "id": 4600,
+      "external_id": 1776,
+      "sn": "318773",
+      "question": "Hi, can you please email more photos including what the front oF the dress looks like, plus color examples of the swatches. Thank you",
+      "answer": "We’re excited you love the dress! We’ve attached additional photos for a better view of the front. While the photo is helpful, remember it was taken in a different setting than our professional shots. You’ll still be impressed by the dress’s quality and design.Could you please let us know your preferred colors? This will help us find the most suitable photos for you.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "exact_photo"
+    },
+    {
+      "id": 3190,
+      "external_id": 3295,
+      "sn": "107825",
+      "question": "Can you send me a picture of this dress in candy pink I love it but I would like to view it Aldo in some blues as well thank you",
+      "answer": "We're excited you love the dress! We've attached additional photos of it in slate blue, sky blue, blushing pink, royal blue, and dark navy. While these photos are helpful, remember they're taken in a different setting than our professional shots. You'll still be impressed by the dress's quality and design.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "exact_photo"
+    },
+    {
+      "id": 6970,
+      "external_id": 6124,
+      "sn": "719347",
+      "question": "I was also wondering if you have any more photos of the dress, or pictures of a similar one you’ve made before. I’d love to see how it looks in real life. Thank you!",
+      "answer": "Thank you for reaching out.\n\nI've attached a few additional real photos of this dress (front, back, and side) so you can see how it looks in real life.\n\nPlease note that lighting and screen settings can affect how colors appear. If you'd like more details or have any other questions, feel free to ask — we're happy to help.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "exact_photo"
+    },
+    {
+      "id": 6010,
+      "external_id": 88,
+      "sn": "334735",
+      "question": "Do you have pictures of the dress is the pink colors, candy pink , blushing or blushing pink",
+      "answer": "While we don't have photos of it in those shades yet, I've attached photos of other dresses in those colors to give you a good idea of our fabric and dye quality in that color.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "reference_photo"
+    },
+    {
+      "id": 4257,
+      "external_id": 2150,
+      "sn": "311596",
+      "question": "do you have a picture of of this dress back in navy?",
+      "answer": "We're excited you love the dress! We've attached an additional photo for a better view of the back. While this photo is helpful, remember it was taken in a different setting than our professional shots. You'll still be impressed by the dress's quality and design.While we don't have photos of it in dark navy yet, I've attached photos of other dresses in that color to give you a good idea of our fabric and dye quality. Please be aware that lighting and screen settings can affect how the color appears.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "reference_photo"
+    },
+    {
+      "id": 3469,
+      "external_id": 2998,
+      "sn": "MK_703143",
+      "question": "What is the color of this dress as shown? Is there a way to see it in ivory and cream?",
+      "answer": "The color shown is Ivory with silver belt. To capture that exact shade, choose \"As Shown\" when ordering.While we don't have photos of it in cream yet, I've attached photos of other dresses in that color to give you a good idea of our fabric and dye quality. Please be aware that lighting and screen settings can affect how the color appears.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "reference_photo"
+    },
+    {
+      "id": 2448,
+      "external_id": 4061,
+      "sn": "718017",
+      "question": "Can I please see real pictures of this model? If available in champagne, even better.Also, what is the name of the fabric on it?",
+      "answer": "This dress is crafted from satin. While we don't have additional photos of it yet, I've attached photos of other dresses in champagne to give you a good idea of our fabric and dye quality. Please be aware that lighting and screen settings can affect how the color appears.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "reference_photo"
+    },
+    {
+      "id": 1486,
+      "external_id": 5065,
+      "sn": "335638",
+      "question": "Hello - do you have any photos of this dress in champagne?",
+      "answer": "We do not currently have photos of this exact dress in Champagne. We have attached Champagne reference photos from a similar long-sleeve lace style to help you compare the color and fabric. Please note that these are not the exact style, and lighting and screen settings may affect how the color appears.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "reference_photo"
+    },
+    {
+      "id": 6851,
+      "external_id": 6044,
+      "sn": "715823",
+      "question": "Do you have any photos of the dress in blushing pink?",
+      "answer": "I am unable to provide an accessible photo of this exact dress in Blushing Pink at present, but I have attached a mannequin photo of another style for Blushing Pink color reference. The reference photo shows similar chiffon fabric. This photo does not show this exact dress. Please note that lighting and screen settings can affect how colors appear.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "reference_photo"
+    },
+    {
+      "id": 5899,
+      "external_id": 216,
+      "sn": "716664",
+      "question": "Hey! Do you possible have a picture of this dress in the blush colour?",
+      "answer": " While we don't have photos of it in the blush color yet, I've attached photos of other dresses in blush and blushing pink to give you a good idea of our fabric and dye quality.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "no_photo"
+    },
+    {
+      "id": 4286,
+      "external_id": 2121,
+      "sn": "715638",
+      "question": "Can you share photos of the cream and champagne?",
+      "answer": "While we don't have photos of it in cream or champagne yet, I've attached photos of other dresses in those colors to give you a good idea of our fabric and dye quality.  Please be aware that lighting and screen settings can affect how the colors appear.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "no_photo"
+    },
+    {
+      "id": 3424,
+      "external_id": 3050,
+      "sn": "332083",
+      "question": "Am I able to see a photo of the burgundy (dark red) version possibly one that gets sent to someone and not just display?",
+      "answer": "While we don't have photos of it in burgundy yet, I've attached photos of other dresses in that color to give you a good idea of our fabric and dye quality. Please be aware that lighting and screen settings can affect how the color appears.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "no_photo"
+    },
+    {
+      "id": 2449,
+      "external_id": 4060,
+      "sn": "718116",
+      "question": "Could I please see real pictures of this model? Also, do you have pictures in the champagne colour?",
+      "answer": "While we don't have additional photos of it yet, I've attached photos of other dresses in champagne to give you a good idea of our fabric and dye quality. Please be aware that lighting and screen settings can affect how the color appears.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "no_photo"
+    },
+    {
+      "id": 1503,
+      "external_id": 5048,
+      "sn": "719383",
+      "question": "Does it have any reviews or more pictures ? Is it possible to make shorter?",
+      "answer": "There are no customer reviews available for this dress yet. Yes, we can make it shorter with our Custom Length service for US$9.99. Please measure from your collarbone hollow to your desired hemline and enter the exact length in the Order Notes at checkout. Please note that customized items cannot be returned or exchanged. We're sorry, but we do not currently have any additional photos of this dress available.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "no_photo"
+    },
+    {
+      "id": 7022,
+      "external_id": 6161,
+      "sn": "331880",
+      "question": "I'd like to see what the back of this dress looks like. Will you please send or post pictures and does this dress come with a petticoat or does it need one?",
+      "answer": "Thank you for getting in touch.\n\nAt the moment we don't have any additional photos of this dress style (including extra back-angle photos) to share beyond what is already on the product page for item 336881.\n\nThis dress does not come with a petticoat included. Petticoat is an optional add-on on the product page if you would like more volume; for this knee-length short lace style it is not required, but you are welcome to add one at checkout if you prefer.\n\nPlease feel free to let us know if you have any further questions.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "no_photo"
+    },
+    {
+      "id": 6034,
+      "external_id": 61,
+      "sn": "107899",
+      "question": "Hello,What color is shown in the picture?",
+      "answer": "The shown color is Pearl Bush. To capture that exact shade, choose \"As Shown\" when ordering.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "pictured_color"
+    },
+    {
+      "id": 5218,
+      "external_id": 1079,
+      "sn": "MK_705282",
+      "question": "What is the cape? The first picture looks like a 3/4 sleeve high back on the bodice. But the second shows strapless. What color is shown?",
+      "answer": "The color shown is Dark Beige. To capture that exact shade, choose \"As Shown\" when ordering.This dress features a detachable jacket.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "pictured_color"
+    },
+    {
+      "id": 4268,
+      "external_id": 2139,
+      "sn": "714134",
+      "question": "What color is shown in the photos?",
+      "answer": "The color shown combines a light champagne liner with an ivory lace overlay. To achieve this exact shade, select \"As Shown\" when placing your order.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "pictured_color"
+    },
+    {
+      "id": 3343,
+      "external_id": 3137,
+      "sn": "717911",
+      "question": "What colour is the model wearing “ as shown “",
+      "answer": "The color shown is Cashmere. To capture that exact shade, choose \"As Shown\" when ordering.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "pictured_color"
+    },
+    {
+      "id": 2034,
+      "external_id": 4490,
+      "sn": "MK_300012",
+      "question": "I would like to buy the same color as the model can you provide what color is itITEM CODE:#AN_311162",
+      "answer": "The color shown is Petal. To capture that exact shade, choose \"As Shown\" when ordering.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "pictured_color"
+    },
+    {
+      "id": 6804,
+      "external_id": 6023,
+      "sn": "728901",
+      "question": "What color is this dress in the “as pictured”",
+      "answer": "The dress is shown in ivory. Please select \"As Picture\" to order the color pictured.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "pictured_color"
+    },
+    {
+      "id": 5395,
+      "external_id": 867,
+      "sn": "716371",
+      "question": "If you order the dress in a different colour is the lace also died or does it remain white?",
+      "answer": "If you select a different color for the dress, the lace will match the chiffon perfectly to create a cohesive look.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "color_parts"
+    },
+    {
+      "id": 4230,
+      "external_id": 2183,
+      "sn": "334738",
+      "question": "What do the back look like? why cant you see it in different colors when you click on them?",
+      "answer": "Sincere apologies for the missing back view photos! 🙏 The dress features a discreet zipper back that mirrors the front design for a perfectly balanced silhouette.For alternate colors:While we don’t have photos of other color options, here’s exactly how they’re crafted:✨ Skirt Tulle: Your selected color✨ Skirt Lining: Ivory (remains constant for contrast)✨ Bodice: Champagne (as shown in product photos)",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "color_parts"
+    },
+    {
+      "id": 3549,
+      "external_id": 2915,
+      "sn": "318820",
+      "question": "What is the coloring of this dress as pictured? Also if I select a different color such as champagne does it remain 2 toned?",
+      "answer": "The color shown combines a nude liner with a black lace overlay. To achieve this exact shade, select \"As Shown\" when placing your order.If you order the dress in another color, both the liner and the overlay will be in your chosen shade for a cohesive look.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "color_parts"
+    },
+    {
+      "id": 2923,
+      "external_id": 3572,
+      "sn": "716644",
+      "question": "If I order this dress in blushing pink, will the lace be pink also?  I would love to see what it would look like with an ivory lace overlay.  Would I be able to see a sample of this fabric prior to ordering?",
+      "answer": "If you order the dress in Blushing Pink, both the liner and lace overlay will be in that shade for a beautifully cohesive look.For a different style, dress #469997 shows an example of a Blushing Pink liner paired with an Ivory lace overlay—a lovely two-tone option.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "color_parts"
+    },
+    {
+      "id": 2755,
+      "external_id": 3743,
+      "sn": "MK_705313",
+      "question": "How do I know what parts of the dress are matte satin, chiffon and satin when ordering custom colors? What swatch style would the lace top be considered when choosing colors?",
+      "answer": "This dress has a satin liner with a romantic lace overlay, seamlessly sewn for a luxurious feel.While we don't offer lace swatches, we can send satin samples in the same shade, as the lace is custom-dyed to match.You can order it here ",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "color_parts"
+    },
+    {
+      "id": 6807,
+      "external_id": 6026,
+      "sn": "732652",
+      "question": "Hello, is there a way to change the lace detail on top into black please? Whilst keeping the white underlayer. Is that something you can do?",
+      "answer": "This dress is available only in the pictured color combination, so we cannot change the lace on the top to black while keeping the white underlayer. If you would like to order this style, please select As Picture on the product page.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "color_parts"
+    },
+    {
+      "id": 6063,
+      "external_id": 18,
+      "sn": "334471",
+      "question": "I want to order swatches.  How many can I  order at a time?",
+      "answer": "This dress features a delightful satin liner with a beautifully flowing chiffon overlay. You may order as many swatches as you like. Here is the link for chiffon samples: https://www.dorriswedding.com/chiffon-fabric-sample-p311748.html",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "swatches"
+    },
+    {
+      "id": 5707,
+      "external_id": 454,
+      "sn": "100659",
+      "question": "Is there away that we could get color sample of the color we are looking at.",
+      "answer": "This has a satin liner with a romantic tulle and lace overlay, seamlessly sewn for a luxurious feel.While we don't offer tulle or lace swatches, we can send satin samples in the same shade, as the lace is custom-dyed to match.You can order it here: https://www.dorriswedding.com/satin-fabric-sample-p311747.html",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "swatches"
+    },
+    {
+      "id": 4733,
+      "external_id": 1641,
+      "sn": "717892",
+      "question": "Do you ship color samples? I'm interested in this dress in the blushing pink? Can I get a sample shipped to me first, please?",
+      "answer": "Thank you so much for your interest in our swatches!Due to the recent tariff surcharge on Chinese products, we’ve temporarily paused the mailing of color swatches. This is to help avoid any unnecessary costs for our customers.While we don't have photos of it in blushing pink yet, I've attached photos of other dresses in that color to give you a good idea of our fabric and dye quality. Please be aware that lighting and screen settings can affect how the color appears.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "swatches"
+    },
+    {
+      "id": 1048,
+      "external_id": 5509,
+      "sn": "107825",
+      "question": "Hi, I’m wondering if the dark navy is true to the Navy in the color swatch?  Also is the satin shiny",
+      "answer": "I've attached a real photo of this dress in Dark Navy to show the color and sheen. The satin has a soft sheen rather than a very glossy finish in this photo. Please use the Dark Navy swatch as your reference; lighting and screen settings can affect how the color appears. We offer color swatches in satin, chiffon, and matte satin. You can check them out here: https://www.dorriswedding.com/search/sample/",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "swatches"
+    },
+    {
+      "id": 1268,
+      "external_id": 5289,
+      "sn": "336138",
+      "question": "I would like to get  swatch please.",
+      "answer": "Item code 330638 is made with satin and sequin embellishments. We do not currently offer sequin swatches, but you can order a Satin Fabric Sample for US$0.01 as a color reference here: https://www.dorriswedding.com/search/sample/. Kindly note that the final color may appear slightly different on the sequins than on the satin sample.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "swatches"
+    },
+    {
+      "id": 6954,
+      "external_id": 6107,
+      "sn": "719157",
+      "question": "Hi, can you send out samples so we can see the avti colour and feel the fabric?.",
+      "answer": "We offer color swatches in satin, chiffon, and matte satin. You can check them out here:\nhttps://www.dorriswedding.com/search/sample/",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "swatches"
+    },
+    {
+      "id": 6075,
+      "external_id": 2,
+      "sn": "715717",
+      "question": "I would like to know what is the exact material of the dress, it is written satin but it looks like cotton",
+      "answer": "This dress features a luxurious satin fabric that drapes beautifully and offers a touch of comfortable stretch.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "fabric_properties"
+    },
+    {
+      "id": 5704,
+      "external_id": 457,
+      "sn": "ET_710990",
+      "question": "Hello,I was just wondering what fabric this dress is made out of?",
+      "answer": "The dress is made out of polyester chiffon.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "fabric_properties"
+    },
+    {
+      "id": 5028,
+      "external_id": 1320,
+      "sn": "MK_301073",
+      "question": "Does thr materials have any stretch to them. Mainly the waist area?",
+      "answer": "This dress features a beautiful satin liner and an elegant lace and chiffon overlay that offers a tailored fit for a classic look. It has limited stretch, so please let us know if you have any concerns about sizing or if you'd prefer adjustments for optimal comfort.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "fabric_properties"
+    },
+    {
+      "id": 3274,
+      "external_id": 3206,
+      "sn": "716991",
+      "question": "Is the fabric some what stretchy? My current wedding dress may not be altered on time and I am Working on a blan B, I won’t have any time to alter it.",
+      "answer": "This dress features a beautiful satin liner and an elegant lace overlay that offers a tailored fit for a classic look. It has limited stretch.For a flawless fit that celebrates your unique silhouette, consider ordering a custom-sized dress. We’ll tailor it precisely to your measurements, creating a stunning, personalized garment made exclusively for you. Please note: custom dresses cannot be returned, but we’re confident you’ll adore how perfectly it fits and feels.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "fabric_properties"
+    },
+    {
+      "id": 2831,
+      "external_id": 3664,
+      "sn": "714421",
+      "question": "Is the lace on the bolero stretchy at all? I’m asking because we are wondering if the bolero could be worn a little less off the shoulder",
+      "answer": "Although the lace has little stretch, we can modify the sleeves to be worn on the shoulders upon request. Please specify this alteration in your order notes.Please note: Custom alterations are non-returnable and non-exchangeable, but we're confident you'll love the final result!",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "fabric_properties"
+    },
+    {
+      "id": 6936,
+      "external_id": 6094,
+      "sn": "368351",
+      "question": "How much stretch is in the tulle and lace? What is the built in bra like? What are your recommendations for measuring for a custom size?",
+      "answer": "The tulle and lace on this dress have limited stretch, so we recommend using our size chart carefully or choosing custom sizing for the best fit.\n\nThis dress includes a built-in bra for natural support. If you need extra support, you can pair it with an adhesive bra. If you prefer the dress without the built-in bra, please note that in the Order Notes when placing your order (custom requests are not eligible for return or exchange).\n\nFor sizing, please compare your bust, waist, hips, and hollow-to-floor measurements with our Size Chart to choose your size. You can also choose Custom Size and enter your exact measurements when ordering.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "fabric_properties"
+    },
+    {
+      "id": 4445,
+      "external_id": 1948,
+      "sn": "715587",
+      "question": "Hello! I was wondering if the lace overlay could be done in a different color? Either Red or Royal Blue?  Thank you!",
+      "answer": "Customizing the lace overlay to red or royal blue is possible. Simply note your color choice in \"Order Notes\". We'll craft your dream dress. Please note that custom orders aren't returnable.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "material_color_change"
+    },
+    {
+      "id": 3573,
+      "external_id": 2889,
+      "sn": "714213",
+      "question": "query on customisation, I would like to replace the white/ivory tulle overlay on the dress with a coloured one, either a royal blue or a dusky blue, would that be possible and work? Would like to add sleeves, flutter or similiar, is that possible? Thanks for your time.",
+      "answer": "Customizing the overlay color to a blue shade is possible. Simply note your color choice in \"Order Notes\". We'll craft your dream dress. To customize the sleeve length, please select the \"Sleeve Length\" service during checkout and provide your measurement (from shoulder to desired sleeve length) in the \"Order Notes\" sectionPlease note that custom orders aren't returnable.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "material_color_change"
+    },
+    {
+      "id": 2522,
+      "external_id": 3982,
+      "sn": "DR_700502",
+      "question": "Is it possible to have this dress with a pale blue underneath with ivory overlay?Are there any pictures of this dress in other colours?",
+      "answer": "While we don’t have additional photos of this dress in another color, we’re happy to create it with a pale blue liner and ivory overlay.We’ve attached photos of our dresses in sky blue and mist for your reference.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "material_color_change"
+    },
+    {
+      "id": 5058,
+      "external_id": 1276,
+      "sn": "MK_301035",
+      "question": "How can I see the dress in other colors? Is posible? How deep is the gold color.?  And how the dress looks color black and gold ? The material taffeta only or you have e other materials? What’s the return policy?Thx",
+      "answer": "We're excited you love the dress! We've attached additional photos of it in black and dark navy. While these photos are helpful, remember they're taken in a different setting than our professional shots. You'll still be impressed by the dress's quality and design.While we don't have photos of it in gold yet, I've attached photos of another dress in that color to give you a good idea of our fabric and dye quality. Please be aware that lighting and screen settings can affect how the color appears.This dress is only available in taffeta currently.Here's the good news: We accept returns for all standard-size dresses without alterations. Just contact us within 14 days of receiving your order to intinate a return.You can find all the details about our return policy, including instructions and timelines, here: https://www.dorriswedding.com/article/return-policy.html",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "material_color_change"
+    },
+    {
+      "id": 2667,
+      "external_id": 3836,
+      "sn": "717979",
+      "question": "Can this dress be made in other colours?",
+      "answer": "We're sorry, but this dress is only available in the colors shown on the product page.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "material_color_change"
+    },
+    {
+      "id": 6966,
+      "external_id": 6110,
+      "sn": "732677",
+      "question": "Can this dress be made with a different color ? I will prefer a candy pink mixed with a different shade that matches.\nThank you",
+      "answer": "This dress is currently shown in the available pictured color. If you'd like a different color, you can place your request in the order notes. Please note that customized items cannot be returned or exchanged.",
+      "source": "synced_raw_payload.answer",
+      "local_answer_differs": false,
+      "selection_group": "material_color_change"
+    }
+  ],
+  "schema_version": 1,
+  "analysis": {
+    "method": "Codex direct review of selected question/answer snapshots; no MiniMax call in this batch. Current verified knowledge 105 and 108 cross-checked separately.",
+    "status": "observations_only_not_published_knowledge",
+    "limits": [
+      "Historical attachment claims are textual evidence only; actual image identities and accessibility not verified.",
+      "Historical current-state statements, fees and returns terms are not promoted to current policy.",
+      "Local raw_payload.answer matched local answer for all 2644 keyword candidates; this does not independently establish human authorship or original immutability."
+    ]
+  }
+}

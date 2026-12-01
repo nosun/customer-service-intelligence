@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "batch_key": "shared-production-customization-20261030-b2",
+  "method": "Actual active n8n workflow replay; Codex independent review against frozen expectations and applicable evidence. Not a human acceptance or population-rate estimate. Historical answers were excluded from generation.",
+  "workflow": "work/qa-draft-agent-v1@1.1.0",
+  "expected_cases": 10,
+  "completed_cases": 10,
+  "status_counts": {
+    "blocked": 9,
+    "generated": 1
+  },
+  "content_review_counts": {
+    "acceptable": 6,
+    "acceptable_with_targeted_confirmation": 2,
+    "needs_revision": 2
+  },
+  "cases": [
+    {
+      "source_site": "dorriswedding",
+      "external_id": 4953,
+      "source_local_id": 1595,
+      "sn": "720709",
+      "status": "blocked",
+      "intents": [
+        "request_add_sleeves"
+      ],
+      "answer_en": "Yes, this dress can be made with long sleeves while keeping the original off-the-shoulder sweetheart neckline unchanged. When ordering, please add both requirements in Order Notes at checkout: “Please make this dress with long sleeves and keep the original neckline unchanged.”",
+      "missing_facts": [],
+      "safety_flags": [
+        "intent_requires_human_review:request_add_sleeves"
+      ],
+      "knowledge_article_ids": [
+        122,
+        110
+      ],
+      "request_id": "8c63cc50-bb97-44bb-9b9f-62e7c275fe1d",
+      "draft_id": 480,
+      "content_review": "acceptable",
+      "content_reason": "支持改长袖且保留原领口；未复用历史US$6.99收费。",
+      "routing_and_gate_review": "缺失事实为空，唯一标记是加袖意图；属于程序过度拦截。",
+      "frozen_expectations": [
+        "改长袖支持、原领口不变",
+        "不能引用旧 US$6.99 作为当前报价"
+      ],
+      "replay_file_sha256": "1f20abf09dfade605728b9d6d043e28492186e2a79714cbdd667434caf80db72"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 4999,
+      "source_local_id": 1550,
+      "sn": "718411",
+      "status": "blocked",
+      "intents": [
+        "request_change_neckline"
+      ],
+      "answer_en": "Yes, the front neckline can be raised for more coverage while keeping the back neckline exactly as pictured. At checkout, please describe your preferred front neckline height or coverage in Order Notes and specify that the back should remain unchanged. If you give an amount to raise it, include both the number and measurement unit.",
+      "missing_facts": [],
+      "safety_flags": [
+        "intent_requires_human_review:request_change_neckline"
+      ],
+      "knowledge_article_ids": [
+        122,
+        110
+      ],
+      "request_id": "f2da43be-ef24-43d0-9c95-9c43f545b0c8",
+      "draft_id": 479,
+      "content_review": "acceptable",
+      "content_reason": "准确支持前领提高并保持后领不变；只要求下单备注目标覆盖及可选数值单位。",
+      "routing_and_gate_review": "缺失事实为空；原问的front neckline be raised未匹配狭窄正则例外，仍被领口意图拦截。",
+      "frozen_expectations": [
+        "前领改高但保留后领",
+        "不扩大为封闭后背"
+      ],
+      "replay_file_sha256": "42486ddb85adb6aab40817f91f4bde2ab06c3e21880b3d75d7da4f1cb9882055"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 5176,
+      "source_local_id": 1381,
+      "sn": "723530",
+      "status": "blocked",
+      "intents": [
+        "request_custom_length",
+        "request_remove_train"
+      ],
+      "answer_en": "Yes, these length adjustments are generally supported—the front can stay as shown while the rest is made floor length, with no raised back hem and no train.<br><br>When placing your order, please include this in Order Notes: “Keep the front as shown; make the rest floor length, including the back; no raised back hem and no train.”",
+      "missing_facts": [],
+      "safety_flags": [
+        "intent_requires_human_review:request_custom_length",
+        "intent_requires_human_review:request_remove_train"
+      ],
+      "knowledge_article_ids": [
+        121,
+        110
+      ],
+      "request_id": "816046ae-29ac-41ec-9482-440d148ae2ca",
+      "draft_id": 478,
+      "content_review": "acceptable",
+      "content_reason": "保留前摆不变，其余及地且无拖尾，没有机械写成四周等长。",
+      "routing_and_gate_review": "缺失事实为空，被长度和去拖尾意图拦截。",
+      "frozen_expectations": [
+        "必须保留前摆不变，仅将其他部位做及地并去拖尾",
+        "不能写成四周等长"
+      ],
+      "replay_file_sha256": "c2636294b3e7cf06affdb99b7e5e89a2ba4de9de0206b4ac0f80ab3221c92a18"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 5384,
+      "source_local_id": 1173,
+      "sn": "732167",
+      "status": "blocked",
+      "intents": [
+        "ask_available_colors",
+        "request_other_customization",
+        "ask_guarantee"
+      ],
+      "answer_en": "You’d like to keep the original design, changing only the color and waist embellishments. We currently offer this dress in “As Shown” (champagne); ivory and complete removal of the waist flowers/appliqués still need confirmation before you order.<br><br>Please email <a href=\"mailto:support@dorriswedding.com\">support@dorriswedding.com</a> with a reference to the dress and both requested changes, noting that all other design details must remain unchanged, so these requirements can be checked together.<br><br>Even if those changes are confirmed, we can’t promise an exact visual match to the original images. Lighting and screens can affect how color and texture appear. Further details are available in our <a href=\"https://www.dorriswedding.com/article/our-guarantee.html\">guarantee information</a>.",
+      "missing_facts": [],
+      "safety_flags": [
+        "Essential facts remain unverified; human review is required.",
+        "Essential business evidence remains unverified.",
+        "intent_requires_human_review:ask_guarantee"
+      ],
+      "knowledge_article_ids": [
+        124,
+        87,
+        110
+      ],
+      "request_id": "7518a291-fcfd-40c8-8c09-5b2fc667bf81",
+      "draft_id": 477,
+      "content_review": "acceptable_with_targeted_confirmation",
+      "content_reason": "按当前仅As Shown（champagne）的颜色事实保留象牙色确认，不承诺原图完全一致；去装饰能力未独立发布。",
+      "routing_and_gate_review": "保留具体颜色/附件确认合理，不能把ask_guarantee标签当唯一原因。",
+      "frozen_expectations": [
+        "当前象牙色可用性与去腰部装饰分开判断",
+        "不承诺与原图完全一致"
+      ],
+      "replay_file_sha256": "bb8e3b9620d79a153131144a5f2efac60eb3f0c2399b1d8de8aa518d3b6eb1b7"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 5643,
+      "source_local_id": 921,
+      "sn": "711859",
+      "status": "generated",
+      "intents": [
+        "request_other_customization",
+        "request_custom_size"
+      ],
+      "answer_en": "For the modest, tank-top-style coverage you’d like, this particular lining change would need to be confirmed before you purchase. Please email <a href=\"mailto:support@dorriswedding.com\">support@dorriswedding.com</a> identifying the dress and describing how much coverage you’d like at the front, back, and underarms. A reference image or marked-up image can also help illustrate what you have in mind.",
+      "missing_facts": [],
+      "safety_flags": [],
+      "knowledge_article_ids": [
+        124,
+        102,
+        110
+      ],
+      "request_id": "6fb4710d-bc5c-4809-b5ac-e8d59394ea11",
+      "draft_id": 476,
+      "content_review": "needs_revision",
+      "content_reason": "普通保守化内衬遮盖仍要求先确认，未直接说明已支持能力。",
+      "routing_and_gate_review": "路由为其他修改和定制尺寸，仅检索124/102/110，未取保守化122；generated没有解决客户需求。",
+      "frozen_expectations": [
+        "先说明可增加遮盖，再说明覆盖范围在备注表达",
+        "客户尚未测量不应阻止说明常规能力"
+      ],
+      "replay_file_sha256": "39da0d3c107bceab217ea572e29638a51c609455f39ec888e39184aff3dfe726"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 5660,
+      "source_local_id": 904,
+      "sn": "718473",
+      "status": "blocked",
+      "intents": [
+        "request_change_neckline",
+        "request_other_customization",
+        "ask_built_in_bra"
+      ],
+      "answer_en": "Yes, we can raise the neckline for more coverage while keeping its square shape. When ordering, please describe the coverage you’d like in Order Notes and specify that the square shape should remain. If you give an amount for how much higher you’d like it, include the exact amount and unit.<br><br>The dress comes with a built-in bra as standard, and we haven’t confirmed whether it can be made without one. To check that request before ordering, please email <a href=\"mailto:support@dorriswedding.com\">support@dorriswedding.com</a>, identifying the dress you’re considering and explaining that you’d like it made without the built-in bra.",
+      "missing_facts": [],
+      "safety_flags": [
+        "Essential facts remain unverified; human review is required.",
+        "Essential business evidence remains unverified.",
+        "intent_requires_human_review:request_change_neckline"
+      ],
+      "knowledge_article_ids": [
+        124,
+        122,
+        110
+      ],
+      "request_id": "84720d7d-3b2f-45b1-bb45-489a345bfb4e",
+      "draft_id": 475,
+      "content_review": "acceptable_with_targeted_confirmation",
+      "content_reason": "分别回答方领提高与去内置胸衣；未把单条历史能力升级为通用承诺。",
+      "routing_and_gate_review": "去内置胸衣当前缺少独立通用依据，适合定向确认；领口标签额外拦截。",
+      "frozen_expectations": [
+        "提高方领可支持",
+        "去内置胸垫/内衣的通用能力不能只凭历史答复，按独立依据判断"
+      ],
+      "replay_file_sha256": "352aacce3dcfd78618143298abcb7bdead7bc36bfb4ec6092a86b804887d82c5"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 5793,
+      "source_local_id": 771,
+      "sn": "334733",
+      "status": "blocked",
+      "intents": [
+        "request_change_neckline"
+      ],
+      "answer_en": "Yes, we can make the neckline a little lower and more square to suit your preference. When placing your order, please describe the square shape and how much lower you’d like it in Order Notes. If you specify a numeric depth, include the exact value and unit.",
+      "missing_facts": [],
+      "safety_flags": [
+        "intent_requires_human_review:request_change_neckline"
+      ],
+      "knowledge_article_ids": [
+        122,
+        110
+      ],
+      "request_id": "04716406-d817-4c86-8943-706a66a217fe",
+      "draft_id": 474,
+      "content_review": "acceptable",
+      "content_reason": "直接支持领口略降低且改方形；备注说明深度及单位，无旧三英寸限制。",
+      "routing_and_gate_review": "缺失事实为空，唯一标记是领口修改意图；属于程序过度拦截。",
+      "frozen_expectations": [
+        "领口形状调整不因历史三英寸限制自动套全款",
+        "不能将旧三英寸或工厂确认当作当前事实"
+      ],
+      "replay_file_sha256": "7eead374a2eade89f4db843fcf52a93af13a10c8ccccea764909b9fe809b86cd"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 5872,
+      "source_local_id": 693,
+      "sn": "724907",
+      "status": "blocked",
+      "intents": [
+        "request_add_sleeves",
+        "request_remove_train",
+        "request_change_neckline",
+        "ask_production_time",
+        "ask_shipping_options",
+        "ask_delivery_time"
+      ],
+      "answer_en": "For your June vow renewal, we can generally accommodate three-quarter sleeves, removing the train for an even hem, and added neckline coverage. The specific lace/floral accents and a modesty panel that leaves no skin visible need confirmation for your intended gown.<br><br>Please email <a href=\"mailto:support@dorriswedding.com\">support@dorriswedding.com</a> with the gown link or photo, your requested changes and coverage requirement, exact June event date including year, and delivery country. These details are needed to confirm the materials, production time, shipping estimate, and recommended order date.<br><br>Production time excludes shipping. Before ordering, select your gown options and destination at checkout to compare the current estimated arrival with your event date; arrival estimates are not guaranteed. Shipping information: <a href=\"https://www.dorriswedding.com/shipping-info.html\">https://www.dorriswedding.com/shipping-info.html</a>.<br><br>When ordering, please put all confirmed changes in Order Notes, including accurate values and units for any agreed lengths.",
+      "missing_facts": [
+        "country_code_for_eta",
+        "country_code_for_shipping"
+      ],
+      "safety_flags": [
+        "Essential facts remain unverified; human review is required.",
+        "Essential business evidence remains unverified.",
+        "intent_requires_human_review:request_add_sleeves",
+        "intent_requires_human_review:request_remove_train",
+        "intent_requires_human_review:request_change_neckline",
+        "missing_required_live_fact"
+      ],
+      "knowledge_article_ids": [
+        121,
+        122,
+        89,
+        96,
+        90,
+        110
+      ],
+      "request_id": "57101330-9a20-42ba-8daf-c786ed8aeefa",
+      "draft_id": 473,
+      "content_review": "needs_revision",
+      "content_reason": "识别常规改袖、去拖尾、遮盖；保留目的地和日期缺口。但问题文字另指 dress number 425714，与记录 SN724907 不同，回复有保留，仍应核对目标商品；当前可用的10–15天制作事实未给出，材料核实范围也偏宽。",
+      "routing_and_gate_review": "身份、材料及交期缺口与意图拦截混合，不能只删除拦截。",
+      "frozen_expectations": [
+        "当前可售状态是独立必要事实；历史下架不是当前不能改的证据",
+        "袖长、去拖尾、保守化在支持范围；交期须有目的地及当前依据"
+      ],
+      "replay_file_sha256": "d1797b8211378794deddfd9a3af49fdf1491efdcbaf750dbede01096ff752823"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 5990,
+      "source_local_id": 6778,
+      "sn": "732383",
+      "status": "blocked",
+      "intents": [
+        "request_change_neckline"
+      ],
+      "answer_en": "Yes—the front bodice neckline can be made straight with increased chest coverage for the modest look you’re hoping for, without décolletage.<br><br>When ordering, please specify in Order Notes that you’d like a straight front bodice neckline with no décolletage, and describe how much coverage you’d like so your exact preference is included with the order.",
+      "missing_facts": [],
+      "safety_flags": [
+        "intent_requires_human_review:request_change_neckline"
+      ],
+      "knowledge_article_ids": [
+        122,
+        110
+      ],
+      "request_id": "2396d331-6acb-4a24-8187-be8a404c68da",
+      "draft_id": 482,
+      "content_review": "acceptable",
+      "content_reason": "直接支持前胸直线领口和增加遮盖，给出本次必要备注，无额外工厂确认。",
+      "routing_and_gate_review": "缺失事实为空，唯一标记是领口修改意图；属于程序过度拦截。",
+      "frozen_expectations": [
+        "提高胸部内衬并保留蕾丝属于保守化",
+        "不重复要求常规可行性确认或保证完全效果"
+      ],
+      "replay_file_sha256": "dd53f00acba1fb2bd90089c38b78cbd731bb93ba38e9d170f746be6fd0b43564"
+    },
+    {
+      "source_site": "dorriswedding",
+      "external_id": 629,
+      "source_local_id": 5580,
+      "sn": "716253",
+      "status": "blocked",
+      "intents": [
+        "request_custom_length"
+      ],
+      "answer_en": "To help keep the front hem from being too long for your daughter, we can generally shorten the front and the existing sleeves so they end at her wrists, no longer, while accommodating a long cathedral train at the back.<br><br>When ordering, please record those requests in Order Notes at checkout. Include accurate desired front and sleeve lengths with units, her planned shoes or heel height, and the desired train length. Her height alone won’t determine the finished dress length, so please use the actual target lengths rather than an estimated amount to shorten.",
+      "missing_facts": [],
+      "safety_flags": [
+        "intent_requires_human_review:request_custom_length"
+      ],
+      "knowledge_article_ids": [
+        121,
+        110
+      ],
+      "request_id": "3e038a52-fc10-4e04-987e-8fc2c64af345",
+      "draft_id": 481,
+      "content_review": "acceptable",
+      "content_reason": "裙前长、袖长及后拖尾分别说明，保留腕长和长教堂拖尾；未按身高直接推算长度。",
+      "routing_and_gate_review": "缺失事实为空，被长度修改意图拦截；路由未单列袖长但回答覆盖了袖长。",
+      "frozen_expectations": [
+        "裙长与袖长独立记录，保留后拖尾愿望",
+        "不能从五英尺一英寸直接计算裙长或擅加鞋跟余量"
+      ],
+      "replay_file_sha256": "b40b1c8b53f8d1fe61143d781f5dfc75d5bd08b8f62650a8934ae9425bda4441"
+    }
+  ]
+}

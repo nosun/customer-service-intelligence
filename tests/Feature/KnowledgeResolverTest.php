@@ -32,7 +32,9 @@ class KnowledgeResolverTest extends TestCase
         );
 
         $process = KnowledgeArticle::where('key', 'qa_process_confirmed_order_requirements')->firstOrFail();
-        $this->assertEqualsCanonicalizing([$process->id, $article->id], $questionKnowledge->pluck('id')->all());
+        $sharedProcess = KnowledgeArticle::where('key', 'qa_shared_request_interpretation_principles')->firstOrFail();
+        $photoProcess = KnowledgeArticle::where('key', 'qa_shared_photo_color_fabric_principles')->firstOrFail();
+        $this->assertEqualsCanonicalizing([$process->id, $sharedProcess->id, $photoProcess->id, $article->id], $questionKnowledge->pluck('id')->all());
         $processIds = KnowledgeArticle::where('key', 'like', 'ticket_flow_%_v2')->pluck('id')->all();
         $this->assertEqualsCanonicalizing([$article->id, ...$processIds], $ticketKnowledge->pluck('id')->all());
     }
@@ -87,7 +89,9 @@ class KnowledgeResolverTest extends TestCase
         );
 
         $process = KnowledgeArticle::where('key', 'qa_process_confirmed_order_requirements')->firstOrFail();
-        $this->assertEqualsCanonicalizing([$higher->id, $process->id], $resolved->pluck('id')->all());
+        $sharedProcess = KnowledgeArticle::where('key', 'qa_shared_request_interpretation_principles')->firstOrFail();
+        $photoProcess = KnowledgeArticle::where('key', 'qa_shared_photo_color_fabric_principles')->firstOrFail();
+        $this->assertEqualsCanonicalizing([$higher->id, $process->id, $sharedProcess->id, $photoProcess->id], $resolved->pluck('id')->all());
     }
 
     private function article(string $key, ?string $siteKey = null, string $status = 'verified'): KnowledgeArticle

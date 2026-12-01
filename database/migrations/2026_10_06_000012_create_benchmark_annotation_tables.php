@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -18,16 +19,16 @@ return new class extends Migration
             $table->string('source_hash', 64);
             $table->string('status')->default('pending');
             $table->string('gold_site_key')->nullable();
-            $table->json('gold_intents')->default('[]');
+            $table->json('gold_intents')->default(new Expression("('[]')"));
             $table->string('gold_primary_intent')->nullable();
             $table->string('gold_risk_level')->nullable();
-            $table->json('gold_required_facts')->default('[]');
-            $table->json('gold_missing_information')->default('[]');
+            $table->json('gold_required_facts')->default(new Expression("('[]')"));
+            $table->json('gold_missing_information')->default(new Expression("('[]')"));
             $table->string('gold_decision')->nullable();
             $table->foreignId('gold_email_template_id')->nullable()->constrained('email_templates')->nullOnDelete();
             $table->longText('gold_reply')->nullable();
             $table->string('gold_automation_level')->nullable();
-            $table->json('gold_evidence_event_ids')->default('[]');
+            $table->json('gold_evidence_event_ids')->default(new Expression("('[]')"));
             $table->text('gold_notes')->nullable();
             $table->unsignedBigInteger('adjudicated_by')->nullable();
             $table->dateTimeTz('selected_at');
@@ -48,8 +49,8 @@ return new class extends Migration
             $table->json('intents');
             $table->string('primary_intent');
             $table->string('risk_level');
-            $table->json('required_facts')->default('[]');
-            $table->json('missing_information')->default('[]');
+            $table->json('required_facts')->default(new Expression("('[]')"));
+            $table->json('missing_information')->default(new Expression("('[]')"));
             $table->string('decision');
             $table->foreignId('email_template_id')->nullable()->constrained('email_templates')->nullOnDelete();
             $table->longText('ideal_reply')->nullable();

@@ -1,0 +1,41 @@
+.csi-docs .docs-search { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.csi-docs .docs-search .form-group { margin: 0; }
+.csi-docs .docs-search .form-group:first-child { flex: 1; min-width: 220px; }
+.csi-docs .docs-search select { min-width: 180px; }
+.csi-docs .docs-search label { font-weight: 500; }
+.csi-docs .docs-list td, .csi-docs .docs-list th { padding: 12px 18px; vertical-align: middle; }
+.csi-docs .docs-path { font-size: 12px; overflow-wrap: anywhere; margin-top: 4px; }
+.csi-docs .docs-format { width: 80px; }
+.csi-docs .docs-updated { width: 170px; white-space: nowrap; }
+.csi-docs .docs-toolbar { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.csi-docs .docs-reader { padding: 28px 36px; line-height: 1.8; font-size: 15px; overflow-wrap: anywhere; }
+.csi-docs .docs-markdown { max-width: 1200px; margin: 0 auto; }
+.csi-docs .docs-markdown h1 { font-size: 29px; line-height: 1.4; margin: 12px 0 24px; padding-bottom: 14px; border-bottom: 1px solid #e5e7eb; }
+.csi-docs .docs-markdown h2 { font-size: 23px; margin: 32px 0 16px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+.csi-docs .docs-markdown h3 { font-size: 19px; margin: 26px 0 12px; }
+.csi-docs .docs-markdown h4, .csi-docs .docs-markdown h5, .csi-docs .docs-markdown h6 { font-size: 16px; margin-top: 22px; }
+.csi-docs .docs-markdown [id] { scroll-margin-top: 24px; }
+.csi-docs .docs-markdown p, .csi-docs .docs-markdown ul, .csi-docs .docs-markdown ol { margin-bottom: 16px; }
+.csi-docs .docs-markdown li > p { margin-bottom: 8px; }
+.csi-docs .docs-markdown blockquote { border-left: 4px solid #b8cadd; padding: 6px 18px; color: #526175; font-size: inherit; background: #f7f9fc; }
+.csi-docs .docs-markdown table { display: block; max-width: 100%; overflow-x: auto; margin-bottom: 20px; border-collapse: collapse; }
+.csi-docs .docs-markdown th, .csi-docs .docs-markdown td { border: 1px solid #dce1e7; padding: 9px 13px; min-width: 90px; }
+.csi-docs .docs-markdown th { background: #f3f6fa; }
+.csi-docs .docs-markdown tr:nth-child(even) { background: #fafbfd; }
+.csi-docs .docs-markdown code { color: #34445b; background: #eef2f7; }
+.csi-docs .docs-markdown pre, .csi-docs .docs-source { padding: 16px; border: 1px solid #dfe5ed; background: #f6f8fa; line-height: 1.6; overflow-x: auto; white-space: pre; overflow-wrap: normal; }
+.csi-docs .docs-markdown pre code { padding: 0; background: none; color: inherit; white-space: pre; }
+.csi-docs .docs-markdown img { max-width: 100%; }
+.csi-docs .docs-markdown a[aria-disabled] { color: #6b7280; cursor: help; pointer-events: none; text-decoration: underline dotted; }
+.csi-docs .table-of-contents { border: 1px solid #dce5ef; border-radius: 4px; padding: 16px 20px 16px 40px; background: #f8fafd; font-size: 14px; max-height: 240px; overflow-y: auto; }
+.csi-docs .table-of-contents::before { content: "本页目录"; display: block; font-weight: 600; margin: 0 0 8px -20px; }
+.csi-docs .table-of-contents ul { margin-bottom: 0; }
+.csi-docs .docs-diagram { overflow-x: auto; margin: 20px 0; padding: 16px; border: 1px solid #e1e7ef; background: #fff; }
+.csi-docs .docs-diagram svg { height: auto; }
+.csi-docs .docs-diagram-error { margin-bottom: 8px; font-size: 13px; color: #8a6d3b; }
+@media (max-width: 767px) {
+    .csi-docs .docs-reader { padding: 18px; font-size: 14px; }
+    .csi-docs .docs-updated { display: none; }
+    .csi-docs .docs-toolbar { gap: 8px; }
+    .csi-docs .docs-markdown h1 { font-size: 24px; }
+}

@@ -6,7 +6,7 @@ use App\Models\BusinessContextSnapshot;
 use App\Models\CommerceSite;
 use App\Models\Conversation;
 use App\Services\Cancellations\CancellationCaseVerifier;
-use App\Services\ConsoleNew\ConsoleNewClient;
+use App\Services\ConsoleNew\ConsoleNewConnections;
 use App\Services\Knowledge\KnowledgeResolver;
 use App\Services\TradeManager\ProductClient;
 use Illuminate\Database\QueryException;
@@ -17,7 +17,7 @@ use Throwable;
 class TicketOrderWorkbench
 {
     public function __construct(
-        private readonly ConsoleNewClient $client,
+        private readonly ConsoleNewConnections $consoles,
         private readonly CancellationCaseVerifier $orders,
         private readonly KnowledgeResolver $knowledge,
         private readonly ProductClient $products,
@@ -28,6 +28,7 @@ class TicketOrderWorkbench
         return hash('sha256', json_encode([
             $ticket->site_key, $ticket->requester_email, $ticket->status, $ticket->silo,
             $ticket->linked_order_number, $ticket->draftGuidance(),
+            $this->consoles->contextFingerprint($ticket->site_key, $ticket->linked_order_number),
             $ticket->events()->orderBy('id')->get(['id', 'content_hash', 'body_text', 'is_private', 'author_type', 'occurred_at'])->toArray(),
             $this->knowledge->available('ticket', $ticket->site_key)->map(fn ($p) => [$p->id, $p->version, $p->updated_at, $p->bindings->toArray()])->all(),
         ], JSON_THROW_ON_ERROR));
@@ -38,6 +39,7 @@ class TicketOrderWorkbench
     {
         return hash('sha256', json_encode([
             $ticket->site_key, $ticket->requester_email, $ticket->linked_order_number,
+            $this->consoles->contextFingerprint($ticket->site_key, $ticket->linked_order_number),
         ], JSON_THROW_ON_ERROR));
     }
 
@@ -49,7 +51,9 @@ class TicketOrderWorkbench
             if ($number === '') {
                 $numbers = $this->orders->extractOrderNumbers($ticket);
                 if ($numbers === [] && filled($ticket->requester_email)) {
-                    $candidates = $this->pages(fn ($page) => $this->client->findOrdersByEmail($ticket->requester_email, 100, $page));
+                    $client = $this->consoles->forContext($ticket->site_key);
+                    $summary['console'] = $client->source();
+                    $candidates = $this->pages(fn ($page) => $client->findOrdersByEmail($ticket->requester_email, 100, $page));
                     $numbers = array_values(array_unique(array_filter(array_column($candidates, 'order_no'))));
                 }
                 $summary['order_candidates'] = $numbers;
@@ -61,7 +65,9 @@ class TicketOrderWorkbench
             if (! preg_match('/\A[a-z]{2,12}\d{8}-\d{3,12}\z/i', $number)) {
                 throw new RuntimeException('订单号格式不正确。');
             }
-            $result = $this->client->findOrder($number);
+            $client = $this->consoles->forContext($ticket->site_key, $number);
+            $summary['console'] = $client->source();
+            $result = $client->findOrder($number);
             $order = $result['data'];
             if ($result['status'] !== 'found' || ! is_array($order)) {
                 throw new RuntimeException('订单不存在。');
@@ -87,7 +93,7 @@ class TicketOrderWorkbench
             $order = Arr::only($order, ['order_no', 'site', 'status', 'amounts', 'time', 'payment_method', 'payment_channel', 'currency', 'shipping', 'packages', 'items', 'refunds']);
             $order['items'] = collect($order['items'] ?? [])->map(fn ($item) => [...Arr::only($item, ['id', 'product_sn', 'item_code', 'type', 'status', 'status_text', 'product_name', 'size', 'quantity', 'unit_price', 'total_amount', 'custom_measurements']), 'status' => isset($item['status']) && is_numeric($item['status']) ? (int) $item['status'] : null])->all();
             $order['refunds'] = isset($order['refunds']) ? collect($order['refunds'])->map(fn ($refund) => Arr::only($refund, ['id', 'amount', 'currency', 'refund_type', 'refund_status', 'refund_status_text', 'payment_gateway', 'created_at', 'refund_at']))->all() : null;
-            $work = $this->pages(fn ($page) => $this->client->workOrders($number, 100, $page));
+            $work = $this->pages(fn ($page) => $client->workOrders($number, 100, $page));
             $work = array_map(fn ($item) => Arr::only($item, ['id', 'work_order_no', 'order_no', 'product_sn', 'item_code', 'size', 'work_process', 'work_process_text', 'product_status', 'product_status_text']), $work);
             if (collect($work)->contains(fn ($w) => strcasecmp((string) ($w['order_no'] ?? ''), $number) !== 0)) {
                 throw new RuntimeException('工单返回了其他订单的数据。');
@@ -108,7 +114,7 @@ class TicketOrderWorkbench
                 throw $e;
             }
 
-            return $this->record($ticket, $number, 'failed', $summary, error: get_class($e) === RuntimeException::class ? mb_substr($e->getMessage(), 0, 300) : '业务接口查询失败，请检查接口权限或连接后重试。');
+            return $this->record($ticket, $number, 'failed', $summary, error: $e instanceof RuntimeException ? mb_substr($e->getMessage(), 0, 300) : '业务接口查询失败，请检查接口权限或连接后重试。');
         }
     }
 
@@ -120,7 +126,7 @@ class TicketOrderWorkbench
 
     public function factHash(array $summary): string
     {
-        return hash('sha256', json_encode(Arr::only($summary, ['order', 'work_orders']), JSON_THROW_ON_ERROR));
+        return hash('sha256', json_encode(Arr::only($summary, ['console', 'order', 'work_orders']), JSON_THROW_ON_ERROR));
     }
 
     public function policies(Conversation $ticket, string $intent): array
@@ -235,13 +241,15 @@ class TicketOrderWorkbench
 
     private function siteMatches(Conversation $ticket, array $order): bool
     {
-        $key = strtolower(trim((string) $ticket->site_key));
+        $key = ConsoleNewConnections::normalizeSite((string) $ticket->site_key);
         $host = strtolower((string) parse_url((string) data_get($order, 'site.url'), PHP_URL_HOST));
         $expected = strtolower((string) parse_url((string) $this->commerceSite($ticket)?->public_base_url, PHP_URL_HOST));
         $host = preg_replace('/^www\./', '', $host);
         $expected = preg_replace('/^www\./', '', $expected);
 
-        return $key !== '' && $host !== '' && ($host === $key || ($expected !== '' && $host === $expected));
+        return $key !== '' && $host !== '' && ($host === $key
+            || (! str_contains($key, '.') && $host === $key.'.com')
+            || ($expected !== '' && $host === $expected));
     }
 
     /** Fail closed on missing pagination metadata or an incomplete response. */

@@ -15,7 +15,7 @@
         </form>
         @if($orderContext)
             <hr>
-            <p>查询时间：{{ $orderContext->queried_at->format('Y-m-d H:i:s') }} · 来源：console-new</p>
+            <p>查询时间：{{ $orderContext->queried_at->format('Y-m-d H:i:s') }} · 来源：console-new @if(data_get($summary, 'console.connection')) / {{ data_get($summary, 'console.connection') }}（{{ parse_url(data_get($summary, 'console.base_url'), PHP_URL_HOST) }}）@endif</p>
             @if(!$contextFresh)<div class="alert alert-warning">核查结果已失效或查询失败。生成回复时会自动重新核查；身份或站点核查失败需先解决。</div>@endif
             @if($orderContext->error_message)<div class="alert alert-warning">{{ $orderContext->error_message }}</div>@endif
             @if(!empty($summary['order_candidates']))<p>候选订单：{{ implode('、', $summary['order_candidates']) }}</p>@endif
@@ -46,7 +46,10 @@
                 <p class="text-muted">{{ data_get($assessment, 'refund.calculation') }}</p>
                 <ul>@foreach($order['refunds'] ?? [] as $refund)<li>#{{ $refund['id'] }} · {{ $refund['currency'] ?? '币种未知' }} {{ $refund['amount'] ?? '金额未知' }} · {{ $refund['refund_status_text'] ?? '状态未知' }}</li>@endforeach</ul>
                 <p>待核查：{{ implode('；', data_get($assessment, 'refund.unknowns', [])) }}</p>
-                @if($canAct && $contextFresh && empty($assessment['blocking_reasons']))
+                @if(data_get($summary, 'console.connection') && data_get($summary, 'console.connection') !== 'seawave')
+                    <p class="text-muted">此 Console 终端目前提供只读核查；订单操作请在对应后台处理。</p>
+                @endif
+                @if($canAct && $contextFresh && empty($assessment['blocking_reasons']) && data_get($summary, 'console.connection', 'seawave') === 'seawave')
                     @foreach(['cancel_order' => ['label' => '整单取消', 'policies' => data_get($assessment, 'cancellation.policies', [])], 'standard_size_change' => ['label' => '标准改码', 'policies' => data_get($assessment, 'size_change.policies', [])]] as $type => $settings)
                         <details style="margin-top:15px"><summary>{{ $settings['label'] }}：核查依据与操作预览</summary>
                             @if(empty($settings['policies']))<p class="text-warning">缺少适用的已核准政策，需先在知识库审核并绑定当前场景。</p>@else
